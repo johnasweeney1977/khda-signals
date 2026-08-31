@@ -559,7 +559,7 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
   <div class="modal">
     <div class="modal-h">Settings</div>
     <div class="modal-s">Signals live in a shared Google Sheet database; the Claude API key is held server-side and never appears in this page. The backend URL below is only needed to override the built-in one (e.g. for testing a new deployment).</div>
-    <div class="field"><label>Backend URL override (optional)</label><input type="url" id="set-backend" placeholder="https://script.google.com/macros/s/AKfycbwUk0rSUQVspo5K8H8xWAGWUhngTkjy8z1bANijMqtfaou19TRr6w6W3t0_Mux8ab8L/exec"></div>
+    <div class="field"><label>Backend URL override (optional)</label><input type="url" id="set-backend" placeholder="https://script.google.com/macros/s/…/exec"></div>
     <div class="field"><label>Model</label>
       <select id="set-model">
         <option value="claude-sonnet-4-5">claude-sonnet-4-5 (recommended)</option>
@@ -600,7 +600,7 @@ const D2_COLOR = {'Driver':C.d1,'Uncertainty':C.d2,'Narrative':C.d3};
 const D2_PLURAL = {'Driver':'Drivers','Uncertainty':'Uncertainties','Narrative':'Narratives'};
 const LS_SIGNALS='khda_signals_v01', LS_SETTINGS='khda_signals_settings_v01';
 /* ← PASTE your Apps Script Web App URL (ends in /exec) between the quotes below */
-const BACKEND_URL = 'PASTE_YOUR_APPS_SCRIPT_URL_HERE';
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbwUk0rSUQVspo5K8H8xWAGWUhngTkjy8z1bANijMqtfaou19TRr6w6W3t0_Mux8ab8L/exec';
 
 /* ═════════════════════ STATE ═════════════════════ */
 let signals = [];
