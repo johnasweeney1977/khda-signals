@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Signals Scanning Platform · KHDA Future Foresight</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F4F5; --sur:#FFFFFF; --sur2:#E4E4E7;
+  --bdr:rgba(0,0,0,.08); --bdr2:rgba(0,0,0,.14);
+  --tx:#18181B; --tx2:#52525B; --tx3:#A1A1AA;
+  --m:#7B1D41; --ml:#F9EEF3;
+  --t:#0D9488; --tl:#CCFBF1;
+  --g:#B45309; --gl:#FEF3C7;
+  --n:#1E3A5F; --nl:#D9E8F9;
+  --grn:#166534; --grnl:#DCFCE7;
+  --red:#B91C1C; --redl:#FEE2E2;
+  /* data-series palette (validated, fixed order — never re-assign on filter) */
+  --d1:#B02E5C; --d1l:#F9E8EF;   /* series 1 · rose  */
+  --d2:#0D9488; --d2l:#D9F4F0;   /* series 2 · teal  */
+  --d3:#B45309; --d3l:#FDEED8;   /* series 3 · gold  */
+  --d4:#3B6EA5; --d4l:#E3EDF7;   /* series 4 · blue  */
+  --r:10px; --rl:14px;
+  --font:'DM Sans',sans-serif; --mono:'DM Mono',monospace;
+  --tb:52px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);height:100vh;overflow:hidden}
+button{font-family:inherit}
+textarea,input,select{font-family:inherit;color:var(--tx)}
+
+/* ── UNIFIED TOPBAR ── */
+.topbar{background:var(--sur);border-bottom:1px solid var(--bdr);padding:0 28px;height:var(--tb);
+  display:flex;align-items:center;justify-content:space-between;position:relative;z-index:50;gap:12px}
+.tb-left{display:flex;align-items:center;gap:16px;min-width:0}
+.khda-mark{display:flex;align-items:center;gap:8px}
+.khda-k{width:28px;height:28px;background:var(--m);border-radius:6px;display:flex;
+  align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff}
+.khda-name{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tb-divider{width:1px;height:20px;background:var(--bdr2)}
+.tb-title{font-size:13px;font-weight:500;color:var(--tx2);white-space:nowrap}
+.tb-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb-tabs::-webkit-scrollbar{display:none}
+.tb-tab{font-size:12px;font-weight:500;padding:5px 14px;border-radius:6px;color:var(--tx3);
+  cursor:pointer;transition:all .12s;white-space:nowrap;border:0;background:none}
+.tb-tab:hover{background:var(--sur2);color:var(--tx)}
+.tb-tab.on{background:var(--ml);color:var(--m)}
+.tb-right{display:flex;align-items:center;gap:8px}
+.tb-badge{font-size:10px;font-weight:600;letter-spacing:.06em;background:var(--ml);color:var(--m);
+  padding:3px 10px;border-radius:20px;white-space:nowrap}
+.tb-count{font-size:11px;color:var(--tx3);white-space:nowrap;font-family:var(--mono)}
+.tb-gear{border:1px solid var(--bdr);background:var(--sur);border-radius:6px;width:28px;height:28px;
+  cursor:pointer;color:var(--tx2);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+.tb-gear:hover{background:var(--sur2)}
+@media (max-width:1100px){.tb-title{display:none}}
+@media (max-width:760px){.tb-badge,.tb-count{display:none}.topbar{padding:0 12px}}
+
+/* ── PANES ── */
+.pane{display:none;height:calc(100vh - var(--tb));overflow-y:auto}
+.pane.on{display:block}
+.pg{padding:22px 28px 40px;max-width:1500px;margin:0 auto}
+
+/* ── SHARED ── */
+.hero{background:var(--m);border-radius:var(--rl);padding:26px 30px;margin-bottom:14px;
+  background-image:radial-gradient(ellipse 70% 120% at 95% -20%, rgba(255,255,255,.10), transparent)}
+.hero-k{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);margin-bottom:10px}
+.hero-h{font-size:23px;font-weight:600;letter-spacing:-.015em;line-height:1.3;color:#fff;max-width:1050px}
+.hero-s{font-size:13px;color:rgba(255,255,255,.75);line-height:1.65;margin-top:10px;max-width:1000px}
+
+.sec{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);
+  margin:20px 0 10px;display:flex;align-items:center;gap:10px}
+.sec::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.sec .sec-note{font-size:9.5px;font-weight:400;letter-spacing:0;text-transform:none}
+
+.krow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:6px}
+.stat{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:14px 16px}
+.stat.filled-m{background:var(--m);border-color:var(--m)}
+.stat-label{font-size:9.5px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:var(--tx3);margin-bottom:7px}
+.stat.filled-m .stat-label{color:rgba(255,255,255,.55)}
+.stat-value{font-size:24px;font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums}
+.stat.filled-m .stat-value{color:#fff}
+.stat-sub{font-size:11px;color:var(--tx3);margin-top:5px;line-height:1.4}
+.stat.filled-m .stat-sub{color:rgba(255,255,255,.55)}
+
+.card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:16px 18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+.hcol-h{font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;
+  padding-bottom:10px;border-bottom:1px solid var(--bdr);margin-bottom:8px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hcol-h span{font-size:9.5px;font-weight:500;letter-spacing:.04em;color:var(--tx3);text-transform:none}
+.hcol-t{font-size:11.5px;color:var(--tx2);line-height:1.6}
+.c-d1{color:var(--d1)}.c-d2{color:var(--d2)}.c-d3{color:var(--d3)}.c-d4{color:var(--d4)}
+
+.chip{display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:.05em;padding:3px 10px;
+  border-radius:12px;background:var(--sur2);color:var(--tx2);white-space:nowrap}
+.chip.m{background:var(--ml);color:var(--m)}
+.chip.d1{background:var(--d1l);color:var(--d1)}
+.chip.d2{background:var(--d2l);color:var(--d2)}
+.chip.d3{background:var(--d3l);color:var(--d3)}
+.chip.d4{background:var(--d4l);color:var(--d4)}
+
+.btn{border:1px solid var(--bdr2);background:var(--sur);color:var(--tx);font-size:12px;font-weight:500;
+  padding:8px 16px;border-radius:8px;cursor:pointer;transition:all .12s}
+.btn:hover{background:var(--sur2)}
+.btn.primary{background:var(--m);border-color:var(--m);color:#fff}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{border-color:transparent;color:var(--tx2)}
+.btn.ghost:hover{background:var(--sur2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{font-size:11px;padding:5px 11px;border-radius:6px}
+
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--tx3);margin-bottom:5px}
+.field input[type=text],.field input[type=url],.field input[type=password],.field select,.field textarea{
+  width:100%;border:1px solid var(--bdr2);border-radius:8px;background:var(--sur);
+  padding:9px 12px;font-size:12.5px;line-height:1.55;outline:none;transition:border .12s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--m)}
+.field textarea{resize:vertical;min-height:74px}
+.field .hint{font-size:10.5px;color:var(--tx3);margin-top:4px;line-height:1.5}
+.field label.c-d1{color:var(--d1)}.field label.c-d2{color:var(--d2)}.field label.c-d3{color:var(--d3)}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--tx);color:#fff;font-size:12px;font-weight:500;padding:10px 18px;border-radius:10px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:200;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── TAB 1 · OVERVIEW ── */
+.steps3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px}
+.stepc{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:16px 18px;display:flex;gap:14px}
+.stepc-num{font-size:22px;font-weight:300;color:var(--m);font-family:var(--mono);line-height:1.1}
+.stepc-h{font-size:13.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+.stepc-t{font-size:11.5px;color:var(--tx2);line-height:1.6}
+.tri-mini{display:block;margin:6px auto 2px}
+.stir-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.meth-note{background:var(--ml);border:1px solid rgba(123,29,65,.14);border-radius:var(--rl);
+  padding:14px 16px;font-size:11.5px;color:var(--tx2);line-height:1.6;margin-top:10px}
+.meth-note b{color:var(--m)}
+.librow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--bdr);cursor:pointer;align-items:center;flex-wrap:wrap}
+.librow:last-child{border-bottom:0}
+.librow:hover .librow-t{color:var(--m)}
+.librow-t{font-size:12.5px;font-weight:600;line-height:1.4}
+.librow-m{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.librow-d{font-size:10.5px;color:var(--tx3);font-family:var(--mono)}
+
+/* ── TAB 2 · SIGNAL INPUT ── */
+.stepper{display:flex;align-items:center;gap:10px;margin:4px 0 16px}
+.stepper .sp{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:var(--tx3)}
+.stepper .sp .dot{width:22px;height:22px;border-radius:50%;background:var(--sur2);color:var(--tx2);
+  display:flex;align-items:center;justify-content:center;font-size:10.5px;font-family:var(--mono)}
+.stepper .sp.on{color:var(--m)}
+.stepper .sp.on .dot{background:var(--m);color:#fff}
+.stepper .sp.done .dot{background:var(--ml);color:var(--m)}
+.stepper .bar{flex:0 0 40px;height:1px;background:var(--bdr2)}
+.srcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.srcbtn{border:1px solid var(--bdr2);background:var(--sur);border-radius:10px;padding:13px 14px;cursor:pointer;
+  text-align:left;transition:all .12s}
+.srcbtn .sb-h{font-size:12.5px;font-weight:600;margin-bottom:2px}
+.srcbtn .sb-t{font-size:10.5px;color:var(--tx3);line-height:1.45}
+.srcbtn.on{border-color:var(--m);background:var(--ml)}
+.srcbtn.on .sb-h{color:var(--m)}
+.drop{border:1.5px dashed var(--bdr2);border-radius:10px;padding:26px 16px;text-align:center;
+  font-size:12px;color:var(--tx3);cursor:pointer;transition:all .12s;background:var(--sur)}
+.drop:hover,.drop.over{border-color:var(--m);color:var(--m);background:var(--ml)}
+.drop .drop-file{font-weight:600;color:var(--m)}
+.spin{width:34px;height:34px;border:3px solid var(--ml);border-top-color:var(--m);border-radius:50%;
+  animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.analyzing{text-align:center;padding:40px 20px}
+.analyzing .a-h{font-size:14px;font-weight:600;margin-bottom:6px}
+.analyzing .a-t{font-size:11.5px;color:var(--tx3)}
+.desig-row{display:flex;gap:8px;flex-wrap:wrap}
+.desig-opt{border:1px solid var(--bdr2);background:var(--sur);border-radius:8px;padding:7px 14px;
+  font-size:11.5px;font-weight:500;cursor:pointer;color:var(--tx2);transition:all .12s}
+.desig-opt.on.w{background:var(--d1l);border-color:var(--d1);color:var(--d1)}
+.desig-opt.on.p{background:var(--d2l);border-color:var(--d2);color:var(--d2)}
+.desig-opt.on.f{background:var(--d3l);border-color:var(--d3);color:var(--d3)}
+.strength-wrap{display:flex;align-items:center;gap:12px}
+.strength-wrap input[type=range]{flex:1;accent-color:var(--m)}
+.strength-val{font-family:var(--mono);font-size:12px;color:var(--m);width:44px;text-align:right}
+.sector-checks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sector-checks label{display:flex;gap:7px;align-items:center;font-size:11.5px;color:var(--tx2);
+  border:1px solid var(--bdr);border-radius:8px;padding:7px 10px;cursor:pointer;background:var(--sur)}
+.sector-checks input{accent-color:var(--m)}
+.review-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.api-warn{background:var(--gl);border:1px solid rgba(180,83,9,.25);color:var(--g);border-radius:10px;
+  padding:10px 14px;font-size:11.5px;line-height:1.55;margin-bottom:12px}
+.err-box{background:var(--redl);border:1px solid rgba(185,28,28,.25);color:var(--red);border-radius:10px;
+  padding:10px 14px;font-size:11.5px;line-height:1.55;margin-bottom:12px;white-space:pre-wrap}
+
+/* ── TABS 3+4 · VISUALIZATIONS ── */
+.viz-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.viz-frame{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:10px}
+.viz-frame svg{display:block;width:100%;height:auto}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.fchip{border:1px solid var(--bdr2);background:var(--sur);border-radius:14px;font-size:10.5px;
+  font-weight:500;padding:4px 12px;cursor:pointer;color:var(--tx2);transition:all .12s}
+.fchip:hover{background:var(--sur2)}
+.fchip.on{background:var(--tx);border-color:var(--tx);color:#fff}
+.fchip.empty{opacity:.45}
+.f-label{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-right:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:8px 6px 2px;font-size:10.5px;color:var(--tx2)}
+.legend .li{display:flex;align-items:center;gap:6px}
+.legend .sw{width:9px;height:9px;border-radius:50%}
+.detail{position:sticky;top:0}
+.detail .card{max-height:calc(100vh - 130px);overflow-y:auto}
+.det-empty{font-size:11.5px;color:var(--tx3);line-height:1.6;padding:8px 2px}
+.det-h{font-size:14px;font-weight:600;line-height:1.35;margin-bottom:6px}
+.det-meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.det-sec{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:12px 0 4px}
+.det-t{font-size:11.5px;color:var(--tx2);line-height:1.6}
+.det-link{font-size:11px;color:var(--m);word-break:break-all;text-decoration:none}
+.det-link:hover{text-decoration:underline}
+.det-actions{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.dot-sig{cursor:pointer;transition:r .12s}
+.sig-tip{position:fixed;background:var(--tx);color:#fff;font-size:11px;line-height:1.45;padding:8px 12px;
+  border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:150;max-width:260px}
+.sig-tip.show{opacity:1}
+.sig-tip .tt-k{color:rgba(255,255,255,.6);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+
+.sector-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.seccard{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:15px 16px}
+.seccard-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m);
+  padding-bottom:9px;border-bottom:1px solid var(--bdr);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
+.seccard-h span{font-size:10px;font-weight:500;color:var(--tx3);font-family:var(--mono);letter-spacing:0}
+.simp{padding:8px 0;border-bottom:1px solid var(--bdr)}
+.simp:last-child{border-bottom:0;padding-bottom:2px}
+.simp-h{font-size:11.5px;font-weight:600;line-height:1.4;margin-bottom:2px;cursor:pointer}
+.simp-h:hover{color:var(--m)}
+.simp-t{font-size:10.5px;color:var(--tx2);line-height:1.55}
+.simp-none{font-size:11px;color:var(--tx3);padding:6px 0}
+.cluster-panel{margin-top:12px}
+.clus-row{display:flex;gap:10px;flex-wrap:wrap}
+.clus{border:1px solid var(--bdr);background:var(--sur);border-radius:10px;padding:10px 14px;font-size:11px;
+  color:var(--tx2);line-height:1.5;flex:1 1 220px}
+.clus b{font-size:11.5px;color:var(--tx)}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(24,24,27,.45);display:none;align-items:center;
+  justify-content:center;z-index:180;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:var(--sur);border-radius:var(--rl);padding:22px 24px;width:min(520px,100%);
+  max-height:88vh;overflow-y:auto}
+.modal-h{font-size:15px;font-weight:600;margin-bottom:4px}
+.modal-s{font-size:11.5px;color:var(--tx3);line-height:1.55;margin-bottom:16px}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+.footer{margin-top:22px;padding:12px 0 0;border-top:1px solid var(--bdr);display:flex;
+  justify-content:space-between;align-items:center;gap:16px;font-size:10px;color:var(--tx3);line-height:1.7;flex-wrap:wrap}
+
+@media (max-width:1200px){
+  .krow{grid-template-columns:repeat(3,1fr)}
+  .grid3,.steps3{grid-template-columns:1fr}
+  .grid4,.sector-cards{grid-template-columns:1fr 1fr}
+  .viz-layout{grid-template-columns:1fr}
+  .detail{position:static}
+  .detail .card{max-height:none}
+  .review-cols{grid-template-columns:1fr}
+  .sector-checks{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .krow,.grid4,.sector-cards,.grid2,.srcgrid{grid-template-columns:1fr}
+  .pg{padding:16px 14px 28px}
+  .hero-h{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ TOPBAR ══════════ -->
+<div class="topbar">
+  <div class="tb-left">
+    <div class="khda-mark"><div class="khda-k">K</div><div class="khda-name">KHDA</div></div>
+    <div class="tb-divider"></div>
+    <div class="tb-title">Signals Scanning Platform · Future Foresight</div>
+  </div>
+  <div class="tb-tabs" role="tablist">
+    <button class="tb-tab on" data-tab="overview" role="tab">Overview &amp; Methodology</button>
+    <button class="tb-tab" data-tab="input" role="tab">Signal Input</button>
+    <button class="tb-tab" data-tab="radar" role="tab">Triangle v1.0</button>
+    <button class="tb-tab" data-tab="triangle2" role="tab">Triangle v2.0 &amp; Sectors</button>
+  </div>
+  <div class="tb-right">
+    <div class="tb-badge">LIVE v0.3</div>
+    <div class="tb-count" id="tb-count">0 signals</div>
+    <button class="btn sm" id="btn-refresh" title="Reload the latest signals from the shared database">↻ Refresh</button>
+    <button class="tb-gear" id="btn-settings" title="Settings">⚙</button>
+  </div>
+</div>
+
+<!-- ══════════ TAB 1 · OVERVIEW & METHODOLOGY ══════════ -->
+<div class="pane on" id="pane-overview">
+  <div class="pg">
+    <div class="hero">
+      <div class="hero-k">KHDA Future Foresight · Horizon Scanning</div>
+      <div class="hero-h">Scanning the horizon for Dubai's learner-centric ecosystem</div>
+      <div class="hero-s">KHDA's signal scanning platform is a shared repository for signals that may have an impact on
+        Dubai's learner-centric ecosystem. Signals may be strong (well-evidenced, easily perceptible, and clear impact)
+        or weak (minimal evidence, originates from an uncommon resource, and unclear impact) depending on context and
+        perspective. Both are valuable for understanding the factors and forces that can and might shape the future of
+        education in Dubai. Follow the instructions below to contribute!</div>
+    </div>
+
+    <div class="sec">How to contribute</div>
+    <div class="steps3">
+      <div class="stepc"><div class="stepc-num">01</div><div>
+        <div class="stepc-h">Submit a signal</div>
+        <div class="stepc-t">Find a strong or weak signal and paste a link, upload a document, or share an image in the <b>Signal Input</b> tab.</div></div></div>
+      <div class="stepc"><div class="stepc-num">02</div><div>
+        <div class="stepc-h">AI + Human Analysis</div>
+        <div class="stepc-t">You find the signal, and AI starts the analysis. You can (and should) edit what is there based on your experience and perspective. You own the analysis!</div></div></div>
+      <div class="stepc"><div class="stepc-num">03</div><div>
+        <div class="stepc-h">Sensemaking with the Futures Triangle</div>
+        <div class="stepc-t">Using an established future foresight method, KHDA's signal scanning platform is a living library that serves to help the organization enable future-readiness across Dubai's learner-centric ecosystem.</div></div></div>
+    </div>
+
+    <div class="sec">Signal library <span class="sec-note" id="lib-note"></span>
+      <button class="btn sm" id="btn-lib-export" style="margin-left:auto">Export CSV</button></div>
+    <div class="card" id="sig-library" style="padding:8px 18px"></div>
+
+    <div class="sec">KHDA Future Foresight methodology · the Futures Triangle</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="hcol-h c-d1">Weight of the Past <span>What holds us</span></div>
+        <div class="hcol-t">The obstacles, barriers and deep structures that resist change — legacy regulation, inherited
+          models of schooling, established interests — together with the valuable elements of heritage, identity and
+          practice that can and must be carried forward. The Weight asks: <i>what history are we carrying, and which
+          parts of it still serve learners?</i></div>
+      </div>
+      <div class="card">
+        <div class="hcol-h c-d2">Push of the Present <span>What drives us</span></div>
+        <div class="hcol-t">Well-evidenced trends and quantifiable drivers already creating "buzz" in how people think,
+          feel and speak about the future — demographics, technology adoption, investment flows, policy momentum.
+          The Push asks: <i>which forces, visible in the data today, are propelling the ecosystem forward?</i></div>
+      </div>
+      <div class="card">
+        <div class="hcol-h c-d3">Pull of the Future <span>What calls us</span></div>
+        <div class="hcol-t">Emerging issues, weak signals and images of the future with the potential to shape or
+          reshape what comes next — new aspirations, technologies at the edge, alternative models of learning.
+          The Pull asks: <i>which futures are calling to us, and how strongly?</i></div>
+      </div>
+    </div>
+
+    <div class="sec">From v1.0 to v2.0 · Drivers, Uncertainties, Narratives</div>
+    <div class="grid2">
+      <div class="card">
+        <div class="hcol-h">Triangle v1.0 <span>Classic framing · Radar tab</span></div>
+        <div class="hcol-t">Each signal receives a full three-corner analysis and a <b>primary designation</b> —
+          Weight, Push, or Pull. The Triangle v1.0 tab plots the scan on the triangle itself: each signal sits in
+          the region of its designated force, so the team can see at a glance where scanning attention is
+          accumulating and where the field is thin.</div>
+      </div>
+      <div class="card">
+        <div class="hcol-h">Triangle v2.0 <span>Interpretive framing · Triangle tab</span></div>
+        <div class="hcol-t">The second reading re-interprets each signal as a <b class="c-d1">Driver</b> (a force
+          reliably shaping change), an <b class="c-d2">Uncertainty</b> (a genuinely open question that could break
+          multiple ways), or a <b class="c-d3">Narrative</b> (a story or image of the future that organises how
+          people act). Signals are plotted from a neutral centre-point: the closer a signal sits to a corner, the
+          stronger — more extreme — that categorisation is. Signals near the centre are ambiguous and worth debating.
+          The v2.0 reading is generated automatically as an aggregate of each signal's full v1.0 analysis — it is
+          not chosen by the scanner.</div>
+      </div>
+    </div>
+
+    <div class="sec">Scanning frame · STIRDEEPER</div>
+    <div class="card">
+      <div class="hcol-t" style="margin-bottom:10px">To keep the scan broad, every signal is tagged with one primary
+        STIRDEEPER category. A healthy scan shows movement across most of them; empty categories are a prompt to go
+        looking.</div>
+      <div class="stir-row" id="stir-chips"></div>
+    </div>
+
+    <div class="meth-note"><b>A note on method.</b> The Futures Triangle (Inayatullah) maps the plausible future as the
+      resolution of three competing forces. In the KHDA Future Foresight approach it is used as a shared, fast,
+      repeatable first read on any signal — not as a final verdict. Designations are provisional; the value is in the
+      conversation the triangle provokes, and in watching how the balance of Weight, Push and Pull shifts across the
+      scan over time. Submitted signals are stored in a shared Google Sheet database, so everyone sees the same living
+      library — use <b>↻ Refresh</b> (top right) to pull in your colleagues' latest submissions, and Export CSV / JSON
+      for offline copies.</div>
+
+    <div class="footer">
+      <div>KHDA Future Foresight · Signals Scanning Platform · Draft v0.1 · Signals are provisional analyst judgements, not official KHDA positions.</div>
+      <div class="chip m">Internal working draft</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB 2 · SIGNAL INPUT ══════════ -->
+<div class="pane" id="pane-input">
+  <div class="pg" style="max-width:900px">
+    <div class="sec" style="margin-top:2px">Signal input</div>
+
+    <div class="stepper">
+      <div class="sp on" id="sp-1"><div class="dot">1</div>Source</div>
+      <div class="bar"></div>
+      <div class="sp" id="sp-2"><div class="dot">2</div>AI analysis</div>
+      <div class="bar"></div>
+      <div class="sp" id="sp-3"><div class="dot">3</div>Review &amp; submit</div>
+    </div>
+
+    <!-- STEP 1 · SOURCE -->
+    <div class="card" id="step-source">
+      <div class="srcgrid">
+        <button class="srcbtn on" data-src="link"><div class="sb-h">🔗 Link</div><div class="sb-t">Paste a URL and (recommended) the article text</div></button>
+        <button class="srcbtn" data-src="file"><div class="sb-h">📄 File / image</div><div class="sb-t">Upload a PDF, image, or text file for analysis</div></button>
+        <button class="srcbtn" data-src="text"><div class="sb-h">✏️ Observation</div><div class="sb-t">Type or paste a signal you observed directly</div></button>
+      </div>
+
+      <div id="src-link">
+        <div class="field"><label>Signal URL</label>
+          <input type="url" id="in-url" placeholder="https://…">
+        </div>
+        <div class="field"><label>Title (optional)</label>
+          <input type="text" id="in-title" placeholder="Headline or short name for this signal">
+        </div>
+        <div class="field"><label>Article / page text (recommended)</label>
+          <textarea id="in-text" rows="7" placeholder="Paste the key text of the page here so the analysis works from the actual content."></textarea>
+          <div class="hint">Browsers block this page from fetching other sites directly, so pasting the text gives the AI the real content. If left empty, the analysis will rely on the URL and title alone.</div>
+        </div>
+      </div>
+
+      <div id="src-file" style="display:none">
+        <div class="drop" id="dropzone">Drop a file here or click to browse<br>
+          <span style="font-size:10.5px">PDF · PNG · JPG · TXT · MD (analysed directly by the AI)</span>
+          <div class="drop-file" id="drop-name"></div>
+        </div>
+        <input type="file" id="in-file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.csv" style="display:none">
+        <div class="field" style="margin-top:12px"><label>Title (optional)</label>
+          <input type="text" id="in-title-file" placeholder="Short name for this signal">
+        </div>
+      </div>
+
+      <div id="src-text" style="display:none">
+        <div class="field"><label>Title</label>
+          <input type="text" id="in-title-obs" placeholder="Short name for this signal">
+        </div>
+        <div class="field"><label>Observation</label>
+          <textarea id="in-obs" rows="7" placeholder="Describe what you saw, heard, or read — where, when, and why it might matter for the future of learning in Dubai."></textarea>
+        </div>
+      </div>
+
+      <div id="api-missing" class="api-warn" style="display:none">
+        <b>Not connected to the shared database.</b> The platform is in preview mode — AI analysis and shared
+        submissions are off. An administrator sets the backend URL in the file (or via Settings); you can still
+        explore with <b>Manual entry</b>.
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+        <button class="btn ghost" id="btn-manual">Manual entry (skip AI)</button>
+        <button class="btn primary" id="btn-analyze">Analyse signal →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 · ANALYZING -->
+    <div class="card analyzing" id="step-analyzing" style="display:none">
+      <div class="spin"></div>
+      <div class="a-h">Analysing signal…</div>
+      <div class="a-t" id="analyzing-sub">Applying the Futures Triangle, STIRDEEPER and sector lenses.</div>
+    </div>
+
+    <!-- STEP 3 · REVIEW -->
+    <div id="step-review" style="display:none">
+      <div id="review-err"></div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="field"><label>Signal title</label><input type="text" id="rv-title"></div>
+        <div class="review-cols">
+          <div class="field"><label>Source URL</label><input type="url" id="rv-url" placeholder="(none)"></div>
+          <div class="field"><label>Scanner</label><input type="text" id="rv-analyst" placeholder="Your name"></div>
+        </div>
+        <div class="field"><label>Summary</label><textarea id="rv-summary" rows="4"></textarea></div>
+        <div class="field"><label>Keywords <span style="text-transform:none;letter-spacing:0">(comma-separated)</span></label><input type="text" id="rv-keywords"></div>
+        <div class="review-cols">
+          <div class="field"><label>STIRDEEPER category</label><select id="rv-stir"></select></div>
+          <div class="field"><label>Primary designation (Triangle v1.0)</label>
+            <div class="desig-row" id="rv-desig"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="sec" style="margin-top:0">Futures Triangle v1.0 analysis</div>
+        <div class="field"><label class="c-d1">Weight of the Past</label><textarea id="rv-weight" rows="3"></textarea></div>
+        <div class="field"><label class="c-d2">Push of the Present</label><textarea id="rv-push" rows="3"></textarea></div>
+        <div class="field"><label class="c-d3">Pull of the Future</label><textarea id="rv-pull" rows="3"></textarea></div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="sec" style="margin-top:0">Dubai learner-centric ecosystem</div>
+        <div class="field"><label>Implications</label><textarea id="rv-implications" rows="5"></textarea>
+          <div class="hint">Impacts for nurseries, private schools, higher education institutions, and vocational &amp; training institutes.</div></div>
+        <div class="field"><label>Most affected sectors</label>
+          <div class="sector-checks" id="rv-sectors"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+        <button class="btn ghost" id="btn-discard">← Discard &amp; start over</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="btn-reanalyze">Re-run AI analysis</button>
+          <button class="btn primary" id="btn-submit">Submit signal ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB 3 · RADAR (TRIANGLE v1.0) ══════════ -->
+<div class="pane" id="pane-radar">
+  <div class="pg">
+    <div class="sec" style="margin-top:2px">Futures Triangle v1.0
+      <span class="sec-note">click a signal for its full analysis</span></div>
+    <div class="filters" id="radar-filters"></div>
+    <div class="viz-layout">
+      <div>
+        <div class="viz-frame"><svg id="radar-svg" viewBox="0 0 1000 760" role="img" aria-label="Futures Triangle v1.0 with signals plotted by primary designation"></svg></div>
+        <div class="legend" id="radar-legend"></div>
+      </div>
+      <div class="detail"><div class="card" id="radar-detail"><div class="det-empty">Select a signal on the triangle to read its full Futures Triangle analysis.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB 4 · TRIANGLE v2.0 + SECTORS ══════════ -->
+<div class="pane" id="pane-triangle2">
+  <div class="pg">
+    <div class="sec" style="margin-top:2px">Futures Triangle v2.0
+      <span class="sec-note">distance from centre = strength of categorisation</span></div>
+    <div class="filters" id="tri-filters"></div>
+    <div class="viz-layout">
+      <div>
+        <div class="viz-frame"><svg id="tri-svg" viewBox="0 0 1000 780" role="img" aria-label="Futures Triangle v2.0 with signals plotted by designation strength"></svg></div>
+        <div class="legend" id="tri-legend"></div>
+        <div class="cluster-panel">
+          <div class="sec">Clusters in the current scan</div>
+          <div class="clus-row" id="cluster-row"></div>
+        </div>
+      </div>
+      <div class="detail"><div class="card" id="tri-detail"><div class="det-empty">Select a signal on the triangle to read its analysis, or hover to preview.</div></div></div>
+    </div>
+
+    <div class="sec">Sector-specific analysis · Dubai's learner-centric ecosystem</div>
+    <div class="sector-cards" id="sector-cards"></div>
+
+    <div class="footer">
+      <div>Signals are provisional analyst judgements. Clusters are computed from designations and shared keywords; re-cluster by editing signals.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SETTINGS MODAL ══════════ -->
+<div class="modal-bg" id="modal-settings">
+  <div class="modal">
+    <div class="modal-h">Settings</div>
+    <div class="modal-s">Signals live in a shared Google Sheet database; the Claude API key is held server-side and never appears in this page. The backend URL below is only needed to override the built-in one (e.g. for testing a new deployment).</div>
+    <div class="field"><label>Backend URL override (optional)</label><input type="url" id="set-backend" placeholder="https://script.google.com/macros/s/AKfycbwUk0rSUQVspo5K8H8xWAGWUhngTkjy8z1bANijMqtfaou19TRr6w6W3t0_Mux8ab8L/exec"></div>
+    <div class="field"><label>Model</label>
+      <select id="set-model">
+        <option value="claude-sonnet-4-5">claude-sonnet-4-5 (recommended)</option>
+        <option value="claude-haiku-4-5">claude-haiku-4-5 (faster, cheaper)</option>
+        <option value="claude-opus-4-6">claude-opus-4-6 (deepest)</option>
+      </select></div>
+    <div class="field"><label>Default scanner name</label><input type="text" id="set-analyst" placeholder="e.g. John"></div>
+    <div class="sec">Data</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm" id="btn-export-csv">Export data (CSV — all fields)</button>
+      <button class="btn sm" id="btn-export">Export signals (JSON)</button>
+      <button class="btn sm" id="btn-import">Import signals (JSON)</button>
+      <button class="btn sm" id="btn-demo-remove">Remove demo signals</button>
+      <button class="btn sm" id="btn-clear" style="color:var(--red)">Clear all signals</button>
+    </div>
+    <input type="file" id="import-file" accept=".json" style="display:none">
+    <div class="modal-foot">
+      <button class="btn" id="btn-set-close">Close</button>
+      <button class="btn primary" id="btn-set-save">Save settings</button>
+    </div>
+  </div>
+</div>
+
+<div class="sig-tip" id="sig-tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═════════════════════ CONSTANTS ═════════════════════ */
+const STIR = ['Social','Tech','Industry','Resources','Demographic','Economic','Environmental','Political','Energy','Religion'];
+const SECTORS = ['Nurseries','Private Schools','Higher Education','Vocational & Training'];
+const DESIG1 = ['Weight of the Past','Push of the Present','Pull of the Future'];
+const DESIG2 = ['Driver','Uncertainty','Narrative'];
+/* fixed-order data palette (validated): d1 rose, d2 teal, d3 gold, d4 blue */
+const C = {d1:'#B02E5C', d2:'#0D9488', d3:'#B45309', d4:'#3B6EA5',
+           d1l:'#F9E8EF', d2l:'#D9F4F0', d3l:'#FDEED8', d4l:'#E3EDF7'};
+const D1_COLOR = {'Weight of the Past':C.d1,'Push of the Present':C.d2,'Pull of the Future':C.d3};
+const D2_COLOR = {'Driver':C.d1,'Uncertainty':C.d2,'Narrative':C.d3};
+const D2_PLURAL = {'Driver':'Drivers','Uncertainty':'Uncertainties','Narrative':'Narratives'};
+const LS_SIGNALS='khda_signals_v01', LS_SETTINGS='khda_signals_settings_v01';
+/* ← PASTE your Apps Script Web App URL (ends in /exec) between the quotes below */
+const BACKEND_URL = 'PASTE_YOUR_APPS_SCRIPT_URL_HERE';
+
+/* ═════════════════════ STATE ═════════════════════ */
+let signals = [];
+let settings = {backendUrl:'', model:'claude-sonnet-4-5', analyst:''};
+let pending = null;          // signal being reviewed in Tab 2
+let pendingSource = null;    // captured source for re-analysis
+let srcMode = 'link';
+let radarFilter = {desig:null, stir:null};
+let triFilter = {desig:null, stir:null};
+let selectedSignal = null;
+
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function backendUrl(){
+  const u = (settings.backendUrl||'').trim() || BACKEND_URL;
+  return /^https:\/\//.test(u) ? u : '';
+}
+async function api(body){
+  const u = backendUrl(); if(!u) throw new Error('Backend not configured — see Settings.');
+  const res = await fetch(u, {method:'POST', body: JSON.stringify(body)});  // text/plain body: no CORS preflight
+  if(!res.ok) throw new Error('Backend HTTP '+res.status);
+  const j = await res.json();
+  if(!j.ok) throw new Error(j.error||'Backend error');
+  return j;
+}
+async function fetchSignals(announce){
+  const u = backendUrl(); if(!u) return;
+  try{
+    const res = await fetch(u);
+    const j = await res.json();
+    if(j.ok && Array.isArray(j.signals)){
+      signals = j.signals; saveSignals();
+      renderStats();
+      const active = document.querySelector('.pane.on');
+      if(active && active.id==='pane-radar') renderRadar();
+      if(active && active.id==='pane-triangle2') renderTriangle();
+      if(announce) toast('Refreshed — '+signals.length+' signal'+(signals.length===1?'':'s')+' in the shared database.');
+    }
+  }catch(err){ if(announce) toast('Could not reach the shared database: '+err.message); }
+}
+function loadState(){
+  const t = lsGet(LS_SETTINGS); if(t){ try{ Object.assign(settings, JSON.parse(t)||{}); }catch(e){} }
+  const raw = lsGet(LS_SIGNALS);
+  if(raw){ try{ const j = JSON.parse(raw); signals = Array.isArray(j)? j : (j.signals||[]); }catch(e){} }
+  if(!signals.length && !backendUrl()) signals = DEMO_SIGNALS.slice();   // demo preview only when no backend is set
+}
+function saveSignals(){ lsSet(LS_SIGNALS, JSON.stringify({updated:new Date().toISOString(), signals})); }
+function saveSettings(){ lsSet(LS_SETTINGS, JSON.stringify(settings)); }
+function uid(){ return 's_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'), 2600); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ═════════════════════ AI PROMPT ═════════════════════ */
+function buildPrompt(){
+  return `Please provide a structured analysis with these exact components:
+
+1. Futures Triangle Analysis [3-5 sentences for each element of the triangle]:
+   a) Weight of the Past: Identify obstacles, barriers, challenges, and valuable elements from the past that can and must be carried forward.
+   b) Push of the Present: Identify well-evidenced trends and drivers creating "buzz" in how people think, feel, and speak about the future.
+   c) Pull of the Future: Identify emerging issues or weak signals that have the potential to shape or reshape the future.
+   d) Primary Designation: Suggest either "Weight of the Past," "Push of the Present," or "Pull of the Future" as the most appropriate designation for this item.
+
+2. Summary: Create a concise summary of the content in 5-6 sentences.
+
+3. Keywords: Suggest 5-7 keywords or phrases that best represent this content, separated by commas.
+
+4. STIRDEEPER Category: Suggest ONE primary category for this content based on the STIRDEEPER framework: Social, Tech, Industry, Resources, Demographic, Economic, Environmental, Political, Energy, or Religion.
+
+5. What does this mean for Dubai's learner-centric ecosystem? [focus on impacts and implications for nurseries, schools [private], higher education institutions, and vocational and training institutes / training institutes]
+
+6. Futures Triangle v2.0 reading: Re-interpret this signal as ONE of: "Driver" (a force reliably shaping change), "Uncertainty" (a genuinely open question that could break multiple ways), or "Narrative" (a story or image of the future that organises how people think and act). Give a strength score from 0-100 for how strongly the signal fits that designation (0 = ambiguous, 100 = an extreme, textbook case), and a one-line rationale.
+
+7. Affected sectors: From this list — Nurseries, Private Schools, Higher Education, Vocational & Training — name the sectors most affected, separated by commas.
+
+Format your response using the following template, with no additional explanations:
+WEIGHT_OF_PAST: [Your analysis here]
+PUSH_OF_PRESENT: [Your analysis here]
+PULL_OF_FUTURE: [Your analysis here]
+PRIMARY_DESIGNATION: [One of the three designations]
+SUMMARY: [5-6 sentence summary]
+KEYWORDS: [5-7 keywords/phrases separated by commas]
+STIRDEEPER_CATEGORY: [Single primary category]
+DUBAI_IMPLICATIONS: [Your analysis here]
+FT2_DESIGNATION: [Driver, Uncertainty, or Narrative]
+FT2_STRENGTH: [0-100]
+FT2_RATIONALE: [One line]
+AFFECTED_SECTORS: [Comma-separated sectors]
+TITLE: [A short headline-style title for this signal, max 12 words]`;
+}
+
+function parseAnalysis(text){
+  const grab = key => {
+    const re = new RegExp('^'+key+':\\s*([\\s\\S]*?)(?=^(?:WEIGHT_OF_PAST|PUSH_OF_PRESENT|PULL_OF_FUTURE|PRIMARY_DESIGNATION|SUMMARY|KEYWORDS|STIRDEEPER_CATEGORY|DUBAI_IMPLICATIONS|FT2_DESIGNATION|FT2_STRENGTH|FT2_RATIONALE|AFFECTED_SECTORS|TITLE):|\\s*$)','m');
+    const m = text.match(re); return m ? m[1].trim() : '';
+  };
+  const norm = (val,list,fallback)=>{ const f=list.find(x=>val.toLowerCase().includes(x.toLowerCase())); return f||fallback; };
+  return {
+    weight: grab('WEIGHT_OF_PAST'), push: grab('PUSH_OF_PRESENT'), pull: grab('PULL_OF_FUTURE'),
+    desig1: norm(grab('PRIMARY_DESIGNATION'), DESIG1, 'Push of the Present'),
+    summary: grab('SUMMARY'),
+    keywords: grab('KEYWORDS').split(',').map(s=>s.trim()).filter(Boolean),
+    stir: norm(grab('STIRDEEPER_CATEGORY'), STIR, 'Social'),
+    implications: grab('DUBAI_IMPLICATIONS'),
+    desig2: norm(grab('FT2_DESIGNATION'), DESIG2, 'Uncertainty'),
+    strength: Math.max(0, Math.min(100, parseInt(grab('FT2_STRENGTH'),10) || 50)),
+    rationale: grab('FT2_RATIONALE'),
+    sectors: SECTORS.filter(s => grab('AFFECTED_SECTORS').toLowerCase().includes(s.toLowerCase().split(' ')[0].toLowerCase())),
+    aiTitle: grab('TITLE')
+  };
+}
+
+/* ═════════════════════ CLAUDE API ═════════════════════ */
+async function callClaude(contentBlocks){
+  const j = await api({action:'analyze', model: settings.model||'claude-sonnet-4-5', blocks: contentBlocks});
+  return j.text || '';
+}
+
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{
+    const r = new FileReader();
+    r.onload = ()=> resolve(String(r.result).split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function buildContentBlocks(src){
+  const blocks = [];
+  let intro = 'You are analysing a horizon-scanning signal for the Knowledge and Human Development Authority (KHDA) in Dubai.\n\n';
+  if(src.kind==='link'){
+    intro += 'Signal source URL: '+(src.url||'(none)')+'\n';
+    if(src.title) intro += 'Title: '+src.title+'\n';
+    if(src.text) intro += '\nContent of the page:\n"""\n'+src.text+'\n"""\n';
+    else intro += '\n(No page text was provided — analyse based on the URL, title, and what you reliably know about this topic. If you cannot identify the content, say so in the summary.)\n';
+    blocks.push({type:'text', text: intro + '\n' + buildPrompt()});
+  } else if(src.kind==='text'){
+    intro += 'Signal observed directly by the scanner:\nTitle: '+(src.title||'(untitled)')+'\n\nObservation:\n"""\n'+src.text+'\n"""\n';
+    blocks.push({type:'text', text: intro + '\n' + buildPrompt()});
+  } else if(src.kind==='file'){
+    const f = src.file;
+    if(/^image\//.test(f.type)){
+      blocks.push({type:'text', text: intro + 'The signal is the attached image'+(src.title? ' titled "'+src.title+'"':'')+'.'});
+      blocks.push({type:'image', source:{type:'base64', media_type:f.type, data: await fileToBase64(f)}});
+      blocks.push({type:'text', text: buildPrompt()});
+    } else if(f.type==='application/pdf'){
+      blocks.push({type:'text', text: intro + 'The signal is the attached PDF document'+(src.title? ' titled "'+src.title+'"':'')+'.'});
+      blocks.push({type:'document', source:{type:'base64', media_type:'application/pdf', data: await fileToBase64(f)}});
+      blocks.push({type:'text', text: buildPrompt()});
+    } else {
+      const txt = await f.text();
+      blocks.push({type:'text', text: intro + 'The signal is the attached document'+(src.title? ' titled "'+src.title+'"':'')+':\n"""\n'+txt.slice(0,60000)+'\n"""\n\n'+buildPrompt()});
+    }
+  }
+  return blocks;
+}
+
+/* ═════════════════════ TAB SWITCHING ═════════════════════ */
+document.querySelectorAll('.tb-tab').forEach(b=>b.addEventListener('click', ()=>{
+  document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x===b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+b.dataset.tab));
+  if(b.dataset.tab==='radar'){ renderRadar(); fetchSignals(false); }
+  if(b.dataset.tab==='triangle2'){ renderTriangle(); fetchSignals(false); }
+  if(b.dataset.tab==='overview') renderStats();
+}));
+
+/* ═════════════════════ TAB 1 RENDER ═════════════════════ */
+function renderStats(){
+  const n = signals.length;
+  document.getElementById('tb-count').textContent = n+' signal'+(n===1?'':'s');
+  const wrap = document.getElementById('stir-chips');
+  wrap.innerHTML = STIR.map(c=>{
+    const k = signals.filter(s=>s.stir===c).length;
+    return '<span class="chip'+(k? ' m':'')+'">'+c+(k? ' · '+k:'')+'</span>';
+  }).join('');
+  document.getElementById('lib-note').textContent = n
+    ? '— '+n+' signal'+(n===1?'':'s')+' in the living repository, newest first' : '';
+  const lib = document.getElementById('sig-library');
+  const sorted = signals.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  lib.innerHTML = sorted.length ? sorted.map(s=>{
+    const i1 = DESIG1.indexOf(s.desig1)+1, i2 = DESIG2.indexOf(s.desig2)+1;
+    return '<div class="librow" onclick="openLib(\''+s.id+'\')">'
+      + '<div class="librow-t">'+esc(s.title)+(s.demo? ' <span class="chip d4">demo</span>':'')+'</div>'
+      + '<div class="librow-m"><span class="chip d'+i1+'">'+esc(s.desig1)+'</span>'
+      + '<span class="chip d'+i2+'">'+esc(s.desig2)+' · '+(s.strength??50)+'%</span>'
+      + '<span class="chip">'+esc(s.stir)+'</span>'
+      + '<span class="librow-d">'+esc(s.date||'')+(s.analyst? ' · '+esc(s.analyst):'')+'</span></div>'
+      + '</div>';
+  }).join('') : '<div class="det-empty">No signals yet — be the first to contribute via the Signal Input tab.</div>';
+}
+function openLib(id){
+  const s = signals.find(x=>x.id===id); if(!s) return;
+  document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='radar'));
+  document.querySelectorAll('.pane').forEach(pn=>pn.classList.toggle('on', pn.id==='pane-radar'));
+  renderRadar();
+  document.getElementById('radar-detail').innerHTML = detailHTML(s,'v1');
+}
+
+/* ═════════════════════ TAB 2 · INPUT FLOW ═════════════════════ */
+function setStep(n){
+  document.getElementById('step-source').style.display = n===1?'':'none';
+  document.getElementById('step-analyzing').style.display = n===2?'':'none';
+  document.getElementById('step-review').style.display = n===3?'':'none';
+  [['sp-1',1],['sp-2',2],['sp-3',3]].forEach(([id,i])=>{
+    const el = document.getElementById(id);
+    el.classList.toggle('on', i===n);
+    el.classList.toggle('done', i<n);
+  });
+  document.getElementById('api-missing').style.display = (n===1 && !backendUrl()) ? '' : 'none';
+}
+
+document.querySelectorAll('.srcbtn').forEach(b=>b.addEventListener('click', ()=>{
+  srcMode = b.dataset.src;
+  document.querySelectorAll('.srcbtn').forEach(x=>x.classList.toggle('on', x===b));
+  ['link','file','text'].forEach(m=>document.getElementById('src-'+m).style.display = m===srcMode?'':'none');
+}));
+
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('in-file');
+let droppedFile = null;
+dropzone.addEventListener('click', ()=>fileInput.click());
+dropzone.addEventListener('dragover', e=>{e.preventDefault(); dropzone.classList.add('over');});
+dropzone.addEventListener('dragleave', ()=>dropzone.classList.remove('over'));
+dropzone.addEventListener('drop', e=>{e.preventDefault(); dropzone.classList.remove('over');
+  if(e.dataTransfer.files.length){ droppedFile = e.dataTransfer.files[0]; document.getElementById('drop-name').textContent = droppedFile.name; }});
+fileInput.addEventListener('change', ()=>{ if(fileInput.files.length){ droppedFile = fileInput.files[0];
+  document.getElementById('drop-name').textContent = droppedFile.name; }});
+
+function captureSource(){
+  if(srcMode==='link'){
+    const url = document.getElementById('in-url').value.trim();
+    const text = document.getElementById('in-text').value.trim();
+    if(!url && !text){ toast('Enter a URL or paste some text first.'); return null; }
+    return {kind:'link', url, title: document.getElementById('in-title').value.trim(), text};
+  }
+  if(srcMode==='file'){
+    if(!droppedFile){ toast('Choose a file first.'); return null; }
+    return {kind:'file', file: droppedFile, title: document.getElementById('in-title-file').value.trim(), url:''};
+  }
+  const obs = document.getElementById('in-obs').value.trim();
+  if(!obs){ toast('Describe the observation first.'); return null; }
+  return {kind:'text', text: obs, title: document.getElementById('in-title-obs').value.trim(), url:''};
+}
+
+function blankAnalysis(src){
+  return {weight:'', push:'', pull:'', desig1:'Push of the Present', summary: src.kind==='text'? src.text : '',
+    keywords:[], stir:'Social', implications:'', desig2:'Uncertainty', strength:50, rationale:'',
+    sectors:[], aiTitle:''};
+}
+
+document.getElementById('btn-analyze').addEventListener('click', async ()=>{
+  const src = captureSource(); if(!src) return;
+  pendingSource = src;
+  if(!backendUrl()){ setStep(1); document.getElementById('api-missing').style.display=''; toast('Backend not configured — use Manual entry, or set the backend URL in Settings.'); return; }
+  await runAnalysis(src);
+});
+document.getElementById('btn-manual').addEventListener('click', ()=>{
+  const src = captureSource(); if(!src) return;
+  pendingSource = src;
+  openReview(src, blankAnalysis(src), null);
+});
+document.getElementById('btn-reanalyze').addEventListener('click', async ()=>{
+  if(!pendingSource) return;
+  if(pendingSource.kind==='file' && !(pendingSource.file instanceof File)){ toast('Original file no longer available — edit manually.'); return; }
+  await runAnalysis(pendingSource);
+});
+
+async function runAnalysis(src){
+  setStep(2);
+  document.getElementById('analyzing-sub').textContent =
+    src.kind==='file' ? 'Reading '+ (src.file?.name||'file') +' and applying the Futures Triangle…'
+                      : 'Applying the Futures Triangle, STIRDEEPER and sector lenses…';
+  try{
+    const blocks = await buildContentBlocks(src);
+    const raw = await callClaude(blocks);
+    openReview(src, parseAnalysis(raw), null);
+  }catch(err){
+    openReview(src, blankAnalysis(src), String(err.message||err));
+  }
+}
+
+function openReview(src, a, errMsg){
+  pending = {src, a};
+  setStep(3);
+  document.getElementById('review-err').innerHTML = errMsg
+    ? '<div class="err-box"><b>AI analysis failed</b> — you can fill in the fields manually or re-run.\n'+esc(errMsg)+'</div>' : '';
+  document.getElementById('rv-title').value = src.title || a.aiTitle || (src.url? src.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60) : 'Untitled signal');
+  document.getElementById('rv-url').value = src.url || '';
+  document.getElementById('rv-analyst').value = settings.analyst || '';
+  document.getElementById('rv-summary').value = a.summary;
+  document.getElementById('rv-keywords').value = a.keywords.join(', ');
+  document.getElementById('rv-weight').value = a.weight;
+  document.getElementById('rv-push').value = a.push;
+  document.getElementById('rv-pull').value = a.pull;
+  document.getElementById('rv-implications').value = a.implications;
+  // stir select
+  document.getElementById('rv-stir').innerHTML = STIR.map(s=>'<option'+(s===a.stir?' selected':'')+'>'+s+'</option>').join('');
+  // designation pickers
+  const cls1 = {'Weight of the Past':'w','Push of the Present':'p','Pull of the Future':'f'};
+  document.getElementById('rv-desig').innerHTML = DESIG1.map(d=>
+    '<button class="desig-opt '+cls1[d]+(d===a.desig1?' on':'')+'" data-v="'+d+'">'+d.replace(' of the',' of')+'</button>').join('');
+  document.getElementById('rv-desig').querySelectorAll('.desig-opt').forEach(b=>b.addEventListener('click', ()=>{
+    document.getElementById('rv-desig').querySelectorAll('.desig-opt').forEach(x=>x.classList.toggle('on', x===b));
+  }));
+  // sectors
+  document.getElementById('rv-sectors').innerHTML = SECTORS.map(s=>
+    '<label><input type="checkbox" value="'+s+'"'+(a.sectors.includes(s)?' checked':'')+'> '+s+'</label>').join('');
+}
+
+document.getElementById('btn-discard').addEventListener('click', ()=>{ pending=null; pendingSource=null; resetSourceForm(); setStep(1); });
+
+document.getElementById('btn-submit').addEventListener('click', ()=>{
+  const pick = id => { const b=document.getElementById(id).querySelector('.desig-opt.on'); return b? b.dataset.v : null; };
+  const sig = {
+    id: uid(),
+    title: document.getElementById('rv-title').value.trim() || 'Untitled signal',
+    url: document.getElementById('rv-url').value.trim(),
+    analyst: document.getElementById('rv-analyst').value.trim(),
+    date: new Date().toISOString().slice(0,10),
+    sourceKind: pending? pending.src.kind : 'text',
+    summary: document.getElementById('rv-summary').value.trim(),
+    keywords: document.getElementById('rv-keywords').value.split(',').map(s=>s.trim()).filter(Boolean),
+    stir: document.getElementById('rv-stir').value,
+    desig1: pick('rv-desig') || 'Push of the Present',
+    weight: document.getElementById('rv-weight').value.trim(),
+    push: document.getElementById('rv-push').value.trim(),
+    pull: document.getElementById('rv-pull').value.trim(),
+    desig2: 'Uncertainty', strength: 55, rationale: '',   // set below — aggregated, never scanner-chosen
+    implications: document.getElementById('rv-implications').value.trim(),
+    sectors: Array.from(document.getElementById('rv-sectors').querySelectorAll('input:checked')).map(i=>i.value),
+    angleSeed: Math.random()
+  };
+  // Triangle v2.0 reading — an automatic aggregate of the Triangle v1.0 analysis:
+  // the AI derives it from its Weight/Push/Pull assessment; without AI it falls back
+  // to the v1.0 primary designation (Push→Driver, Pull→Uncertainty, Weight→Narrative).
+  const DERIVE2 = {'Push of the Present':'Driver','Pull of the Future':'Uncertainty','Weight of the Past':'Narrative'};
+  const a2 = pending && pending.a && pending.a.rationale ? pending.a : null;
+  if(a2){ sig.desig2 = a2.desig2; sig.strength = a2.strength; sig.rationale = a2.rationale; }
+  else { sig.desig2 = DERIVE2[sig.desig1]; sig.strength = 55;
+         sig.rationale = 'Derived from the Triangle v1.0 primary designation ('+sig.desig1+').'; }
+  settings.analyst = sig.analyst || settings.analyst; saveSettings();
+  signals.push(sig); saveSignals();
+  pending=null; pendingSource=null;
+  resetSourceForm(); setStep(1); renderStats();
+  if(backendUrl()){
+    api({action:'submit', signal:sig})
+      .then(()=>{ toast('Signal submitted to the shared database. '+signals.length+' in scan.'); fetchSignals(false); })
+      .catch(err=>toast('Saved locally, but NOT to the shared database: '+err.message));
+  } else {
+    toast('Signal saved locally (preview mode — no shared database configured).');
+  }
+});
+
+function resetSourceForm(){
+  ['in-url','in-title','in-text','in-title-file','in-title-obs','in-obs'].forEach(id=>document.getElementById(id).value='');
+  droppedFile=null; document.getElementById('drop-name').textContent=''; fileInput.value='';
+}
+
+/* ═════════════════════ SHARED VIZ HELPERS ═════════════════════ */
+const NS='http://www.w3.org/2000/svg';
+function svgEl(tag, attrs, parent){
+  const el = document.createElementNS(NS, tag);
+  for(const k in attrs) el.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(el);
+  return el;
+}
+const tip = document.getElementById('sig-tip');
+function showTip(evt, s, mode){
+  tip.innerHTML = '<b>'+esc(s.title)+'</b>'
+    + '<div class="tt-k">'+esc(mode==='v2' ? (s.desig2+' · '+s.strength+'%') : s.desig1)+' · '+esc(s.stir)+'</div>'
+    + '<div style="margin-top:3px">'+esc((s.summary||'').slice(0,120))+((s.summary||'').length>120?'…':'')+'</div>';
+  tip.classList.add('show'); moveTip(evt);
+}
+function moveTip(evt){
+  const pad=14, w=tip.offsetWidth, h=tip.offsetHeight;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  if(x+w>innerWidth-8) x=evt.clientX-w-pad;
+  if(y+h>innerHeight-8) y=evt.clientY-h-pad;
+  tip.style.left=x+'px'; tip.style.top=y+'px';
+}
+function hideTip(){ tip.classList.remove('show'); }
+
+function filterChips(containerId, state, onChange){
+  const el = document.getElementById(containerId);
+  let html = '<span class="f-label">Sort by STIRDEEPER</span>';
+  html += '<button class="fchip'+(state.stir===null&&state.desig===null?' on':'')+'" data-k="all">All signals</button>';
+  html += STIR.map(c=>{
+    const n = signals.filter(s=>s.stir===c).length;
+    return '<button class="fchip'+(state.stir===c?' on':'')+(n?'':' empty')+'" data-k="stir" data-v="'+c+'">'+c+(n? ' · '+n:'')+'</button>';
+  }).join('');
+  el.innerHTML = html;
+  el.querySelectorAll('.fchip').forEach(b=>b.addEventListener('click', ()=>{
+    if(b.dataset.k==='all'){ state.stir=null; state.desig=null; }
+    else state.stir = (state.stir===b.dataset.v)? null : b.dataset.v;
+    onChange();
+  }));
+}
+function applyFilter(state){
+  return signals.filter(s => (!state.stir || s.stir===state.stir) && (!state.desig || s.desig1===state.desig));
+}
+function fmtDate(d){ return d; }
+
+function detailHTML(s, mode){
+  const c1 = D1_COLOR[s.desig1], c2 = D2_COLOR[s.desig2];
+  const kw = (s.keywords||[]).map(k=>'<span class="chip">'+esc(k)+'</span>').join(' ');
+  return '<div class="det-h">'+esc(s.title)+'</div>'
+    + '<div class="det-meta">'
+    + '<span class="chip" style="background:'+(mode==='v2'?C['d'+(DESIG2.indexOf(s.desig2)+1)+'l']:C['d'+(DESIG1.indexOf(s.desig1)+1)+'l'])+';color:'+(mode==='v2'?c2:c1)+'">'+(mode==='v2'? esc(s.desig2)+' · '+s.strength+'%' : esc(s.desig1))+'</span>'
+    + '<span class="chip">'+esc(s.stir)+'</span>'
+    + (s.demo? '<span class="chip d4">demo</span>':'')
+    + '</div>'
+    + (s.url? '<a class="det-link" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url)+'</a>':'')
+    + '<div class="det-sec">Summary</div><div class="det-t">'+esc(s.summary||'—')+'</div>'
+    + (mode==='v2'
+       ? '<div class="det-sec" style="color:'+c2+'">v2.0 · '+esc(s.desig2)+' ('+s.strength+'%)</div><div class="det-t">'+esc(s.rationale||'—')+'</div>'
+         + '<div class="det-sec">Dubai implications</div><div class="det-t">'+esc(s.implications||'—')+'</div>'
+         + '<div class="det-sec">Sectors</div><div class="det-t">'+ (s.sectors&&s.sectors.length? s.sectors.map(esc).join(' · '):'—') +'</div>'
+       : '<div class="det-sec" style="color:'+C.d1+'">Weight of the Past</div><div class="det-t">'+esc(s.weight||'—')+'</div>'
+         + '<div class="det-sec" style="color:'+C.d2+'">Push of the Present</div><div class="det-t">'+esc(s.push||'—')+'</div>'
+         + '<div class="det-sec" style="color:'+C.d3+'">Pull of the Future</div><div class="det-t">'+esc(s.pull||'—')+'</div>'
+         + '<div class="det-sec">Dubai implications</div><div class="det-t">'+esc(s.implications||'—')+'</div>')
+    + '<div class="det-sec">Keywords</div><div class="det-meta">'+ (kw||'—') +'</div>'
+    + '<div class="det-t" style="margin-top:8px;font-size:10.5px;color:var(--tx3)">Added '+esc(fmtDate(s.date))+ (s.analyst? ' · '+esc(s.analyst):'') +'</div>'
+    + '<div class="det-actions"><button class="btn sm" onclick="deleteSignal(\''+s.id+'\')">Delete signal</button></div>';
+}
+function deleteSignal(id){
+  if(backendUrl()) api({action:'delete', id}).catch(err=>toast('Warning — not deleted from the shared database: '+err.message));
+  signals = signals.filter(s=>s.id!==id); saveSignals();
+  selectedSignal=null; renderStats(); renderRadar(); renderTriangle();
+  document.getElementById('radar-detail').innerHTML='<div class="det-empty">Signal deleted.</div>';
+  document.getElementById('tri-detail').innerHTML='<div class="det-empty">Signal deleted.</div>';
+  toast('Signal deleted.');
+}
+
+/* ═════════════════════ TAB 3 · RADAR (v1.0) ═════════════════════ */
+function daysAgo(dateStr){
+  const d = new Date(dateStr+'T00:00:00');
+  return Math.max(0, (Date.now() - d.getTime())/86400000);
+}
+/* Futures Triangle v1.0 — apex-up triangle (per KHDA slide model).
+   Edge regions: Push of the Present = left edge · Pull of the Future = right edge · Weight of the Past = bottom edge.
+   Newer signals sit nearer the centre. */
+function renderRadar(){
+  filterChips('radar-filters', radarFilter, renderRadar);
+  const svg = document.getElementById('radar-svg');
+  svg.innerHTML='';
+  const T ={x:500,y:70}, BL={x:150,y:650}, BR={x:850,y:650};
+  const cx=(T.x+BL.x+BR.x)/3, cy=(T.y+BL.y+BR.y)/3;
+  const EDGES = {
+    'Push of the Present': {A:T, B:BL, color:C.d2, label:'Push of the Present', lx:295, ly:340, anchor:'end'},
+    'Pull of the Future':  {A:T, B:BR, color:C.d3, label:'Pull of the Future',  lx:705, ly:340, anchor:'start'},
+    'Weight of the Past':  {A:BL,B:BR, color:C.d1, label:'Weight of the Past',  lx:500, ly:700, anchor:'middle'}
+  };
+  // body
+  svgEl('path',{d:`M ${T.x} ${T.y} L ${BR.x} ${BR.y} L ${BL.x} ${BL.y} Z`,
+    fill:'#FAFAFA', stroke:'rgba(0,0,0,.12)','stroke-width':1.2},svg);
+  // edge tints (clipped)
+  const clip = svgEl('clipPath',{id:'v1clip'},svg);
+  svgEl('path',{d:`M ${T.x} ${T.y} L ${BR.x} ${BR.y} L ${BL.x} ${BL.y} Z`},clip);
+  const tintG = svgEl('g',{'clip-path':'url(#v1clip)'},svg);
+  Object.values(EDGES).forEach((e,i)=>{
+    const mx=(e.A.x+e.B.x)/2, my=(e.A.y+e.B.y)/2;
+    const grad = svgEl('radialGradient',{id:'v1g'+i, cx:'50%',cy:'50%',r:'50%'},svg);
+    svgEl('stop',{offset:'0%','stop-color':e.color,'stop-opacity':.14},grad);
+    svgEl('stop',{offset:'100%','stop-color':e.color,'stop-opacity':0},grad);
+    svgEl('circle',{cx:mx,cy:my,r:250,fill:'url(#v1g'+i+')'},tintG);
+  });
+  // region divider lines centre→vertex
+  [T,BL,BR].forEach(v=> svgEl('line',{x1:cx,y1:cy,x2:v.x,y2:v.y,stroke:'rgba(0,0,0,.07)'},svg));
+  // edge labels (slide model: forces named around the triangle)
+  Object.values(EDGES).forEach(e=>{
+    const t=svgEl('text',{x:e.lx,y:e.ly,'text-anchor':e.anchor,'font-size':17,'font-weight':700,
+      fill:e.color,'font-family':"'DM Sans',sans-serif"},svg);
+    t.textContent=e.label;
+  });
+  // plot signals
+  const data = applyFilter(radarFilter);
+  data.forEach(sg=>{
+    const e = EDGES[sg.desig1] || EDGES['Push of the Present'];
+    const mx=(e.A.x+e.B.x)/2, my=(e.A.y+e.B.y)/2;
+    const seed = sg.angleSeed ?? 0.5, seed2 = (seed*97)%1;
+    const t = 0.18 + seed2*0.72;
+    const ex=e.B.x-e.A.x, ey=e.B.y-e.A.y, elen=Math.hypot(ex,ey);
+    const spread = (seed-0.5)*0.72*t;             // stays inside the wedge (region width ∝ t)
+    const x = cx + (mx-cx)*t + (ex/elen)*spread*elen*0.5;
+    const y = cy + (my-cy)*t + (ey/elen)*spread*elen*0.5;
+    const g = svgEl('g',{},svg);
+    svgEl('circle',{cx:x,cy:y,r:9,fill:e.color,stroke:'#FFFFFF','stroke-width':2,class:'dot-sig'},g);
+    g.addEventListener('mousemove', ev=>{ showTip(ev, sg, 'v1'); });
+    g.addEventListener('mouseleave', hideTip);
+    g.addEventListener('click', ()=>{ hideTip();
+      document.getElementById('radar-detail').innerHTML = detailHTML(sg,'v1'); });
+  });
+  if(!data.length){
+    const t=svgEl('text',{x:cx,y:cy-40,'text-anchor':'middle','font-size':13,fill:'#A1A1AA'},svg);
+    t.textContent='No signals match the current filter.';
+  }
+  document.getElementById('radar-legend').innerHTML =
+    DESIG1.map((d,i)=>'<div class="li"><span class="sw" style="background:'+D1_COLOR[d]+'"></span>'+d+'</div>').join('')
+    + '';
+}
+
+/* ═════════════════════ TAB 4 · TRIANGLE v2.0 ═════════════════════ */
+function renderTriangle(){
+  filterChips('tri-filters', triFilter, renderTriangle);
+  const svg = document.getElementById('tri-svg');
+  svg.innerHTML='';
+  // vertices per KHDA slide model: Uncertainties at the apex, Drivers bottom-left, Narratives bottom-right
+  const V = {
+    'Uncertainty': {x:500, y:105, color:C.d2, label:'Uncertainties', lx:500, ly:46, anchor:'middle',
+      sub:['Uncertainties are high-impact possibilities and potentialities','(rooted in the Push of the Present and/or the Pull of the Future)'], subY:64, subDir:1},
+    'Driver':      {x:165, y:625, color:C.d1, label:'Drivers',       lx:230, ly:668, anchor:'middle',
+      sub:['Drivers are major factors and forces and/or trends','(rooted in the Push of the Present and/or the Weight of the Past)'], subY:686, subDir:1},
+    'Narrative':   {x:835, y:625, color:C.d3, label:'Narratives',    lx:770, ly:668, anchor:'middle',
+      sub:['Narratives are common, dominant, and/or impactful stories','(rooted in the Weight of the Past or the Pull of the Future)'], subY:686, subDir:1}
+  };
+  const cx=(V.Driver.x+V.Uncertainty.x+V.Narrative.x)/3, cy=(V.Driver.y+V.Uncertainty.y+V.Narrative.y)/3;
+  // triangle body
+  svgEl('path',{d:`M ${V.Driver.x} ${V.Driver.y} L ${V.Uncertainty.x} ${V.Uncertainty.y} L ${V.Narrative.x} ${V.Narrative.y} Z`,
+    fill:'#FAFAFA', stroke:'rgba(0,0,0,.12)','stroke-width':1.2},svg);
+  // corner gradient tints, clipped to the triangle body
+  const clip = svgEl('clipPath',{id:'triclip'},svg);
+  svgEl('path',{d:`M ${V.Driver.x} ${V.Driver.y} L ${V.Uncertainty.x} ${V.Uncertainty.y} L ${V.Narrative.x} ${V.Narrative.y} Z`},clip);
+  const tintG = svgEl('g',{'clip-path':'url(#triclip)'},svg);
+  Object.values(V).forEach((v,i)=>{
+    const grad = svgEl('radialGradient',{id:'cg'+i, cx:'50%',cy:'50%',r:'50%'},svg);
+    svgEl('stop',{offset:'0%','stop-color':v.color,'stop-opacity':.18},grad);
+    svgEl('stop',{offset:'100%','stop-color':v.color,'stop-opacity':0},grad);
+    svgEl('circle',{cx:v.x,cy:v.y,r:230,fill:'url(#cg'+i+')'},tintG);
+  });
+  // strength guide rings from centre (33/66/100%)
+  [1/3,2/3,1].forEach(f=>{
+    svgEl('path',{d:trianglePathAt(V,cx,cy,f), fill:'none', stroke:'rgba(0,0,0,.07)',
+      'stroke-dasharray': f===1?'none':'3 4'},svg);
+  });
+  // centre point
+  svgEl('circle',{cx,cy,r:4,fill:'#A1A1AA'},svg);
+  // axes centre→vertex
+  Object.values(V).forEach(v=> svgEl('line',{x1:cx,y1:cy,x2:v.x,y2:v.y,stroke:'rgba(0,0,0,.06)'},svg));
+  // vertex labels + slide definitions
+  Object.values(V).forEach(v=>{
+    const t=svgEl('text',{x:v.lx,y:v.ly,'text-anchor':v.anchor,'font-size':17,'font-weight':700,fill:v.color,
+      'font-family':"'DM Sans',sans-serif"},svg);
+    t.textContent=v.label;
+    v.sub.forEach((line,i)=>{
+      const st=svgEl('text',{x:v.lx,y:v.subY+i*13,'text-anchor':v.anchor,'font-size':9.5,fill:'#A1A1AA'},svg);
+      st.textContent=line;
+    });
+  });
+  // plot signals: position = centre + (vertex−centre)·(strength/100), plus small tangential jitter
+  const data = signals.filter(s => (!triFilter.stir || s.stir===triFilter.stir));
+  data.forEach(s=>{
+    const v = V[s.desig2] || V.Uncertainty;
+    const f = Math.max(0.04, (s.strength||50)/100);
+    const seed=(s.angleSeed ?? .5), j=(seed-0.5)*0.18*(1-f); // jitter shrinks to zero at the corners
+    // perpendicular jitter
+    const dx=v.x-cx, dy=v.y-cy, len=Math.hypot(dx,dy);
+    const px=-dy/len, py=dx/len;
+    const x = cx + dx*f + px*j*len;
+    const y = cy + dy*f + py*j*len;
+    const g = svgEl('g',{},svg);
+    svgEl('circle',{cx:x,cy:y,r:9,fill:v.color,stroke:'#FFFFFF','stroke-width':2,class:'dot-sig'},g);
+    g.addEventListener('mousemove', e=>{ showTip(e, s, 'v2'); });
+    g.addEventListener('mouseleave', hideTip);
+    g.addEventListener('click', ()=>{ hideTip();
+      document.getElementById('tri-detail').innerHTML = detailHTML(s,'v2'); });
+  });
+  if(!data.length){
+    const t=svgEl('text',{x:cx,y:cy-30,'text-anchor':'middle','font-size':13,fill:'#A1A1AA'},svg);
+    t.textContent='No signals match the current filter.';
+  }
+  document.getElementById('tri-legend').innerHTML =
+    DESIG2.map(d=>'<div class="li"><span class="sw" style="background:'+D2_COLOR[d]+'"></span>'+D2_PLURAL[d]+'</div>').join('')
+    + '<div class="li" style="color:var(--tx3)">· distance from centre = strength of categorisation</div>';
+  renderClusters(data);
+  renderSectors();
+}
+function trianglePathAt(V,cx,cy,f){
+  const p = Object.values(V).map(v=>[cx+(v.x-cx)*f, cy+(v.y-cy)*f]);
+  return `M ${p[0][0]} ${p[0][1]} L ${p[1][0]} ${p[1][1]} L ${p[2][0]} ${p[2][1]} Z`;
+}
+
+/* clusters: group by v2 designation, then by shared keyword stem */
+function renderClusters(data){
+  const row = document.getElementById('cluster-row');
+  const groups = {};
+  DESIG2.forEach(d=>groups[d]=data.filter(s=>s.desig2===d));
+  let html='';
+  DESIG2.forEach(d=>{
+    const g=groups[d]; if(!g.length) return;
+    // find most common keyword tokens within group
+    const counts={};
+    g.forEach(s=>(s.keywords||[]).forEach(k=>{
+      const key=k.toLowerCase(); counts[key]=(counts[key]||0)+1; }));
+    const shared = Object.entries(counts).filter(([k,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>k);
+    const avg = Math.round(g.reduce((t,s)=>t+(s.strength||50),0)/g.length);
+    html += '<div class="clus" style="border-left:3px solid '+D2_COLOR[d]+'"><b>'+D2_PLURAL[d]+' · '+g.length+'</b><br>'
+      + (shared.length? 'Shared themes: '+shared.map(esc).join(', ')+'.<br>' : 'No shared themes yet — signals are dispersed.<br>')
+      + 'Average strength '+avg+'% — '+ (avg>70?'a strongly characterised cluster.':avg>40?'moderately characterised.':'still ambiguous; worth debating.')
+      + '</div>';
+  });
+  row.innerHTML = html || '<div class="clus">No signals yet — submit signals in the Signal Input tab to see clusters.</div>';
+}
+
+/* sector-specific analysis */
+function renderSectors(){
+  const wrap = document.getElementById('sector-cards');
+  wrap.innerHTML = SECTORS.map(sec=>{
+    const list = signals.filter(s=>(s.sectors||[]).includes(sec));
+    const inner = list.length
+      ? list.slice(0,6).map(s=>{
+          const c2=D2_COLOR[s.desig2];
+          const excerpt = sectorExcerpt(s, sec);
+          return '<div class="simp"><div class="simp-h" onclick="focusSignal(\''+s.id+'\')">'
+            + '<span style="color:'+c2+'">●</span> '+esc(s.title)+'</div>'
+            + '<div class="simp-t">'+esc(excerpt)+'</div></div>';
+        }).join('') + (list.length>6? '<div class="simp-none">+'+(list.length-6)+' more…</div>':'')
+      : '<div class="simp-none">No signals tagged to this sector yet.</div>';
+    return '<div class="seccard"><div class="seccard-h">'+sec+'<span>'+list.length+'</span></div>'+inner+'</div>';
+  }).join('');
+}
+function sectorExcerpt(s, sector){
+  const text = s.implications||s.summary||'';
+  // try to find the sentence mentioning the sector
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const kw = sector.split(' ')[0].toLowerCase().replace('&','');
+  const hit = sentences.find(x=>x.toLowerCase().includes(kw.slice(0,6)));
+  const out = hit || sentences[0] || '';
+  return out.length>180? out.slice(0,177)+'…' : out;
+}
+function focusSignal(id){
+  const s = signals.find(x=>x.id===id); if(!s) return;
+  document.getElementById('tri-detail').innerHTML = detailHTML(s,'v2');
+  document.querySelector('.detail').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+/* ═════════════════════ SETTINGS / DATA ═════════════════════ */
+document.getElementById('btn-refresh').addEventListener('click', ()=>fetchSignals(true));
+const modal = document.getElementById('modal-settings');
+document.getElementById('btn-settings').addEventListener('click', ()=>{
+  document.getElementById('set-backend').value = settings.backendUrl||'';
+  document.getElementById('set-model').value = settings.model;
+  document.getElementById('set-analyst').value = settings.analyst;
+  modal.classList.add('show');
+});
+document.getElementById('btn-set-close').addEventListener('click', ()=>modal.classList.remove('show'));
+modal.addEventListener('click', e=>{ if(e.target===modal) modal.classList.remove('show'); });
+document.getElementById('btn-set-save').addEventListener('click', ()=>{
+  settings.backendUrl = document.getElementById('set-backend').value.trim();
+  settings.model = document.getElementById('set-model').value;
+  settings.analyst = document.getElementById('set-analyst').value.trim();
+  saveSettings(); modal.classList.remove('show');
+  document.getElementById('api-missing').style.display = backendUrl()? 'none':'';
+  toast('Settings saved.'); fetchSignals(false);
+});
+function csvEsc(v){ return '"'+String(v??'').replace(/"/g,'""')+'"'; }
+function exportCSV(){
+  const cols = ['Title','Date','Scanner','Source URL','Summary','Keywords','STIRDEEPER',
+    'FT1 Primary Designation','FT1 Weight of the Past','FT1 Push of the Present','FT1 Pull of the Future',
+    'FT2 Designation','FT2 Strength (%)','FT2 Rationale','Dubai Implications','Affected Sectors','Demo'];
+  const rows = signals.map(s=>[
+    s.title, s.date, s.analyst, s.url, s.summary, (s.keywords||[]).join('; '), s.stir,
+    s.desig1, s.weight, s.push, s.pull,
+    s.desig2, (s.strength??''), s.rationale, s.implications, (s.sectors||[]).join('; '), s.demo?'yes':''
+  ]);
+  const csv = '\ufeff' + [cols].concat(rows).map(r=>r.map(csvEsc).join(',')).join('\r\n');
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'khda-signals-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('CSV exported — all fields including Triangle v1.0 and v2.0 analyses.');
+}
+document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+document.getElementById('btn-lib-export').addEventListener('click', exportCSV);
+document.getElementById('btn-export').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify({exported:new Date().toISOString(), signals}, null, 2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'khda-signals-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click(); URL.revokeObjectURL(a.href);
+});
+document.getElementById('btn-import').addEventListener('click', ()=>document.getElementById('import-file').click());
+document.getElementById('import-file').addEventListener('change', async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const j = JSON.parse(await f.text());
+    const arr = Array.isArray(j)? j : j.signals;
+    if(!Array.isArray(arr)) throw new Error('No signals array found');
+    const ids = new Set(signals.map(s=>s.id));
+    let added=0;
+    arr.forEach(s=>{ if(s && s.id && !ids.has(s.id)){ signals.push(s); added++; } });
+    saveSignals(); renderStats(); renderRadar(); renderTriangle();
+    toast('Imported '+added+' signal'+(added===1?'':'s')+'.');
+  }catch(err){ toast('Import failed: '+err.message); }
+  e.target.value='';
+});
+document.getElementById('btn-demo-remove').addEventListener('click', ()=>{
+  const before=signals.length;
+  signals = signals.filter(s=>!s.demo); saveSignals();
+  renderStats(); renderRadar(); renderTriangle();
+  toast('Removed '+(before-signals.length)+' demo signals.');
+});
+document.getElementById('btn-clear').addEventListener('click', ()=>{
+  if(!confirm('Delete ALL signals? Export first if you want to keep them.')) return;
+  signals=[]; saveSignals(); renderStats(); renderRadar(); renderTriangle();
+  toast('All signals cleared.');
+});
+
+/* ═════════════════════ DEMO SIGNALS (marked demo:true — remove via Settings) ═════════════════════ */
+const DEMO_SIGNALS = [
+{id:'demo01', demo:true, title:'UAE mandates AI curriculum across all public school grades', url:'https://example.com/uae-ai-curriculum', analyst:'Demo', date:'2026-08-18', sourceKind:'link',
+ summary:'The UAE has introduced AI as a formal subject across public school grades, with private-school adoption widely expected to follow. The move signals that AI literacy is being treated as foundational, alongside language and mathematics. Implementation depends heavily on teacher readiness and new assessment models. Regional and international systems are watching Dubai as an early mover.',
+ keywords:['AI in education','curriculum reform','AI literacy','teacher readiness','policy'], stir:'Tech', desig1:'Push of the Present',
+ weight:'Legacy curricula and examination structures were built around content recall, and retraining a large teaching workforce takes years. Yet the system\'s strong central steering capacity is an inherited asset that makes rapid rollout plausible.',
+ push:'AI adoption in classrooms is now measurable and accelerating, with vendors, ministries and parents all creating buzz around AI literacy as a core competency.',
+ pull:'Weak signals point toward AI-native schooling in which the curriculum itself is dynamically personalised, raising questions about what a "grade level" even means.',
+ desig2:'Driver', strength:82, rationale:'A well-resourced, policy-backed force already reshaping curricula — reliably directional.',
+ implications:'Nurseries will face pressure to introduce age-appropriate computational play. Private schools must localise the mandate within diverse curricula (IB, British, Indian). Higher education institutions will need to redesign entry expectations as AI-literate cohorts arrive. Vocational and training institutes gain an opening for teacher up-skilling programmes at scale.',
+ sectors:['Private Schools','Higher Education','Vocational & Training'], angleSeed:0.18},
+
+{id:'demo02', demo:true, title:'Micro-credential stacking begins to rival degrees for first jobs', url:'https://example.com/microcredentials', analyst:'Demo', date:'2026-08-05', sourceKind:'link',
+ summary:'Several Gulf employers now accept stacked micro-credentials in lieu of a bachelor\'s degree for entry-level digital roles. Universities are responding with credit-bearing short courses and modular pathways. The shift is most visible in technology, logistics and design occupations. If it consolidates, the boundary between higher education and training will blur substantially.',
+ keywords:['micro-credentials','skills-first hiring','modular learning','reskilling','higher education'], stir:'Economic', desig1:'Pull of the Future',
+ weight:'Degree-centric visa rules, professional licensure and parental expectations still anchor the system to traditional qualifications.',
+ push:'Employers increasingly advertise skills-first roles, and platforms report rapid growth in short-course enrolment across the region.',
+ pull:'A plausible future in which learners assemble personalised qualification portfolios could reshape both universities and training institutes.',
+ desig2:'Uncertainty', strength:68, rationale:'Genuinely open whether stacking complements or substitutes degrees — regulation could tip it either way.',
+ implications:'Higher education institutions face unbundling pressure and must decide whether to certify competitors\' credentials. Vocational and training institutes gain status as their offerings become stackable toward recognised awards. Private schools will field parent questions about whether university remains the default. Nurseries are largely unaffected directly.',
+ sectors:['Higher Education','Vocational & Training','Private Schools'], angleSeed:0.62},
+
+{id:'demo03', demo:true, title:'Dubai population growth drives record school seat demand', url:'https://example.com/enrolment-surge', analyst:'Demo', date:'2026-07-30', sourceKind:'link',
+ summary:'Sustained population inflows have pushed private school enrolment in Dubai to record levels, with waiting lists in popular curricula. Operators are announcing new campuses and expansions across emerging residential districts. Affordability segmentation is widening between premium and value schools. Capacity planning is becoming a central regulatory concern.',
+ keywords:['enrolment growth','school capacity','population growth','affordability','private schools'], stir:'Demographic', desig1:'Push of the Present',
+ weight:'Land allocation cycles and multi-year build times mean supply always lags demand; established operators\' brand power shapes where families apply.',
+ push:'Demographic data show strong, well-evidenced momentum: net migration, new residential corridors, and record enrolments quarter on quarter.',
+ pull:'Weak signals of modular campuses and shared-facility schooling hint at faster, cheaper capacity models.',
+ desig2:'Driver', strength:88, rationale:'Demography is the classic driver — measurable, directional, and already forcing decisions.',
+ implications:'Nurseries see feeder demand rise and new entrants in emerging districts. Private schools face capacity, staffing and affordability pressures simultaneously. Higher education institutions can expect larger domestic cohorts within a decade. Vocational and training institutes may absorb demand from families priced out of premium academic tracks.',
+ sectors:['Nurseries','Private Schools','Higher Education'], angleSeed:0.41},
+
+{id:'demo04', demo:true, title:'Parents organise against screen-heavy classrooms', url:'https://example.com/screen-backlash', analyst:'Demo', date:'2026-08-14', sourceKind:'link',
+ summary:'Parent groups in several countries are campaigning for low-screen or screen-free early years and primary classrooms, citing attention and wellbeing concerns. Some jurisdictions have restricted personal devices in schools. The movement collides with simultaneous pushes for AI-enabled learning. Schools are caught between two strongly held visions of good education.',
+ keywords:['screen time','wellbeing','parent voice','early years','attention'], stir:'Social', desig1:'Weight of the Past',
+ weight:'A deep cultural memory of "real" schooling — books, handwriting, face-to-face instruction — is being mobilised as a corrective anchor, and carries valuable insights about childhood development.',
+ push:'Wellbeing research and visible parent activism are creating measurable pressure on device policies.',
+ pull:'An emerging image of "tech-intentional" schools that are selectively analogue could become a premium differentiator.',
+ desig2:'Narrative', strength:74, rationale:'Its power is as a story about childhood — organising parental choice more than any single policy.',
+ implications:'Nurseries face the sharpest scrutiny on screen exposure and can differentiate on analogue pedagogy. Private schools must articulate a defensible device philosophy to two opposing parent camps. Higher education institutions are less exposed but teacher-education programmes must address the debate. Vocational and training institutes see demand for digital-wellbeing training for educators.',
+ sectors:['Nurseries','Private Schools','Vocational & Training'], angleSeed:0.83},
+
+{id:'demo05', demo:true, title:'Teacher shortage deepens as global competition for educators intensifies', url:'https://example.com/teacher-shortage', analyst:'Demo', date:'2026-06-20', sourceKind:'link',
+ summary:'International teacher recruitment is tightening as source countries raise pay and retention incentives. Dubai schools report longer vacancy cycles for specialist subjects. Salary expectations are rising, with implications for fee structures. Alternative staffing models — shared specialists, remote instruction, para-educators — are being trialled.',
+ keywords:['teacher shortage','recruitment','retention','AI in education','teacher pay'], stir:'Industry', desig1:'Push of the Present',
+ weight:'Reliance on expatriate recruitment pipelines is a structural inheritance; certification and equivalency rules slow alternative routes into teaching.',
+ push:'Vacancy data, salary inflation and recruitment-cycle length all evidence a tightening global market for educators.',
+ pull:'Weak signals of AI co-teachers and locally grown educator pipelines suggest a restructured profession.',
+ desig2:'Driver', strength:71, rationale:'A supply-side force already constraining school growth plans across the ecosystem.',
+ implications:'Nurseries compete for early-childhood specialists against better-paying school groups. Private schools face cost pressure that feeds into fees and may accelerate AI-assisted instruction. Higher education institutions have an opening to build teacher-education provision in Dubai. Vocational and training institutes can scale certification and conversion programmes for career-changers.',
+ sectors:['Nurseries','Private Schools','Higher Education','Vocational & Training'], angleSeed:0.29},
+
+{id:'demo06', demo:true, title:'First fully AI-personalised school opens with no year groups', url:'https://example.com/ai-school', analyst:'Demo', date:'2026-08-22', sourceKind:'link',
+ summary:'A start-up school abroad has opened with no fixed year groups: an AI system sequences each child\'s learning while human staff act as coaches and mentors. Early coverage is polarised between excitement and alarm. Accreditation bodies have not yet determined how to evaluate it. Whether it is a template or a cautionary tale remains open.',
+ keywords:['AI in education','personalised learning','school models','accreditation','AI tutors'], stir:'Tech', desig1:'Pull of the Future',
+ weight:'Age-graded cohorts are among the oldest structures in schooling, embedded in regulation, assessment and parental expectations.',
+ push:'Adaptive-learning platforms are widely deployed, and venture funding for AI-native school models is growing.',
+ pull:'This is a live image of a possible future for schooling — if outcomes impress, it could reshape what parents and regulators demand.',
+ desig2:'Uncertainty', strength:85, rationale:'A textbook uncertainty: plausible, high-impact, and could resolve as breakthrough or bust.',
+ implications:'Nurseries may see AI-sequenced early-learning products marketed to parents. Private schools should watch for licensing questions if similar models seek entry to Dubai. Higher education institutions face upstream effects on admissions if transcripts become competency graphs. Vocational and training institutes could adopt the coaching-plus-AI model faster than schools.',
+ sectors:['Private Schools','Higher Education','Nurseries'], angleSeed:0.55},
+
+{id:'demo07', demo:true, title:'Green skills requirements enter Gulf employment standards', url:'https://example.com/green-skills', analyst:'Demo', date:'2026-05-12', sourceKind:'link',
+ summary:'Sustainability competencies are appearing in Gulf employment standards and procurement rules, from energy auditing to circular-economy literacy. Training providers are racing to certify green skills at scale. Schools are being asked how curricula build climate capability. The trend links national net-zero commitments directly to education outcomes.',
+ keywords:['green skills','sustainability','net-zero','workforce','policy'], stir:'Environmental', desig1:'Push of the Present',
+ weight:'Curricula historically treat sustainability as an enrichment theme rather than an assessed competency; energy-sector legacies shape what "skills" are valued.',
+ push:'Policy commitments, procurement rules and employer demand provide well-evidenced momentum for green-skills certification.',
+ pull:'An emerging vision of regenerative, climate-adapted campuses could redefine school infrastructure itself.',
+ desig2:'Driver', strength:57, rationale:'Directionally reliable but its pace depends on enforcement — a moderate-strength driver.',
+ implications:'Nurseries can embed nature-based learning as an early differentiator. Private schools will be asked to evidence climate capability in curricula and operations. Higher education institutions should align programmes with emerging green-job taxonomies. Vocational and training institutes are the front line for certifying the existing workforce.',
+ sectors:['Vocational & Training','Higher Education','Private Schools'], angleSeed:0.72},
+
+{id:'demo08', demo:true, title:'"University is optional" discourse trends among Gen Alpha parents', url:'https://example.com/university-optional', analyst:'Demo', date:'2026-08-10', sourceKind:'text',
+ summary:'Social platforms show a growing discourse among younger parents questioning whether university will matter for their children\'s success. Creator-economy income stories and AI anxiety both feed the narrative. Surveys still show strong regional preference for degrees, but the conversation is shifting. The story itself may shape choices before labour markets actually change.',
+ keywords:['parent voice','value of degrees','creator economy','Gen Alpha','skills-first hiring'], stir:'Social', desig1:'Pull of the Future',
+ weight:'Degree prestige is deeply woven into family aspiration and social signalling across the region, and resists narrative change.',
+ push:'Measurable growth in alternative-pathway content and skills-first job postings gives the discourse present-day fuel.',
+ pull:'If the story consolidates, demand could tilt toward portfolios, apprenticeships and entrepreneurial tracks well before employers formally change requirements.',
+ desig2:'Narrative', strength:81, rationale:'Operates almost entirely as a story that organises parental and learner behaviour.',
+ implications:'Nurseries and private schools will meet parents asking for entrepreneurial and portfolio-building experiences earlier. Private schools may need dual narratives: university-ready and venture-ready. Higher education institutions must articulate value beyond credentialing. Vocational and training institutes stand to benefit if the narrative normalises non-degree pathways.',
+ sectors:['Private Schools','Higher Education','Vocational & Training'], angleSeed:0.36},
+
+{id:'demo09', demo:true, title:'Longevity economy creates demand for 60+ learners', url:'https://example.com/longevity-learning', analyst:'Demo', date:'2026-04-08', sourceKind:'link',
+ summary:'As healthy lifespans extend, education providers globally are piloting programmes for learners over 60 — from reskilling for encore careers to cognitive-health curricula. The Gulf\'s demographic profile is young, but its policy interest in longevity is strong. Lifelong learning may become a literal, multi-decade proposition. Education systems designed around childhood face a definitional stretch.',
+ keywords:['lifelong learning','longevity','reskilling','demographics','adult education'], stir:'Demographic', desig1:'Pull of the Future',
+ weight:'Institutions, funding models and regulation all assume education is front-loaded into the first quarter of life.',
+ push:'Longevity research funding and early "encore career" programmes are visible but still niche.',
+ pull:'A weak signal today, but one that could redefine the ecosystem\'s boundaries: education as a 70-year service, not a 20-year one.',
+ desig2:'Uncertainty', strength:44, rationale:'Direction plausible but timing and regional relevance are wide open — a soft uncertainty near the centre.',
+ implications:'Nurseries could see intergenerational learning models emerge. Private schools are minimally affected near-term. Higher education institutions can pilot encore-learner programmes and alumni re-entry. Vocational and training institutes are the natural early home for 50+ reskilling demand.',
+ sectors:['Higher Education','Vocational & Training'], angleSeed:0.68},
+
+{id:'demo10', demo:true, title:'Wellbeing inspection metrics proposed alongside academic outcomes', url:'https://example.com/wellbeing-metrics', analyst:'Demo', date:'2026-08-24', sourceKind:'link',
+ summary:'Several school systems are piloting inspection frameworks that weight student wellbeing alongside attainment. Measurement approaches remain contested, from survey instruments to behavioural indicators. Advocates argue it corrects an over-narrow definition of school quality; critics fear gaming and measurement burden. The debate reframes what "a good school" means.',
+ keywords:['wellbeing','inspection','school quality','measurement','student outcomes'], stir:'Political', desig1:'Push of the Present',
+ weight:'Inspection regimes built on attainment data are institutionally entrenched, yet their public credibility is an asset any new framework must carry forward.',
+ push:'Post-pandemic wellbeing concern is well-evidenced in parent surveys, policy papers and pilot frameworks across multiple systems.',
+ pull:'An emerging image of schools accountable for flourishing, not only attainment, could reorder league tables and school choice.',
+ desig2:'Narrative', strength:52, rationale:'Currently powered by the "whole child" story; whether it hardens into policy is secondary to its organising force.',
+ implications:'Nurseries already operate wellbeing-first and could shape early-years metrics. Private schools would need new data practices and staff capability if inspection frameworks evolve. Higher education institutions may face parallel expectations on student mental health. Vocational and training institutes can offer wellbeing-measurement training for school staff.',
+ sectors:['Nurseries','Private Schools','Higher Education','Vocational & Training'], angleSeed:0.47}
+];
+
+/* ═════════════════════ INIT ═════════════════════ */
+loadState();
+renderStats();
+setStep(1);
+fetchSignals(false);
+setInterval(()=>fetchSignals(false), 120000);   // pick up teammates' submissions every 2 min
+</script>
+</body>
+</html>
