@@ -143,6 +143,45 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
 .meth-note{background:var(--ml);border:1px solid rgba(123,29,65,.14);border-radius:var(--rl);
   padding:14px 16px;font-size:11.5px;color:var(--tx2);line-height:1.6;margin-top:10px}
 .meth-note b{color:var(--m)}
+.hero-btn{display:inline-block;margin-top:14px;font-size:12px;font-weight:600;color:#fff;
+  border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:7px 16px;text-decoration:none;transition:all .12s}
+.hero-btn:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.ft-sliders{display:flex;flex-direction:column;gap:8px}
+.ft-slide{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center}
+.ft-slide .fs-label{font-size:11px;font-weight:700;letter-spacing:.04em}
+.ft-slide input[type=range]{width:100%}
+.ft-slide .fs-val{font-family:var(--mono);font-size:12px;text-align:right}
+.ft-slide.w .fs-label,.ft-slide.w .fs-val{color:var(--d1)} .ft-slide.w input{accent-color:var(--d1)}
+.ft-slide.p .fs-label,.ft-slide.p .fs-val{color:var(--d2)} .ft-slide.p input{accent-color:var(--d2)}
+.ft-slide.f .fs-label,.ft-slide.f .fs-val{color:var(--d3)} .ft-slide.f input{accent-color:var(--d3)}
+.board-form{display:grid;grid-template-columns:180px 160px 1fr auto;gap:8px;align-items:start;margin-bottom:14px}
+.board-form input,.board-form select,.board-form textarea{border:1px solid var(--bdr2);border-radius:8px;
+  background:var(--sur);padding:9px 12px;font-size:12.5px;outline:none;width:100%}
+.board-form textarea{resize:vertical;min-height:42px}
+.board{columns:4 240px;column-gap:14px}
+.note-card{break-inside:avoid;border:0;border-radius:2px;padding:16px 15px 12px;margin-bottom:14px;position:relative;
+  min-height:110px;box-shadow:0 4px 9px rgba(0,0,0,.13), 0 1px 2px rgba(0,0,0,.08);
+  background-image:linear-gradient(to bottom, rgba(0,0,0,.045) 0, rgba(0,0,0,0) 18px)}
+.note-card:nth-child(4n+1){transform:rotate(-1.3deg)}
+.note-card:nth-child(4n+2){transform:rotate(0.9deg)}
+.note-card:nth-child(4n+3){transform:rotate(-0.5deg)}
+.note-card:nth-child(4n){transform:rotate(1.4deg)}
+.note-card:hover{transform:rotate(0deg) scale(1.02);z-index:2}
+.note-card .nc-text{font-size:12.5px;line-height:1.6;white-space:pre-wrap;color:#3a3630}
+.note-card .nc-meta{font-size:10px;color:rgba(0,0,0,.45);margin-top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.note-card .nc-meta .chip{background:rgba(255,255,255,.55)}
+.note-card .nc-del{position:absolute;top:5px;right:7px;border:0;background:none;color:rgba(0,0,0,.3);
+  cursor:pointer;font-size:13px;line-height:1;padding:2px}
+.note-card .nc-del:hover{color:var(--red)}
+.sense-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:15px 16px;margin-bottom:10px;cursor:pointer;transition:border .12s}
+.sense-card:hover{border-color:var(--bdr2)}
+.sense-card.sel{border-color:var(--m)}
+.sense-card .sn-id{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;margin-bottom:4px}
+.sense-card .sn-h{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:5px}
+.sense-card .sn-t{font-size:11.5px;color:var(--tx2);line-height:1.6}
+.sense-col-h{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding-bottom:8px;border-bottom:1px solid var(--bdr);margin-bottom:10px}
+@media (max-width:900px){.board-form{grid-template-columns:1fr 1fr}.board-form textarea{grid-column:1/-1}}
 .librow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--bdr);cursor:pointer;align-items:center;flex-wrap:wrap}
 .librow:last-child{border-bottom:0}
 .librow:hover .librow-t{color:var(--m)}
@@ -284,11 +323,12 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
   <div class="tb-tabs" role="tablist">
     <button class="tb-tab on" data-tab="overview" role="tab">Overview &amp; Methodology</button>
     <button class="tb-tab" data-tab="input" role="tab">Signal Input</button>
+    <button class="tb-tab" data-tab="wesee" role="tab">Discussion</button>
     <button class="tb-tab" data-tab="radar" role="tab">Triangle v1.0</button>
     <button class="tb-tab" data-tab="triangle2" role="tab">Triangle v2.0 &amp; Sectors</button>
   </div>
   <div class="tb-right">
-    <div class="tb-badge">LIVE v0.3</div>
+    <div class="tb-badge">LIVE v0.5</div>
     <div class="tb-count" id="tb-count">0 signals</div>
     <button class="btn sm" id="btn-refresh" title="Reload the latest signals from the shared database">↻ Refresh</button>
     <button class="tb-gear" id="btn-settings" title="Settings">⚙</button>
@@ -306,6 +346,7 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
         or weak (minimal evidence, originates from an uncommon resource, and unclear impact) depending on context and
         perspective. Both are valuable for understanding the factors and forces that can and might shape the future of
         education in Dubai. Follow the instructions below to contribute!</div>
+      <a class="hero-btn" href="mailto:john.sweeney@khda.gov.ae?subject=Signals%20Platform%20feedback">✉ Send feedback on the platform</a>
     </div>
 
     <div class="sec">How to contribute</div>
@@ -352,20 +393,18 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
     <div class="grid2">
       <div class="card">
         <div class="hcol-h">Triangle v1.0 <span>Classic framing · Radar tab</span></div>
-        <div class="hcol-t">Each signal receives a full three-corner analysis and a <b>primary designation</b> —
-          Weight, Push, or Pull. The Triangle v1.0 tab plots the scan on the triangle itself: each signal sits in
-          the region of its designated force, so the team can see at a glance where scanning attention is
-          accumulating and where the field is thin.</div>
+        <div class="hcol-t">Each signal receives a full three-corner analysis, and the <b>scanner sets the balance</b> across
+          Weight, Push, and Pull — signals rarely sit firmly in one corner. The Triangle v1.0 tab places each signal
+          by that balance: firmly toward one force, or between them, with an even mix at the centre.</div>
       </div>
       <div class="card">
         <div class="hcol-h">Triangle v2.0 <span>Interpretive framing · Triangle tab</span></div>
-        <div class="hcol-t">The second reading re-interprets each signal as a <b class="c-d1">Driver</b> (a force
-          reliably shaping change), an <b class="c-d2">Uncertainty</b> (a genuinely open question that could break
-          multiple ways), or a <b class="c-d3">Narrative</b> (a story or image of the future that organises how
-          people act). Signals are plotted from a neutral centre-point: the closer a signal sits to a corner, the
-          stronger — more extreme — that categorisation is. Signals near the centre are ambiguous and worth debating.
-          The v2.0 reading is generated automatically as an aggregate of each signal's full v1.0 analysis — it is
-          not chosen by the scanner.</div>
+        <div class="hcol-t">The second pass is a <b>sensemaking layer</b>, not a filter: <b class="c-d1">Drivers</b> (forces
+          reliably shaping change), <b class="c-d2">Uncertainties</b> (critical hinges that could break multiple
+          ways), and <b class="c-d3">Narratives</b> (the stories in circulation) are synthesised by AI across the
+          WHOLE v1.0 scan — each a named, aggregate reading citing its contributing signals, plotted from the
+          centre by how strongly the scan characterises it, together with a short reading of how the three forces
+          are acting on each other.</div>
       </div>
     </div>
 
@@ -478,8 +517,14 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
         <div class="field"><label>Keywords <span style="text-transform:none;letter-spacing:0">(comma-separated)</span></label><input type="text" id="rv-keywords"></div>
         <div class="review-cols">
           <div class="field"><label>STIRDEEPER category</label><select id="rv-stir"></select></div>
-          <div class="field"><label>Primary designation (Triangle v1.0)</label>
-            <div class="desig-row" id="rv-desig"></div>
+          <div class="field"><label>Where does this signal sit? — your call</label>
+            <div class="ft-sliders">
+              <div class="ft-slide w"><span class="fs-label">Weight of the Past</span><input type="range" id="rv-sc-w" min="0" max="100" value="50"><span class="fs-val" id="rv-sc-w-val">50</span></div>
+              <div class="ft-slide p"><span class="fs-label">Push of the Present</span><input type="range" id="rv-sc-p" min="0" max="100" value="50"><span class="fs-val" id="rv-sc-p-val">50</span></div>
+              <div class="ft-slide f"><span class="fs-label">Pull of the Future</span><input type="range" id="rv-sc-f" min="0" max="100" value="50"><span class="fs-val" id="rv-sc-f-val">50</span></div>
+            </div>
+            <div class="hint">Signals rarely sit firmly in one corner — set the balance as you read it. The triangle places
+              the signal by this mix (<span id="rv-ai-desig"></span>).</div>
           </div>
         </div>
       </div>
@@ -511,11 +556,31 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
   </div>
 </div>
 
+<!-- ══════════ TAB · WHAT WE SEE ══════════ -->
+<div class="pane" id="pane-wesee">
+  <div class="pg">
+    <div class="sec" style="margin-top:2px">Discussion
+      <span class="sec-note">a shared board — post ideas, reflections, impacts and implications sparked by the signals</span></div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="board-form">
+        <input type="text" id="note-author" placeholder="Your name">
+        <select id="note-cat">
+          <option>Idea</option><option>Reflection</option><option>Implication</option><option>Question</option>
+        </select>
+        <textarea id="note-text" placeholder="What are you seeing? Post a thought, a connection between signals, a possible impact…"></textarea>
+        <button class="btn primary" id="btn-note-post">Post</button>
+      </div>
+      <div class="hint" style="font-size:10.5px;color:var(--tx3)">Same rules as signals: external, non-sensitive content only. Notes are shared with everyone and stored in the team database.</div>
+    </div>
+    <div class="board" id="board"></div>
+  </div>
+</div>
+
 <!-- ══════════ TAB 3 · RADAR (TRIANGLE v1.0) ══════════ -->
 <div class="pane" id="pane-radar">
   <div class="pg">
     <div class="sec" style="margin-top:2px">Futures Triangle v1.0
-      <span class="sec-note">click a signal for its full analysis</span></div>
+      <span class="sec-note">click a signal for its full analysis · position reflects the scanner's balance across the three forces</span></div>
     <div class="filters" id="radar-filters"></div>
     <div class="viz-layout">
       <div>
@@ -530,26 +595,29 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
 <!-- ══════════ TAB 4 · TRIANGLE v2.0 + SECTORS ══════════ -->
 <div class="pane" id="pane-triangle2">
   <div class="pg">
-    <div class="sec" style="margin-top:2px">Futures Triangle v2.0
-      <span class="sec-note">distance from centre = strength of categorisation</span></div>
-    <div class="filters" id="tri-filters"></div>
+    <div class="sec" style="margin-top:2px">Futures Triangle v2.0 · Sensemaking layer
+      <span class="sec-note">Drivers, Uncertainties and Narratives synthesised from the whole v1.0 scan — not a filter, a reading</span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn primary" id="btn-sensemake">⟳ Generate sensemaking from current scan</button>
+      <span style="font-size:11px;color:var(--tx3)" id="sense-meta"></span>
+    </div>
     <div class="viz-layout">
       <div>
-        <div class="viz-frame"><svg id="tri-svg" viewBox="0 0 1000 780" role="img" aria-label="Futures Triangle v2.0 with signals plotted by designation strength"></svg></div>
+        <div class="viz-frame"><svg id="tri-svg" viewBox="0 0 1000 780" role="img" aria-label="Futures Triangle v2.0 with aggregated drivers, uncertainties and narratives"></svg></div>
         <div class="legend" id="tri-legend"></div>
-        <div class="cluster-panel">
-          <div class="sec">Clusters in the current scan</div>
-          <div class="clus-row" id="cluster-row"></div>
-        </div>
       </div>
-      <div class="detail"><div class="card" id="tri-detail"><div class="det-empty">Select a signal on the triangle to read its analysis, or hover to preview.</div></div></div>
+      <div class="detail"><div class="card" id="tri-detail"><div class="det-empty">Select a Driver, Uncertainty or Narrative on the triangle (or in the columns below) to read it with its contributing signals.</div></div></div>
     </div>
+
+    <div class="card" id="sense-overview" style="margin-top:12px;display:none"></div>
+
+    <div class="grid3" id="sense-cols" style="margin-top:12px"></div>
 
     <div class="sec">Sector-specific analysis · Dubai's learner-centric ecosystem</div>
     <div class="sector-cards" id="sector-cards"></div>
 
     <div class="footer">
-      <div>Signals are provisional analyst judgements. Clusters are computed from designations and shared keywords; re-cluster by editing signals.</div>
+      <div>The sensemaking layer is an AI synthesis of the team's v1.0 analyses — regenerate it as the library grows, and treat it as a conversation starter, not a verdict.</div>
     </div>
   </div>
 </div>
@@ -604,12 +672,13 @@ const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbwUk0rSUQVspo5K8H8x
 
 /* ═════════════════════ STATE ═════════════════════ */
 let signals = [];
+let notes = [];
 let settings = {backendUrl:'', model:'claude-sonnet-4-5', analyst:''};
 let pending = null;          // signal being reviewed in Tab 2
+let editingSignal = null;    // existing signal being edited (anyone can edit, any time)
 let pendingSource = null;    // captured source for re-analysis
 let srcMode = 'link';
 let radarFilter = {desig:null, stir:null};
-let triFilter = {desig:null, stir:null};
 let selectedSignal = null;
 
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -632,20 +701,31 @@ async function fetchSignals(announce){
     const res = await fetch(u);
     const j = await res.json();
     if(j.ok && Array.isArray(j.signals)){
-      signals = j.signals; saveSignals();
+      signals = j.signals.map(normalizeSignal); saveSignals();
+      if(Array.isArray(j.notes)) notes = j.notes;
+      if(j.sense){ const ps = parseSense(j.sense); if(ps) sense = ps; }
       renderStats();
       const active = document.querySelector('.pane.on');
       if(active && active.id==='pane-radar') renderRadar();
       if(active && active.id==='pane-triangle2') renderTriangle();
+      if(active && active.id==='pane-wesee') renderBoard();
       if(announce) toast('Refreshed — '+signals.length+' signal'+(signals.length===1?'':'s')+' in the shared database.');
     }
   }catch(err){ if(announce) toast('Could not reach the shared database: '+err.message); }
 }
+function normalizeSignal(s){
+  if(!(s.weightScore>0 || s.pushScore>0 || s.pullScore>0)){
+    s.weightScore = s.desig1==='Weight of the Past'? 75:30;
+    s.pushScore   = s.desig1==='Push of the Present'? 75:30;
+    s.pullScore   = s.desig1==='Pull of the Future'? 75:30;
+  }
+  return s;
+}
 function loadState(){
   const t = lsGet(LS_SETTINGS); if(t){ try{ Object.assign(settings, JSON.parse(t)||{}); }catch(e){} }
   const raw = lsGet(LS_SIGNALS);
-  if(raw){ try{ const j = JSON.parse(raw); signals = Array.isArray(j)? j : (j.signals||[]); }catch(e){} }
-  if(!signals.length && !backendUrl()) signals = DEMO_SIGNALS.slice();   // demo preview only when no backend is set
+  if(raw){ try{ const j = JSON.parse(raw); signals = (Array.isArray(j)? j : (j.signals||[])).map(normalizeSignal); }catch(e){} }
+  if(!signals.length && !backendUrl()) signals = DEMO_SIGNALS.map(normalizeSignal);   // demo preview only when no backend is set
 }
 function saveSignals(){ lsSet(LS_SIGNALS, JSON.stringify({updated:new Date().toISOString(), signals})); }
 function saveSettings(){ lsSet(LS_SETTINGS, JSON.stringify(settings)); }
@@ -672,9 +752,7 @@ function buildPrompt(){
 
 5. What does this mean for Dubai's learner-centric ecosystem? [focus on impacts and implications for nurseries, schools [private], higher education institutions, and vocational and training institutes / training institutes]
 
-6. Futures Triangle v2.0 reading: Re-interpret this signal as ONE of: "Driver" (a force reliably shaping change), "Uncertainty" (a genuinely open question that could break multiple ways), or "Narrative" (a story or image of the future that organises how people think and act). Give a strength score from 0-100 for how strongly the signal fits that designation (0 = ambiguous, 100 = an extreme, textbook case), and a one-line rationale.
-
-7. Affected sectors: From this list — Nurseries, Private Schools, Higher Education, Vocational & Training — name the sectors most affected, separated by commas.
+6. Affected sectors: From this list — Nurseries, Private Schools, Higher Education, Vocational & Training — name the sectors most affected, separated by commas.
 
 Format your response using the following template, with no additional explanations:
 WEIGHT_OF_PAST: [Your analysis here]
@@ -685,9 +763,6 @@ SUMMARY: [5-6 sentence summary]
 KEYWORDS: [5-7 keywords/phrases separated by commas]
 STIRDEEPER_CATEGORY: [Single primary category]
 DUBAI_IMPLICATIONS: [Your analysis here]
-FT2_DESIGNATION: [Driver, Uncertainty, or Narrative]
-FT2_STRENGTH: [0-100]
-FT2_RATIONALE: [One line]
 AFFECTED_SECTORS: [Comma-separated sectors]
 TITLE: [A short headline-style title for this signal, max 12 words]`;
 }
@@ -764,6 +839,7 @@ document.querySelectorAll('.tb-tab').forEach(b=>b.addEventListener('click', ()=>
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+b.dataset.tab));
   if(b.dataset.tab==='radar'){ renderRadar(); fetchSignals(false); }
   if(b.dataset.tab==='triangle2'){ renderTriangle(); fetchSignals(false); }
+  if(b.dataset.tab==='wesee'){ renderBoard(); fetchSignals(false); }
   if(b.dataset.tab==='overview') renderStats();
 }));
 
@@ -785,7 +861,6 @@ function renderStats(){
     return '<div class="librow" onclick="openLib(\''+s.id+'\')">'
       + '<div class="librow-t">'+esc(s.title)+(s.demo? ' <span class="chip d4">demo</span>':'')+'</div>'
       + '<div class="librow-m"><span class="chip d'+i1+'">'+esc(s.desig1)+'</span>'
-      + '<span class="chip d'+i2+'">'+esc(s.desig2)+' · '+(s.strength??50)+'%</span>'
       + '<span class="chip">'+esc(s.stir)+'</span>'
       + '<span class="librow-d">'+esc(s.date||'')+(s.analyst? ' · '+esc(s.analyst):'')+'</span></div>'
       + '</div>';
@@ -882,9 +957,30 @@ async function runAnalysis(src){
   }
 }
 
+function openEditSignal(id){
+  const sg = signals.find(x=>x.id===id); if(!sg) return;
+  editingSignal = sg;
+  document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='input'));
+  document.querySelectorAll('.pane').forEach(pn=>pn.classList.toggle('on', pn.id==='pane-input'));
+  const src = {kind: sg.sourceKind||'text', url: sg.url||'', title: sg.title, text:''};
+  const a = {weight: sg.weight||'', push: sg.push||'', pull: sg.pull||'', desig1: sg.desig1,
+    summary: sg.summary||'', keywords: sg.keywords||[], stir: sg.stir, implications: sg.implications||'',
+    desig2: sg.desig2, strength: sg.strength, rationale:'', sectors: sg.sectors||[], aiTitle:''};
+  pending = null; pendingSource = null;
+  openReview(src, a, null);
+  // restore the scanner's stored balance
+  [['rv-sc-w',sg.weightScore??50],['rv-sc-p',sg.pushScore??50],['rv-sc-f',sg.pullScore??50]].forEach(([bid,v])=>{
+    const el=document.getElementById(bid); el.value=v; document.getElementById(bid+'-val').textContent=v;
+  });
+  document.getElementById('rv-analyst').value = sg.analyst || settings.analyst || '';
+  document.getElementById('rv-ai-desig').textContent = 'editing an existing signal — adjust as you see it';
+  document.getElementById('review-err').innerHTML =
+    '<div class="api-warn"><b>Editing “'+esc(sg.title)+'”.</b> Submitting updates this signal for everyone.</div>';
+}
 function openReview(src, a, errMsg){
   pending = {src, a};
   setStep(3);
+  document.getElementById('btn-reanalyze').style.display = editingSignal ? 'none' : '';
   document.getElementById('review-err').innerHTML = errMsg
     ? '<div class="err-box"><b>AI analysis failed</b> — you can fill in the fields manually or re-run.\n'+esc(errMsg)+'</div>' : '';
   document.getElementById('rv-title').value = src.title || a.aiTitle || (src.url? src.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60) : 'Untitled signal');
@@ -898,59 +994,83 @@ function openReview(src, a, errMsg){
   document.getElementById('rv-implications').value = a.implications;
   // stir select
   document.getElementById('rv-stir').innerHTML = STIR.map(s=>'<option'+(s===a.stir?' selected':'')+'>'+s+'</option>').join('');
-  // designation pickers
-  const cls1 = {'Weight of the Past':'w','Push of the Present':'p','Pull of the Future':'f'};
-  document.getElementById('rv-desig').innerHTML = DESIG1.map(d=>
-    '<button class="desig-opt '+cls1[d]+(d===a.desig1?' on':'')+'" data-v="'+d+'">'+d.replace(' of the',' of')+'</button>').join('');
-  document.getElementById('rv-desig').querySelectorAll('.desig-opt').forEach(b=>b.addEventListener('click', ()=>{
-    document.getElementById('rv-desig').querySelectorAll('.desig-opt').forEach(x=>x.classList.toggle('on', x===b));
-  }));
+  // Futures Triangle balance sliders — the scanner decides where the signal sits.
+  const aiRun = !!(a.rationale || a.weight);   // was there an AI analysis?
+  const seedScores = aiRun
+    ? {w: a.desig1==='Weight of the Past'?65:35, p: a.desig1==='Push of the Present'?65:35, f: a.desig1==='Pull of the Future'?65:35}
+    : {w:50, p:50, f:50};
+  [['rv-sc-w',seedScores.w],['rv-sc-p',seedScores.p],['rv-sc-f',seedScores.f]].forEach(([id,v])=>{
+    const el=document.getElementById(id); el.value=v;
+    document.getElementById(id+'-val').textContent=v;
+  });
+  document.getElementById('rv-ai-desig').textContent = aiRun
+    ? 'AI suggested primary: '+a.desig1+' — adjust as you see it'
+    : 'starting neutral — adjust as you see it';
   // sectors
   document.getElementById('rv-sectors').innerHTML = SECTORS.map(s=>
     '<label><input type="checkbox" value="'+s+'"'+(a.sectors.includes(s)?' checked':'')+'> '+s+'</label>').join('');
 }
 
-document.getElementById('btn-discard').addEventListener('click', ()=>{ pending=null; pendingSource=null; resetSourceForm(); setStep(1); });
+['rv-sc-w','rv-sc-p','rv-sc-f'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', e=>{
+    document.getElementById(id+'-val').textContent = e.target.value; });
+});
+document.getElementById('btn-discard').addEventListener('click', ()=>{ pending=null; pendingSource=null; editingSignal=null; resetSourceForm(); setStep(1); });
 
 document.getElementById('btn-submit').addEventListener('click', ()=>{
-  const pick = id => { const b=document.getElementById(id).querySelector('.desig-opt.on'); return b? b.dataset.v : null; };
+  const sc = id => parseInt(document.getElementById(id).value,10);
+  const scores = {'Weight of the Past': sc('rv-sc-w'), 'Push of the Present': sc('rv-sc-p'), 'Pull of the Future': sc('rv-sc-f')};
+  const aiPrimary = pending && pending.a ? pending.a.desig1 : null;
+  let primary = DESIG1.reduce((best,d)=> scores[d] > scores[best] ? d : best, DESIG1[0]);
+  const top = scores[primary];
+  if(aiPrimary && scores[aiPrimary]===top) primary = aiPrimary;   // break ties toward the AI suggestion
   const sig = {
-    id: uid(),
+    id: editingSignal ? editingSignal.id : uid(),
     title: document.getElementById('rv-title').value.trim() || 'Untitled signal',
     url: document.getElementById('rv-url').value.trim(),
     analyst: document.getElementById('rv-analyst').value.trim(),
-    date: new Date().toISOString().slice(0,10),
-    sourceKind: pending? pending.src.kind : 'text',
+    date: editingSignal ? editingSignal.date : new Date().toISOString().slice(0,10),
+    sourceKind: editingSignal ? (editingSignal.sourceKind||'text') : (pending? pending.src.kind : 'text'),
+    demo: editingSignal ? editingSignal.demo : undefined,
     summary: document.getElementById('rv-summary').value.trim(),
     keywords: document.getElementById('rv-keywords').value.split(',').map(s=>s.trim()).filter(Boolean),
     stir: document.getElementById('rv-stir').value,
-    desig1: pick('rv-desig') || 'Push of the Present',
+    desig1: primary,
+    weightScore: scores['Weight of the Past'],
+    pushScore: scores['Push of the Present'],
+    pullScore: scores['Pull of the Future'],
     weight: document.getElementById('rv-weight').value.trim(),
     push: document.getElementById('rv-push').value.trim(),
     pull: document.getElementById('rv-pull').value.trim(),
     desig2: 'Uncertainty', strength: 55, rationale: '',   // set below — aggregated, never scanner-chosen
     implications: document.getElementById('rv-implications').value.trim(),
     sectors: Array.from(document.getElementById('rv-sectors').querySelectorAll('input:checked')).map(i=>i.value),
-    angleSeed: Math.random()
+    angleSeed: editingSignal ? (editingSignal.angleSeed ?? Math.random()) : Math.random()
   };
   // Triangle v2.0 reading — an automatic aggregate of the Triangle v1.0 analysis:
   // the AI derives it from its Weight/Push/Pull assessment; without AI it falls back
   // to the v1.0 primary designation (Push→Driver, Pull→Uncertainty, Weight→Narrative).
   const DERIVE2 = {'Push of the Present':'Driver','Pull of the Future':'Uncertainty','Weight of the Past':'Narrative'};
-  const a2 = pending && pending.a && pending.a.rationale ? pending.a : null;
-  if(a2){ sig.desig2 = a2.desig2; sig.strength = a2.strength; sig.rationale = a2.rationale; }
-  else { sig.desig2 = DERIVE2[sig.desig1]; sig.strength = 55;
-         sig.rationale = 'Derived from the Triangle v1.0 primary designation ('+sig.desig1+').'; }
+  if(editingSignal){ sig.desig2 = editingSignal.desig2; sig.strength = editingSignal.strength; sig.rationale = editingSignal.rationale||''; }
+  else {
+    const a2 = pending && pending.a && pending.a.rationale ? pending.a : null;
+    if(a2){ sig.desig2 = a2.desig2; sig.strength = a2.strength; sig.rationale = a2.rationale; }
+    else { sig.desig2 = DERIVE2[sig.desig1]; sig.strength = 55;
+           sig.rationale = 'Derived from the Triangle v1.0 primary designation ('+sig.desig1+').'; }
+  }
+  const wasEditing = !!editingSignal;
   settings.analyst = sig.analyst || settings.analyst; saveSettings();
-  signals.push(sig); saveSignals();
-  pending=null; pendingSource=null;
+  if(wasEditing){ signals = signals.map(x=>x.id===sig.id? sig : x); }
+  else signals.push(sig);
+  saveSignals();
+  pending=null; pendingSource=null; editingSignal=null;
   resetSourceForm(); setStep(1); renderStats();
   if(backendUrl()){
     api({action:'submit', signal:sig})
-      .then(()=>{ toast('Signal submitted to the shared database. '+signals.length+' in scan.'); fetchSignals(false); })
+      .then(()=>{ toast(wasEditing? 'Signal updated for everyone.' : 'Signal submitted to the shared database. '+signals.length+' in scan.'); fetchSignals(false); })
       .catch(err=>toast('Saved locally, but NOT to the shared database: '+err.message));
   } else {
-    toast('Signal saved locally (preview mode — no shared database configured).');
+    toast(wasEditing? 'Signal updated locally (preview mode).' : 'Signal saved locally (preview mode — no shared database configured).');
   }
 });
 
@@ -1010,6 +1130,7 @@ function detailHTML(s, mode){
     + '<div class="det-meta">'
     + '<span class="chip" style="background:'+(mode==='v2'?C['d'+(DESIG2.indexOf(s.desig2)+1)+'l']:C['d'+(DESIG1.indexOf(s.desig1)+1)+'l'])+';color:'+(mode==='v2'?c2:c1)+'">'+(mode==='v2'? esc(s.desig2)+' · '+s.strength+'%' : esc(s.desig1))+'</span>'
     + '<span class="chip">'+esc(s.stir)+'</span>'
+    + (mode!=='v2' && s.weightScore!==undefined ? '<span class="chip">W '+(s.weightScore??'–')+' · P '+(s.pushScore??'–')+' · F '+(s.pullScore??'–')+'</span>' : '')
     + (s.demo? '<span class="chip d4">demo</span>':'')
     + '</div>'
     + (s.url? '<a class="det-link" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url)+'</a>':'')
@@ -1024,7 +1145,8 @@ function detailHTML(s, mode){
          + '<div class="det-sec">Dubai implications</div><div class="det-t">'+esc(s.implications||'—')+'</div>')
     + '<div class="det-sec">Keywords</div><div class="det-meta">'+ (kw||'—') +'</div>'
     + '<div class="det-t" style="margin-top:8px;font-size:10.5px;color:var(--tx3)">Added '+esc(fmtDate(s.date))+ (s.analyst? ' · '+esc(s.analyst):'') +'</div>'
-    + '<div class="det-actions"><button class="btn sm" onclick="deleteSignal(\''+s.id+'\')">Delete signal</button></div>';
+    + '<div class="det-actions"><button class="btn sm" onclick="openEditSignal(\''+s.id+'\')">✎ Edit signal</button>'
+    + '<button class="btn sm" onclick="deleteSignal(\''+s.id+'\')">Delete signal</button></div>';
 }
 function deleteSignal(id){
   if(backendUrl()) api({action:'delete', id}).catch(err=>toast('Warning — not deleted from the shared database: '+err.message));
@@ -1076,17 +1198,38 @@ function renderRadar(){
       fill:e.color,'font-family':"'DM Sans',sans-serif"},svg);
     t.textContent=e.label;
   });
-  // plot signals
+  // plot signals — position is the scanner's balance across the three forces:
+  // a weighted blend of the three edge midpoints (100% one force → at that edge; even mix → centre)
+  const mids = {
+    'Weight of the Past':{x:(BL.x+BR.x)/2, y:(BL.y+BR.y)/2},
+    'Push of the Present':{x:(T.x+BL.x)/2, y:(T.y+BL.y)/2},
+    'Pull of the Future':{x:(T.x+BR.x)/2, y:(T.y+BR.y)/2}
+  };
+  const inTri = (x,y)=>{   // barycentric coords wrt T,BL,BR
+    const d=((BL.y-BR.y)*(T.x-BR.x)+(BR.x-BL.x)*(T.y-BR.y));
+    const a=((BL.y-BR.y)*(x-BR.x)+(BR.x-BL.x)*(y-BR.y))/d;
+    const b=((BR.y-T.y)*(x-BR.x)+(T.x-BR.x)*(y-BR.y))/d;
+    return [a,b,1-a-b];
+  };
   const data = applyFilter(radarFilter);
   data.forEach(sg=>{
     const e = EDGES[sg.desig1] || EDGES['Push of the Present'];
-    const mx=(e.A.x+e.B.x)/2, my=(e.A.y+e.B.y)/2;
-    const seed = sg.angleSeed ?? 0.5, seed2 = (seed*97)%1;
-    const t = 0.18 + seed2*0.72;
-    const ex=e.B.x-e.A.x, ey=e.B.y-e.A.y, elen=Math.hypot(ex,ey);
-    const spread = (seed-0.5)*0.72*t;             // stays inside the wedge (region width ∝ t)
-    const x = cx + (mx-cx)*t + (ex/elen)*spread*elen*0.5;
-    const y = cy + (my-cy)*t + (ey/elen)*spread*elen*0.5;
+    const w=sg.weightScore??30, pp=sg.pushScore??30, ff=sg.pullScore??30;
+    const sum = Math.max(1, w+pp+ff);
+    let mxp = (w*mids['Weight of the Past'].x + pp*mids['Push of the Present'].x + ff*mids['Pull of the Future'].x)/sum;
+    let myp = (w*mids['Weight of the Past'].y + pp*mids['Push of the Present'].y + ff*mids['Pull of the Future'].y)/sum;
+    // stretch away from the centre so a dominant force reads clearly, then small jitter
+    const K=1.7, seed=sg.angleSeed??0.5, seed2=(seed*97)%1;
+    let x = cx + (mxp-cx)*K + (seed-0.5)*36;
+    let y = cy + (myp-cy)*K + (seed2-0.5)*36;
+    // clamp inside the triangle
+    let [ba,bb,bc] = inTri(x,y);
+    if(ba<0.03||bb<0.03||bc<0.03){
+      ba=Math.max(ba,0.03); bb=Math.max(bb,0.03); bc=Math.max(bc,0.03);
+      const bs=ba+bb+bc; ba/=bs; bb/=bs; bc/=bs;
+      x = ba*T.x + bb*BL.x + bc*BR.x;
+      y = ba*T.y + bb*BL.y + bc*BR.y;
+    }
     const g = svgEl('g',{},svg);
     svgEl('circle',{cx:x,cy:y,r:9,fill:e.color,stroke:'#FFFFFF','stroke-width':2,class:'dot-sig'},g);
     g.addEventListener('mousemove', ev=>{ showTip(ev, sg, 'v1'); });
@@ -1100,28 +1243,89 @@ function renderRadar(){
   }
   document.getElementById('radar-legend').innerHTML =
     DESIG1.map((d,i)=>'<div class="li"><span class="sw" style="background:'+D1_COLOR[d]+'"></span>'+d+'</div>').join('')
-    + '';
+    + '<div class="li" style="color:var(--tx3)">· position = the scanner\'s balance across the three forces (centre = even mix)</div>';
 }
 
-/* ═════════════════════ TAB 4 · TRIANGLE v2.0 ═════════════════════ */
+/* ═════════════════════ TAB 4 · SENSEMAKING LAYER (FT v2.0) ═════════════════════ */
+let sense = null;        // {generated, signalCount, items:{drivers,uncertainties,narratives}, overview}
+let selectedItem = null;
+
+function parseSense(raw){
+  if(!raw) return null;
+  try{
+    const txt = String(raw.text||raw).replace(/^```json\s*/i,'').replace(/^```\s*/,'').replace(/```\s*$/,'').trim();
+    const j = JSON.parse(txt);
+    if(!j.drivers && !j.uncertainties && !j.narratives) return null;
+    return { generated: raw.generated||'', signalCount: raw.signalCount||0,
+      overview: j.overview||'', drivers: j.drivers||[], uncertainties: j.uncertainties||[], narratives: j.narratives||[] };
+  }catch(e){ return null; }
+}
+
+function buildSensePrompt(){
+  const digest = signals.map(sg=>({
+    id: sg.id, title: sg.title, summary: sg.summary, stir: sg.stir, sectors: sg.sectors,
+    balance: {weightOfPast: sg.weightScore, pushOfPresent: sg.pushScore, pullOfFuture: sg.pullScore, primary: sg.desig1},
+    weightOfPast: sg.weight, pushOfPresent: sg.push, pullOfFuture: sg.pull
+  }));
+  return `You are supporting the KHDA Future Foresight team's horizon-scanning practice for Dubai's learner-centric education ecosystem (nurseries, private schools, higher education institutions, vocational & training institutes).
+
+Below is the team's current signal library. Each signal carries a Futures Triangle v1.0 analysis — Weight of the Past, Push of the Present, Pull of the Future — and the scanner's balance across the three forces.
+
+Perform the Futures Triangle v2.0 sensemaking pass (Sweeney, 2023): treat each side of the triangle as a force acting on the others, and populate the edges between them by synthesising ACROSS signals. Every item must be an aggregate reading of the scan — never a one-to-one restatement of a single signal.
+
+- DRIVERS (rooted in the Push of the Present and/or the Weight of the Past; framed around continuity and change): structural forces, trends or developments reliably shaping the ecosystem. Give each a vivid, specific name (e.g. "Sustainable Mining Metamorphosis", not "Technology trends").
+- UNCERTAINTIES (rooted in the Push of the Present and/or the Pull of the Future; framed around novelty): critical hinges with high potential impact that could genuinely break multiple ways.
+- NARRATIVES (rooted in the Weight of the Past or the Pull of the Future): the stories in circulation — how people talk about and frame the future of education in Dubai; quote-style titles are welcome (e.g. "Teachers are irreplaceable — AI frees them to be more human").
+- OVERVIEW: a short interaction reading (4-6 sentences) of the triangle as competing forces — how the pull, push and weight in this scan are acting on EACH OTHER (e.g. a pull colonising the push; a weight rearming as regulation; a push corroding a pull).
+
+Scale the output to the evidence: with a small library produce fewer, better-grounded items (2-4 per category); with a rich one up to 8 drivers, 6 uncertainties and 5 narratives. Each item cites the ids of its contributing signals (at least one). strength (0-100) = how strongly the current scan characterises the item (80+ = well-evidenced, textbook case; below 40 = tentative, worth debating).
+
+Respond with ONLY valid JSON, no markdown fences, matching exactly:
+{"overview":"...","drivers":[{"id":"D1","title":"...","description":"3-5 sentences","strength":72,"signalIds":["..."]}],"uncertainties":[{"id":"U1","title":"...","description":"...","strength":55,"signalIds":["..."]}],"narratives":[{"id":"N1","title":"...","description":"...","strength":60,"signalIds":["..."]}]}
+
+SIGNAL LIBRARY (JSON):
+` + JSON.stringify(digest);
+}
+
+document.getElementById('btn-sensemake').addEventListener('click', async ()=>{
+  if(!signals.length){ toast('No signals to synthesise yet.'); return; }
+  if(!backendUrl()){ toast('Backend not configured — sensemaking needs the shared database.'); return; }
+  const btn = document.getElementById('btn-sensemake');
+  btn.disabled = true; btn.textContent = 'Synthesising the scan…';
+  try{
+    const j = await api({action:'sensemake', model: settings.model||'claude-sonnet-4-5',
+      prompt: buildSensePrompt(), signalCount: signals.length});
+    const parsed = parseSense(j);
+    if(!parsed) throw new Error('The AI response could not be parsed — try again.');
+    sense = parsed; selectedItem = null;
+    renderTriangle();
+    toast('Sensemaking updated from '+signals.length+' signals — shared with everyone.');
+  }catch(err){ toast('Sensemaking failed: '+err.message); }
+  btn.disabled = false; btn.textContent = '⟳ Generate sensemaking from current scan';
+});
+
+function senseItems(){
+  if(!sense) return [];
+  return [].concat(
+    (sense.drivers||[]).map(it=>({...it, kind:'Driver'})),
+    (sense.uncertainties||[]).map(it=>({...it, kind:'Uncertainty'})),
+    (sense.narratives||[]).map(it=>({...it, kind:'Narrative'})));
+}
+
 function renderTriangle(){
-  filterChips('tri-filters', triFilter, renderTriangle);
   const svg = document.getElementById('tri-svg');
   svg.innerHTML='';
-  // vertices per KHDA slide model: Uncertainties at the apex, Drivers bottom-left, Narratives bottom-right
   const V = {
     'Uncertainty': {x:500, y:105, color:C.d2, label:'Uncertainties', lx:500, ly:46, anchor:'middle',
-      sub:['Uncertainties are high-impact possibilities and potentialities','(rooted in the Push of the Present and/or the Pull of the Future)'], subY:64, subDir:1},
+      sub:['high-impact possibilities and potentialities','(rooted in the Push of the Present and/or the Pull of the Future)'], subY:64},
     'Driver':      {x:165, y:625, color:C.d1, label:'Drivers',       lx:230, ly:668, anchor:'middle',
-      sub:['Drivers are major factors and forces and/or trends','(rooted in the Push of the Present and/or the Weight of the Past)'], subY:686, subDir:1},
+      sub:['major factors, forces and/or trends','(rooted in the Push of the Present and/or the Weight of the Past)'], subY:686},
     'Narrative':   {x:835, y:625, color:C.d3, label:'Narratives',    lx:770, ly:668, anchor:'middle',
-      sub:['Narratives are common, dominant, and/or impactful stories','(rooted in the Weight of the Past or the Pull of the Future)'], subY:686, subDir:1}
+      sub:['common, dominant, and/or impactful stories','(rooted in the Weight of the Past or the Pull of the Future)'], subY:686}
   };
   const cx=(V.Driver.x+V.Uncertainty.x+V.Narrative.x)/3, cy=(V.Driver.y+V.Uncertainty.y+V.Narrative.y)/3;
-  // triangle body
   svgEl('path',{d:`M ${V.Driver.x} ${V.Driver.y} L ${V.Uncertainty.x} ${V.Uncertainty.y} L ${V.Narrative.x} ${V.Narrative.y} Z`,
     fill:'#FAFAFA', stroke:'rgba(0,0,0,.12)','stroke-width':1.2},svg);
-  // corner gradient tints, clipped to the triangle body
   const clip = svgEl('clipPath',{id:'triclip'},svg);
   svgEl('path',{d:`M ${V.Driver.x} ${V.Driver.y} L ${V.Uncertainty.x} ${V.Uncertainty.y} L ${V.Narrative.x} ${V.Narrative.y} Z`},clip);
   const tintG = svgEl('g',{'clip-path':'url(#triclip)'},svg);
@@ -1131,16 +1335,13 @@ function renderTriangle(){
     svgEl('stop',{offset:'100%','stop-color':v.color,'stop-opacity':0},grad);
     svgEl('circle',{cx:v.x,cy:v.y,r:230,fill:'url(#cg'+i+')'},tintG);
   });
-  // strength guide rings from centre (33/66/100%)
-  [1/3,2/3,1].forEach(f=>{
-    svgEl('path',{d:trianglePathAt(V,cx,cy,f), fill:'none', stroke:'rgba(0,0,0,.07)',
-      'stroke-dasharray': f===1?'none':'3 4'},svg);
-  });
-  // centre point
+  const contour = f => {
+    const pts=Object.values(V).map(v=>[cx+(v.x-cx)*f, cy+(v.y-cy)*f]);
+    return `M ${pts[0][0]} ${pts[0][1]} L ${pts[1][0]} ${pts[1][1]} L ${pts[2][0]} ${pts[2][1]} Z`;
+  };
+  [1/3,2/3].forEach(f=> svgEl('path',{d:contour(f), fill:'none', stroke:'rgba(0,0,0,.07)','stroke-dasharray':'3 4'},svg));
   svgEl('circle',{cx,cy,r:4,fill:'#A1A1AA'},svg);
-  // axes centre→vertex
   Object.values(V).forEach(v=> svgEl('line',{x1:cx,y1:cy,x2:v.x,y2:v.y,stroke:'rgba(0,0,0,.06)'},svg));
-  // vertex labels + slide definitions
   Object.values(V).forEach(v=>{
     const t=svgEl('text',{x:v.lx,y:v.ly,'text-anchor':v.anchor,'font-size':17,'font-weight':700,fill:v.color,
       'font-family':"'DM Sans',sans-serif"},svg);
@@ -1150,59 +1351,79 @@ function renderTriangle(){
       st.textContent=line;
     });
   });
-  // plot signals: position = centre + (vertex−centre)·(strength/100), plus small tangential jitter
-  const data = signals.filter(s => (!triFilter.stir || s.stir===triFilter.stir));
-  data.forEach(s=>{
-    const v = V[s.desig2] || V.Uncertainty;
-    const f = Math.max(0.04, (s.strength||50)/100);
-    const seed=(s.angleSeed ?? .5), j=(seed-0.5)*0.18*(1-f); // jitter shrinks to zero at the corners
-    // perpendicular jitter
+  // plot the AGGREGATE items — distance from centre = strength of characterisation
+  const items = senseItems();
+  items.forEach((it,idx)=>{
+    const v = V[it.kind];
+    const f = Math.max(0.08, Math.min(100, it.strength||50)/100);
+    const seed = (idx*0.618) % 1, j=(seed-0.5)*0.16*(1-f);
     const dx=v.x-cx, dy=v.y-cy, len=Math.hypot(dx,dy);
     const px=-dy/len, py=dx/len;
     const x = cx + dx*f + px*j*len;
     const y = cy + dy*f + py*j*len;
     const g = svgEl('g',{},svg);
-    svgEl('circle',{cx:x,cy:y,r:9,fill:v.color,stroke:'#FFFFFF','stroke-width':2,class:'dot-sig'},g);
-    g.addEventListener('mousemove', e=>{ showTip(e, s, 'v2'); });
+    svgEl('circle',{cx:x,cy:y,r:13,fill:v.color,stroke:'#FFFFFF','stroke-width':2,class:'dot-sig'},g);
+    const lab=svgEl('text',{x:x,y:y+3.5,'text-anchor':'middle','font-size':9.5,'font-weight':700,fill:'#fff',
+      'font-family':"'DM Mono',monospace",'pointer-events':'none'},g);
+    lab.textContent = it.id || it.kind[0];
+    g.style.cursor='pointer';
+    g.addEventListener('mousemove', e=>{
+      tip.innerHTML = '<b>'+esc(it.title)+'</b><div class="tt-k">'+it.kind+' · strength '+(it.strength??'–')+'%</div>';
+      tip.classList.add('show'); moveTip(e);
+    });
     g.addEventListener('mouseleave', hideTip);
-    g.addEventListener('click', ()=>{ hideTip();
-      document.getElementById('tri-detail').innerHTML = detailHTML(s,'v2'); });
+    g.addEventListener('click', ()=>{ hideTip(); selectItem(it); });
   });
-  if(!data.length){
-    const t=svgEl('text',{x:cx,y:cy-30,'text-anchor':'middle','font-size':13,fill:'#A1A1AA'},svg);
-    t.textContent='No signals match the current filter.';
+  if(!items.length){
+    const t=svgEl('text',{x:cx,y:cy-40,'text-anchor':'middle','font-size':13,fill:'#A1A1AA'},svg);
+    t.textContent='No sensemaking yet — generate it from the current scan.';
   }
   document.getElementById('tri-legend').innerHTML =
     DESIG2.map(d=>'<div class="li"><span class="sw" style="background:'+D2_COLOR[d]+'"></span>'+D2_PLURAL[d]+'</div>').join('')
-    + '<div class="li" style="color:var(--tx3)">· distance from centre = strength of categorisation</div>';
-  renderClusters(data);
+    + '<div class="li" style="color:var(--tx3)">· distance from centre = strength of characterisation</div>';
+  document.getElementById('sense-meta').textContent = sense
+    ? 'Last generated '+String(sense.generated).slice(0,10)+' from '+(sense.signalCount||'?')+' signals'
+    : 'Not yet generated for this scan';
+  // overview + columns
+  const ov = document.getElementById('sense-overview');
+  if(sense && sense.overview){
+    ov.style.display='';
+    ov.innerHTML = '<div class="sec" style="margin-top:0">How the forces are interacting</div><div class="det-t" style="font-size:12px">'+esc(sense.overview)+'</div>';
+  } else ov.style.display='none';
+  const cols = document.getElementById('sense-cols');
+  if(sense){
+    const col = (list, kind) => '<div><div class="sense-col-h" style="color:'+D2_COLOR[kind]+'">'+D2_PLURAL[kind]+' · '+list.length+'</div>'
+      + (list.length? list.map(it=>'<div class="sense-card'+(selectedItem&&selectedItem.id===it.id&&selectedItem.kind===kind?' sel':'')+'" onclick=\'selectItemById("'+kind+'","'+esc(it.id)+'")\'>'
+        + '<div class="sn-id" style="color:'+D2_COLOR[kind]+'">'+esc(it.id||'')+' · strength '+(it.strength??'–')+'%</div>'
+        + '<div class="sn-h">'+esc(it.title)+'</div><div class="sn-t">'+esc(it.description||'')+'</div></div>').join('')
+        : '<div class="det-empty">None identified in this pass.</div>')
+      + '</div>';
+    cols.innerHTML = col(sense.drivers||[],'Driver') + col(sense.uncertainties||[],'Uncertainty') + col(sense.narratives||[],'Narrative');
+  } else {
+    cols.innerHTML = '<div class="det-empty" style="grid-column:1/-1">Once generated, the Drivers, Uncertainties and Narratives synthesised from the team\'s scan appear here, each citing its contributing signals.</div>';
+  }
   renderSectors();
 }
-function trianglePathAt(V,cx,cy,f){
-  const p = Object.values(V).map(v=>[cx+(v.x-cx)*f, cy+(v.y-cy)*f]);
-  return `M ${p[0][0]} ${p[0][1]} L ${p[1][0]} ${p[1][1]} L ${p[2][0]} ${p[2][1]} Z`;
+function selectItemById(kind,id){
+  const it = senseItems().find(x=>x.kind===kind && x.id===id);
+  if(it) selectItem(it);
 }
-
-/* clusters: group by v2 designation, then by shared keyword stem */
-function renderClusters(data){
-  const row = document.getElementById('cluster-row');
-  const groups = {};
-  DESIG2.forEach(d=>groups[d]=data.filter(s=>s.desig2===d));
-  let html='';
-  DESIG2.forEach(d=>{
-    const g=groups[d]; if(!g.length) return;
-    // find most common keyword tokens within group
-    const counts={};
-    g.forEach(s=>(s.keywords||[]).forEach(k=>{
-      const key=k.toLowerCase(); counts[key]=(counts[key]||0)+1; }));
-    const shared = Object.entries(counts).filter(([k,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>k);
-    const avg = Math.round(g.reduce((t,s)=>t+(s.strength||50),0)/g.length);
-    html += '<div class="clus" style="border-left:3px solid '+D2_COLOR[d]+'"><b>'+D2_PLURAL[d]+' · '+g.length+'</b><br>'
-      + (shared.length? 'Shared themes: '+shared.map(esc).join(', ')+'.<br>' : 'No shared themes yet — signals are dispersed.<br>')
-      + 'Average strength '+avg+'% — '+ (avg>70?'a strongly characterised cluster.':avg>40?'moderately characterised.':'still ambiguous; worth debating.')
-      + '</div>';
-  });
-  row.innerHTML = html || '<div class="clus">No signals yet — submit signals in the Signal Input tab to see clusters.</div>';
+function selectItem(it){
+  selectedItem = it;
+  const c = D2_COLOR[it.kind];
+  const sigChips = (it.signalIds||[]).map(id=>{
+    const sg = signals.find(x=>x.id===id);
+    return sg ? '<span class="chip" style="cursor:pointer" onclick="focusSignal(\''+esc(id)+'\')">'+esc(sg.title.slice(0,48))+(sg.title.length>48?'…':'')+'</span>'
+              : '<span class="chip">'+esc(id)+'</span>';
+  }).join(' ');
+  document.getElementById('tri-detail').innerHTML =
+    '<div class="det-h">'+esc(it.title)+'</div>'
+    + '<div class="det-meta"><span class="chip" style="color:'+c+'">'+esc(it.id||'')+' · '+it.kind+'</span>'
+    + '<span class="chip">strength '+(it.strength??'–')+'%</span></div>'
+    + '<div class="det-sec">Reading</div><div class="det-t">'+esc(it.description||'')+'</div>'
+    + '<div class="det-sec">Contributing signals</div><div class="det-meta">'+(sigChips||'—')+'</div>'
+    + '<div class="det-t" style="margin-top:8px;font-size:10.5px;color:var(--tx3)">An aggregate AI reading of the v1.0 scan — challenge it in the Discussion tab.</div>';
+  renderTriangle();
 }
 
 /* sector-specific analysis */
@@ -1212,7 +1433,7 @@ function renderSectors(){
     const list = signals.filter(s=>(s.sectors||[]).includes(sec));
     const inner = list.length
       ? list.slice(0,6).map(s=>{
-          const c2=D2_COLOR[s.desig2];
+          const c2=D1_COLOR[s.desig1];
           const excerpt = sectorExcerpt(s, sec);
           return '<div class="simp"><div class="simp-h" onclick="focusSignal(\''+s.id+'\')">'
             + '<span style="color:'+c2+'">●</span> '+esc(s.title)+'</div>'
@@ -1233,8 +1454,57 @@ function sectorExcerpt(s, sector){
 }
 function focusSignal(id){
   const s = signals.find(x=>x.id===id); if(!s) return;
-  document.getElementById('tri-detail').innerHTML = detailHTML(s,'v2');
+  document.getElementById('tri-detail').innerHTML = detailHTML(s,'v1');
   document.querySelector('.detail').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+/* ═════════════════════ WHAT WE SEE · WHITEBOARD ═════════════════════ */
+const NOTE_CAT_COLOR = {'Idea':C.d3, 'Reflection':C.d2, 'Implication':C.d1, 'Question':C.d4};
+const PASTELS = ['#FFF6BF','#FFE0EA','#D9EDFF','#DCF7E3','#EFE4FF','#FFE8D2','#E4F7F5','#F4EFDD'];
+function noteColor(id){
+  let h=0; const str=String(id||'');
+  for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))>>>0;
+  return PASTELS[h % PASTELS.length];
+}
+function renderBoard(){
+  const board = document.getElementById('board');
+  const author = document.getElementById('note-author');
+  if(!author.value && settings.analyst) author.value = settings.analyst;
+  const sorted = notes.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  board.innerHTML = sorted.length ? sorted.map(n=>{
+    const c = NOTE_CAT_COLOR[n.category] || 'var(--tx3)';
+    return '<div class="note-card" style="background-color:'+noteColor(n.id)+'">'
+      + '<button class="nc-del" title="Delete note" onclick="deleteNote(\''+esc(n.id)+'\')">×</button>'
+      + '<div class="nc-text">'+esc(n.text)+'</div>'
+      + '<div class="nc-meta"><span class="chip" style="color:'+c+'">'+esc(n.category||'Note')+'</span>'
+      + esc(n.author||'Anonymous')+' · '+esc(String(n.date||'').slice(0,10))+'</div>'
+      + '</div>';
+  }).join('') : '<div class="det-empty">Nothing here yet — post the first thought! What patterns, impacts, or implications do you see in the signals?</div>';
+}
+document.getElementById('btn-note-post').addEventListener('click', ()=>{
+  const text = document.getElementById('note-text').value.trim();
+  if(!text){ toast('Write something first.'); return; }
+  const note = {
+    id: uid().replace('s_','n_'),
+    date: new Date().toISOString().slice(0,10),
+    author: document.getElementById('note-author').value.trim() || 'Anonymous',
+    category: document.getElementById('note-cat').value,
+    text
+  };
+  settings.analyst = note.author!=='Anonymous' ? note.author : settings.analyst; saveSettings();
+  notes.unshift(note); renderBoard();
+  document.getElementById('note-text').value='';
+  if(backendUrl()){
+    api({action:'note_submit', note})
+      .then(()=>toast('Posted to the shared board.'))
+      .catch(err=>toast('Shown locally, but NOT saved to the shared board: '+err.message));
+  } else {
+    toast('Posted locally (preview mode — no shared database configured).');
+  }
+});
+function deleteNote(id){
+  if(backendUrl()) api({action:'note_delete', id}).catch(err=>toast('Warning — not deleted from the shared board: '+err.message));
+  notes = notes.filter(n=>n.id!==id); renderBoard();
 }
 
 /* ═════════════════════ SETTINGS / DATA ═════════════════════ */
@@ -1259,11 +1529,13 @@ document.getElementById('btn-set-save').addEventListener('click', ()=>{
 function csvEsc(v){ return '"'+String(v??'').replace(/"/g,'""')+'"'; }
 function exportCSV(){
   const cols = ['Title','Date','Scanner','Source URL','Summary','Keywords','STIRDEEPER',
-    'FT1 Primary Designation','FT1 Weight of the Past','FT1 Push of the Present','FT1 Pull of the Future',
+    'FT1 Primary Designation','FT1 Weight Score','FT1 Push Score','FT1 Pull Score',
+    'FT1 Weight of the Past','FT1 Push of the Present','FT1 Pull of the Future',
     'FT2 Designation','FT2 Strength (%)','FT2 Rationale','Dubai Implications','Affected Sectors','Demo'];
   const rows = signals.map(s=>[
     s.title, s.date, s.analyst, s.url, s.summary, (s.keywords||[]).join('; '), s.stir,
-    s.desig1, s.weight, s.push, s.pull,
+    s.desig1, (s.weightScore??''), (s.pushScore??''), (s.pullScore??''),
+    s.weight, s.push, s.pull,
     s.desig2, (s.strength??''), s.rationale, s.implications, (s.sectors||[]).join('; '), s.demo?'yes':''
   ]);
   const csv = '\ufeff' + [cols].concat(rows).map(r=>r.map(csvEsc).join(',')).join('\r\n');
