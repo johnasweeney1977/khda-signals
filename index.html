@@ -55,7 +55,7 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
 .tb-gear{border:1px solid var(--bdr);background:var(--sur);border-radius:6px;width:28px;height:28px;
   cursor:pointer;color:var(--tx2);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
 .tb-gear:hover{background:var(--sur2)}
-@media (max-width:1100px){.tb-title{display:none}}
+@media (max-width:1400px){.tb-title{display:none}}
 @media (max-width:760px){.tb-badge,.tb-count{display:none}.topbar{padding:0 12px}}
 
 /* ── PANES ── */
@@ -124,7 +124,8 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
   padding:9px 12px;font-size:12.5px;line-height:1.55;outline:none;transition:border .12s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--m)}
 .field textarea{resize:vertical;min-height:74px}
-.field .hint{font-size:10.5px;color:var(--tx3);margin-top:4px;line-height:1.5}
+.hint,.field .hint{font-size:10.5px;color:var(--tx3);margin-top:4px;line-height:1.5}
+.detail ul{font-size:11.5px;color:var(--tx2);line-height:1.55;margin:0 0 6px 18px}
 .field label.c-d1{color:var(--d1)}.field label.c-d2{color:var(--d2)}.field label.c-d3{color:var(--d3)}
 
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
@@ -281,6 +282,179 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
   color:var(--tx2);line-height:1.5;flex:1 1 220px}
 .clus b{font-size:11.5px;color:var(--tx)}
 
+/* ── TAB 5 · SCENARIOS ── */
+.sc-layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:14px;align-items:start}
+.sc-side{display:flex;flex-direction:column;gap:12px}
+.sc-side .card{padding:14px 16px}
+.sc-card-h{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);
+  margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc-card-h .cnt{font-family:var(--mono);font-weight:500;letter-spacing:0;text-transform:none;color:var(--m)}
+.meth-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.meth-opt{border:1px solid var(--bdr2);background:var(--sur);border-radius:10px;padding:11px 12px;cursor:pointer;
+  text-align:left;transition:all .12s}
+.meth-opt .mo-h{font-size:12px;font-weight:600;margin-bottom:2px;line-height:1.3}
+.meth-opt .mo-t{font-size:10.5px;color:var(--tx3);line-height:1.45}
+.meth-opt.on{border-color:var(--m);background:var(--ml)}
+.meth-opt.on .mo-h{color:var(--m)}
+.meth-desc{font-size:11px;color:var(--tx2);line-height:1.55;margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:8px}
+.meth-desc b{color:var(--m)}
+.axis-box{border:1px solid var(--bdr);border-radius:10px;padding:10px 12px;margin-top:8px}
+.axis-box .ax-h{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.axis-box input{width:100%;border:1px solid var(--bdr2);border-radius:7px;padding:7px 10px;font-size:12px;outline:none;background:var(--sur)}
+.axis-box input:focus{border-color:var(--m)}
+.axis-poles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.sc-pick{max-height:230px;overflow-y:auto;border:1px solid var(--bdr);border-radius:8px;padding:4px 6px;background:var(--sur)}
+.sc-pick label{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--tx2);padding:5px 4px;
+  border-bottom:1px solid var(--bdr);cursor:pointer;line-height:1.4}
+.sc-pick label:last-child{border-bottom:0}
+.sc-pick input{accent-color:var(--m);margin-top:3px;flex:0 0 auto}
+.sc-pick .pk-t{flex:1}
+.sc-pick .pk-m{font-size:9.5px;color:var(--tx3);font-family:var(--mono);white-space:nowrap}
+.sc-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.sc-tools input[type=text]{flex:1;min-width:120px;border:1px solid var(--bdr2);border-radius:7px;padding:6px 10px;font-size:11.5px;outline:none}
+.sc-tools .lnk{border:0;background:none;color:var(--m);font-size:11px;cursor:pointer;padding:2px 4px;font-weight:500}
+.sc-tools .lnk:hover{text-decoration:underline}
+.sc-sub{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin:10px 0 6px}
+.up-list{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.up-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;
+  background:var(--bg);border-radius:7px;padding:6px 10px}
+.up-item .ui-n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-item .ui-s{font-family:var(--mono);font-size:10px;color:var(--tx3)}
+.up-item .ui-x{border:0;background:none;color:var(--tx3);cursor:pointer;font-size:14px;line-height:1}
+.up-item .ui-x:hover{color:var(--red)}
+.sc-main{min-width:0}
+.sc-empty{background:var(--sur);border:1px dashed var(--bdr2);border-radius:var(--rl);padding:44px 24px;text-align:center;
+  color:var(--tx3);font-size:12px;line-height:1.7}
+.sc-empty b{color:var(--tx2)}
+.sc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sc-head .sh-k{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin-bottom:4px}
+.sc-head .sh-h{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.sc-head .sh-m{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.sc-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sc-mode{display:inline-flex;border:1px solid var(--bdr2);border-radius:8px;overflow:hidden}
+.sc-mode button{border:0;background:var(--sur);font-size:11px;font-weight:500;padding:6px 12px;cursor:pointer;color:var(--tx2)}
+.sc-mode button.on{background:var(--tx);color:#fff}
+.sc-diagram{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:10px;margin-bottom:12px}
+.sc-diagram svg{display:block;width:100%;height:auto;max-height:420px;margin:0 auto}
+.sc-block{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:16px 18px;margin-bottom:12px}
+.sc-block .sb-k{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.sc-block .sb-h{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-bottom:3px}
+.sc-block .sb-tag{font-size:12px;color:var(--tx2);font-style:italic;margin-bottom:10px}
+.sc-block .sb-f{margin-bottom:10px}
+.sc-block .sb-f label{display:block;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-bottom:4px}
+.sc-block .sb-f textarea,.sc-block .sb-f input[type=text]{width:100%;border:1px solid var(--bdr2);border-radius:8px;background:var(--sur);
+  padding:8px 11px;font-size:12.5px;line-height:1.6;outline:none;resize:vertical}
+.sc-block .sb-f textarea:focus,.sc-block .sb-f input:focus{border-color:var(--m)}
+.sc-block .sb-f input.big{font-size:15px;font-weight:600}
+.sc-block .sb-f textarea.tall{min-height:150px}
+.sc-block .sb-f textarea.short{min-height:52px}
+.sc-block .sb-f .fx{font-size:10.5px;color:var(--tx3);margin-top:3px;line-height:1.5}
+.sc-read{font-size:12.5px;line-height:1.7;color:var(--tx)}
+.sc-read p{margin-bottom:8px}
+.sc-block .rk{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:12px 0 4px}
+.sc-read ul{margin:0 0 8px 18px}
+.sc-read li{margin-bottom:3px}
+.sc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cla-layers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cla-layer{border-radius:8px;padding:9px 10px;font-size:11px;line-height:1.5;color:var(--tx2)}
+.cla-layer .cl-k{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.cla-layer.l1{background:#F4F4F5}.cla-layer.l2{background:#EEF3F8}.cla-layer.l3{background:#E7EEF6}.cla-layer.l4{background:#DFE9F3}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.saved{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:13px 15px;display:flex;flex-direction:column;gap:5px}
+.saved .sv-h{font-size:13px;font-weight:600;line-height:1.35;cursor:pointer}
+.saved .sv-h:hover{color:var(--m)}
+.saved .sv-m{font-size:10.5px;color:var(--tx3);font-family:var(--mono)}
+.saved .sv-a{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.sc-gen{text-align:center;padding:40px 20px;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl)}
+.sc-gen .a-h{font-size:14px;font-weight:600;margin-bottom:6px}
+.sc-gen .a-t{font-size:11.5px;color:var(--tx3);line-height:1.6}
+@media (max-width:1200px){.sc-layout{grid-template-columns:1fr}.cla-layers{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.meth-grid,.sc-grid2,.cla-layers,.axis-poles{grid-template-columns:1fr}}
+@media print{.topbar,.sc-side,.sc-actions,.sc-mode{display:none!important}.pane{height:auto;overflow:visible}}
+
+/* ── TAB · RISK & FORESIGHT BRIEFS ── */
+.br-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:start}
+.br-table{width:100%;border-collapse:collapse;font-size:12px}
+.br-table th{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--bdr)}
+.br-table td{padding:9px 8px;border-bottom:1px solid var(--bdr);vertical-align:top;line-height:1.45}
+.br-table tr{cursor:pointer}
+.br-table tr:hover td{background:var(--bg)}
+.br-table tr.sel td{background:var(--ml)}
+.br-table .bt-d{font-family:var(--mono);font-size:10.5px;color:var(--tx3);white-space:nowrap}
+.br-table .bt-t{font-weight:600}
+.br-reader{position:sticky;top:0}
+.br-reader .card{max-height:calc(100vh - 90px);overflow-y:auto;padding:20px 24px}
+.md{font-size:13px;line-height:1.7;color:var(--tx)}
+.md h1{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:0 0 12px}
+.md h2{font-size:14px;font-weight:700;margin:20px 0 8px;color:var(--m)}
+.md h3{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:16px 0 6px}
+.md p{margin:0 0 10px}
+.md ul,.md ol{margin:0 0 10px 20px}
+.md li{margin-bottom:5px}
+.md a{color:var(--m)}
+.md blockquote{border-left:3px solid var(--bdr2);padding-left:12px;color:var(--tx2);margin:0 0 10px}
+.md code{font-family:var(--mono);font-size:11.5px;background:var(--bg);padding:1px 4px;border-radius:4px}
+.md hr{border:0;border-top:1px solid var(--bdr);margin:14px 0}
+.br-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--bdr)}
+
+/* ── TAB · AI SCAN ── */
+.scan-layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;align-items:start}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cat-grid label{display:flex;gap:7px;align-items:center;font-size:11.5px;color:var(--tx2);border:1px solid var(--bdr);border-radius:8px;padding:6px 9px;cursor:pointer;background:var(--sur)}
+.cat-grid input{accent-color:var(--m)}
+.cat-grid label .cg-n{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--tx3)}
+.scan-prog{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.sp-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--tx2);padding:5px 8px;border-radius:6px;background:var(--bg)}
+.sp-row .st{font-family:var(--mono);font-size:10px}
+.sp-row.run .st{color:var(--m)}.sp-row.done .st{color:var(--grn)}.sp-row.err .st{color:var(--red)}
+.cand{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:14px 16px;margin-bottom:10px}
+.cand.sent{opacity:.55}
+.cand .cd-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.cand .cd-h{font-size:13.5px;font-weight:600;line-height:1.35}
+.cand .cd-src{font-size:10.5px;color:var(--tx3);margin-top:3px;font-family:var(--mono)}
+.cand .cd-src a{color:var(--m);text-decoration:none;word-break:break-all}
+.cand .cd-t{font-size:12px;color:var(--tx2);line-height:1.6;margin-top:8px}
+.cand .cd-k{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:10px 0 3px}
+.cand .cd-a{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.cand .dup{font-size:10.5px;color:var(--g);background:var(--gl);padding:2px 8px;border-radius:10px}
+.scan-cat-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin:16px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.scan-cat-h span{font-size:10px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--tx3);font-family:var(--mono)}
+.toggle{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--tx2);cursor:pointer;margin-bottom:8px}
+.toggle input{accent-color:var(--m)}
+
+/* ── TAB · FF INTELLIGENCE ── */
+.in-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+.shift-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.shift{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:13px 15px;border-top:3px solid var(--m)}
+.shift .sf-k{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:3px}
+.shift .sf-h{font-size:13px;font-weight:600;margin-bottom:5px}
+.shift .sf-t{font-size:11.5px;color:var(--tx2);line-height:1.55}
+.pr-table{width:100%;border-collapse:collapse;font-size:12px}
+.pr-table th{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--bdr)}
+.pr-table td{padding:8px;border-bottom:1px solid var(--bdr);vertical-align:middle;line-height:1.4}
+.pr-table tr.asp td{background:var(--bg);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);padding:7px 8px}
+.pr-table tr.pr{cursor:pointer}
+.pr-table tr.pr:hover td{background:var(--bg)}
+.pr-table tr.pr.sel td{background:var(--ml)}
+.pr-table .pn{font-family:var(--mono);font-size:11px;color:var(--tx3);width:26px}
+.pr-table .pt{font-weight:600}
+.pr-table .pt small{display:block;font-weight:400;color:var(--tx3);font-size:10.5px;margin-top:2px}
+.bar{height:7px;background:var(--sur2);border-radius:4px;overflow:hidden;width:110px}
+.bar i{display:block;height:100%;background:var(--m);border-radius:4px}
+.ev{font-family:var(--mono);font-size:10.5px;color:var(--tx2);white-space:nowrap}
+.ev b{color:var(--m);font-weight:600}
+.tagline-chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip.sh-resilience{background:#FDEED8;color:#B45309}.chip.sh-wellbeing{background:#D9F4F0;color:#0D9488}
+.chip.sh-talent{background:#F9E8EF;color:#B02E5C}.chip.sh-evidence{background:#E3EDF7;color:#3B6EA5}
+.ksc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.ksc{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:13px 15px}
+.ksc .k-n{font-family:var(--mono);font-size:10px;color:var(--tx3)}
+.ksc .k-h{font-size:13px;font-weight:600;margin:2px 0 2px}
+.ksc .k-s{font-size:10.5px;color:var(--tx3);font-style:italic;margin-bottom:6px}
+.ksc .k-t{font-size:11.5px;color:var(--tx2);line-height:1.55}
+@media (max-width:1200px){.br-layout,.scan-layout,.in-layout{grid-template-columns:1fr}.br-reader{position:static}.br-reader .card{max-height:none}.shift-row,.ksc-row{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.shift-row,.ksc-row,.cat-grid{grid-template-columns:1fr}}
+
 /* ── MODAL ── */
 .modal-bg{position:fixed;inset:0;background:rgba(24,24,27,.45);display:none;align-items:center;
   justify-content:center;z-index:180;padding:20px}
@@ -321,14 +495,18 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
     <div class="tb-title">Signals Scanning Platform · Future Foresight</div>
   </div>
   <div class="tb-tabs" role="tablist">
-    <button class="tb-tab on" data-tab="overview" role="tab">Overview &amp; Methodology</button>
+    <button class="tb-tab on" data-tab="overview" role="tab">Overview</button>
     <button class="tb-tab" data-tab="input" role="tab">Signal Input</button>
+    <button class="tb-tab" data-tab="briefs" role="tab">Risk &amp; Foresight</button>
+    <button class="tb-tab" data-tab="scan" role="tab">AI Scan</button>
     <button class="tb-tab" data-tab="wesee" role="tab">Discussion</button>
     <button class="tb-tab" data-tab="radar" role="tab">Triangle v1.0</button>
     <button class="tb-tab" data-tab="triangle2" role="tab">Triangle v2.0 &amp; Sectors</button>
+    <button class="tb-tab" data-tab="scenarios" role="tab">Scenarios</button>
+    <button class="tb-tab" data-tab="intel" role="tab">FF Intelligence</button>
   </div>
   <div class="tb-right">
-    <div class="tb-badge">LIVE v0.5</div>
+    <div class="tb-badge">LIVE v0.7</div>
     <div class="tb-count" id="tb-count">0 signals</div>
     <button class="btn sm" id="btn-refresh" title="Reload the latest signals from the shared database">↻ Refresh</button>
     <button class="tb-gear" id="btn-settings" title="Settings">⚙</button>
@@ -359,7 +537,7 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
         <div class="stepc-t">You find the signal, and AI starts the analysis. You can (and should) edit what is there based on your experience and perspective. You own the analysis!</div></div></div>
       <div class="stepc"><div class="stepc-num">03</div><div>
         <div class="stepc-h">Sensemaking with the Futures Triangle</div>
-        <div class="stepc-t">Using an established future foresight method, KHDA's signal scanning platform is a living library that serves to help the organization enable future-readiness across Dubai's learner-centric ecosystem.</div></div></div>
+        <div class="stepc-t">Using an established future foresight method, KHDA's signal scanning platform is a living library that serves to help the organization enable future-readiness across Dubai's learner-centric ecosystem. Then take the scan further in the <b>Scenarios</b> tab — develop, edit and download scenario sets using the 2x2 matrix, Change Progression, Houston archetypes, or CLA.</div></div></div>
     </div>
 
     <div class="sec">Signal library <span class="sec-note" id="lib-note"></span>
@@ -556,6 +734,97 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
   </div>
 </div>
 
+<!-- ══════════ TAB · RISK & FORESIGHT BRIEFS ══════════ -->
+<div class="pane" id="pane-briefs">
+  <div class="pg">
+    <div class="sec" style="margin-top:2px">Risk &amp; Foresight Mini-Briefs
+      <span class="sec-note">the Mon/Thu brief on the regional situation and its implications for Dubai schools — synced from the brief's Drive folder into the platform database</span>
+      <span style="margin-left:auto;display:flex;gap:6px">
+        <button class="btn sm" id="btn-br-paste">+ Paste a brief</button>
+        <button class="btn sm primary" id="btn-br-sync">⟳ Sync from Drive</button></span></div>
+    <div class="card" id="br-paste" style="display:none;margin-bottom:12px">
+      <div class="review-cols">
+        <div class="field"><label>Title (optional — taken from the first heading)</label><input type="text" id="br-p-title"></div>
+        <div class="field"><label>Date (YYYY-MM-DD, optional)</label><input type="text" id="br-p-date" placeholder="2026-09-28"></div>
+      </div>
+      <div class="field"><label>Brief text (markdown)</label><textarea id="br-p-md" rows="10" placeholder="Paste the brief here…"></textarea></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="btn-br-p-cancel">Cancel</button><button class="btn primary" id="btn-br-p-save">Add brief</button></div>
+    </div>
+    <div class="br-layout">
+      <div class="card" style="padding:8px 12px">
+        <table class="br-table"><thead><tr><th>Date</th><th>Brief</th><th>Source</th><th>Words</th></tr></thead><tbody id="br-rows"></tbody></table>
+        <div class="det-empty" id="br-empty" style="display:none"></div>
+      </div>
+      <div class="br-reader"><div class="card" id="br-reader"><div class="det-empty">Select a brief to read it here. The newest brief is also used as context by the AI Scan and the Future Foresight Intelligence pass.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB · AI SCAN ══════════ -->
+<div class="pane" id="pane-scan">
+  <div class="pg">
+    <div class="sec" style="margin-top:2px">AI Scan
+      <span class="sec-note">Claude searches the web for candidate signals across the STIRDEEPER categories — you review, then send the good ones to Signal Input</span></div>
+    <div class="scan-layout">
+      <div class="sc-side">
+        <div class="card">
+          <div class="sc-card-h">Categories <span class="cnt" id="scan-cat-count"></span></div>
+          <div class="sc-tools" style="margin-bottom:6px"><span style="flex:1"></span><button class="lnk" id="scan-cat-all">All</button><button class="lnk" id="scan-cat-none">None</button></div>
+          <div class="cat-grid" id="scan-cats"></div>
+        </div>
+        <div class="card">
+          <div class="sc-card-h">Focus &amp; context</div>
+          <div class="field"><label>Focus (optional)</label><input type="text" id="scan-focus" placeholder="e.g. assessment, teacher supply, AI tutors, affordability…"></div>
+          <div class="field"><label>Time window</label>
+            <select id="scan-window"><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option><option value="30">Last 30 days</option><option value="90">Last 3 months</option></select></div>
+          <div class="field"><label>Candidates per category</label>
+            <select id="scan-n"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></div>
+          <div class="field"><label>Signal mix</label>
+            <select id="scan-mix"><option value="balanced" selected>Balanced — strong and weak</option><option value="weak">Lean weak — seeds and early cases</option><option value="strong">Lean strong — well-evidenced and visible</option></select>
+            <div class="hint">Strong = well-evidenced, easily perceptible, clear impact · Weak = minimal evidence, uncommon source, unclear impact.</div></div>
+          <label class="toggle"><input type="checkbox" id="scan-use-brief" checked> Cross-reference the latest Risk &amp; Foresight brief</label>
+          <div class="field" id="scan-brief-wrap"><label>Brief to use</label><select id="scan-brief"></select></div>
+          <div class="hint">With the brief on, Claude looks for signals the brief does not yet cover — or that extend or contradict it — and avoids repeating the scan's existing signals.</div>
+        </div>
+        <div class="card">
+          <div id="scan-api-missing" class="api-warn" style="display:none"><b>Not connected to the shared database.</b> The AI scan needs the backend.</div>
+          <button class="btn primary" id="btn-scan-run" style="width:100%">Run scan →</button>
+          <div class="hint" style="text-align:center;margin-top:6px">One search pass per category, about 30–60 seconds each.</div>
+          <div class="scan-prog" id="scan-prog"></div>
+        </div>
+      </div>
+      <div>
+        <div id="scan-empty" class="sc-empty"><b>No scan results yet.</b><br>Pick categories, add a focus if you like, and run the scan. Candidates appear here grouped by category — nothing enters the signal library until you send it to Signal Input and submit it.</div>
+        <div id="scan-results"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB · FUTURE FORESIGHT INTELLIGENCE ══════════ -->
+<div class="pane" id="pane-intel">
+  <div class="pg">
+    <div class="sec" style="margin-top:2px">Future Foresight Intelligence
+      <span class="sec-note">everything on the platform — signals, the Triangle v2.0 layer, scenario sets and briefs — cross-referenced with KHDA's 2026–27 priorities</span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn primary" id="btn-intel-gen">⟳ Generate intelligence pass</button>
+      <span style="font-size:11px;color:var(--tx3)" id="intel-meta"></span>
+      <span style="margin-left:auto;display:flex;gap:4px;flex-wrap:wrap" id="intel-filters"></span>
+    </div>
+    <div class="card" id="intel-overview" style="margin-bottom:12px;display:none"></div>
+    <div class="shift-row" id="intel-shifts"></div>
+    <div class="in-layout">
+      <div class="card" style="padding:8px 12px"><table class="pr-table"><thead><tr><th></th><th>Priority</th><th>Shifts</th><th>Relevance</th><th>Evidence</th><th title="E33 wind-tunnel posture under The New Normal">New Normal</th><th>Owner</th></tr></thead><tbody id="intel-rows"></tbody></table></div>
+      <div class="detail"><div class="card" id="intel-detail"><div class="det-empty">Select a priority to read how the scan bears on it — the evidence, risks, opportunities and what to watch.</div></div></div>
+    </div>
+    <div class="sec">Focal scenario · The New Normal <span class="sec-note">the conflict that never concludes — persistent uncertainty as the operating environment, and how the ecosystem thrives in it</span></div>
+    <div id="intel-nn"></div>
+    <div class="sec">Reading against KHDA's core scenario set <span class="sec-note">Slingshot · Three Steps Forward, Two Steps Back · The New Normal · The Road</span></div>
+    <div class="ksc-row" id="intel-ksc"></div>
+    <div class="footer"><div>Priorities from "KHDA 2026–27 Priorities and success metrics" (June 2026) and the scenario set from "A New Normal? Enabling a thriving ecosystem under deep uncertainty" (July 2026) — both internal. The intelligence pass is an AI cross-reference of the team's own scan — regenerate it as the library grows and treat it as a prompt for discussion, not a verdict.</div></div>
+  </div>
+</div>
+
 <!-- ══════════ TAB · WHAT WE SEE ══════════ -->
 <div class="pane" id="pane-wesee">
   <div class="pg">
@@ -618,6 +887,127 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
 
     <div class="footer">
       <div>The sensemaking layer is an AI synthesis of the team's v1.0 analyses — regenerate it as the library grows, and treat it as a conversation starter, not a verdict.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB 5 · SCENARIOS ══════════ -->
+<div class="pane" id="pane-scenarios">
+  <div class="pg">
+    <div class="sec" style="margin-top:2px">Scenarios
+      <span class="sec-note">develop, edit and download scenario sets built from the scan — choose a method, pick your sources, generate, then make it yours</span></div>
+
+    <div class="sc-layout">
+      <!-- LEFT · SET-UP -->
+      <div class="sc-side">
+        <div class="card">
+          <div class="sc-card-h">1 · Frame the exercise</div>
+          <div class="field"><label>Topic / title</label>
+            <input type="text" id="sc-topic" placeholder="e.g. The future of assessment in Dubai's private schools"></div>
+          <div class="field"><label>Time horizon</label>
+            <select id="sc-horizon"></select></div>
+          <div class="field" style="margin-bottom:4px"><label>Framing questions / context</label>
+            <textarea id="sc-framing" rows="5" placeholder="What do we need to understand? Who is this for? What decisions or policies does it inform? Any boundaries (geography, sector, learners)?"></textarea>
+            <div class="hint">Everything here shapes the generation — the more specific the framing, the sharper the scenarios.</div></div>
+        </div>
+
+        <div class="card">
+          <div class="sc-card-h">2 · Choose one method</div>
+          <div class="meth-grid" id="sc-methods"></div>
+          <div class="meth-desc" id="sc-meth-desc"></div>
+          <div id="sc-2x2-axes" style="display:none">
+            <div class="axis-box">
+              <div class="ax-h" style="color:var(--d2)">Critical uncertainty A · horizontal axis</div>
+              <input type="text" id="ax-a-name" placeholder="Name the uncertainty (e.g. Governance of AI in learning)">
+              <div class="axis-poles">
+                <input type="text" id="ax-a-lo" placeholder="One pole (e.g. Tightly regulated)">
+                <input type="text" id="ax-a-hi" placeholder="Opposite pole (e.g. Open / market-led)">
+              </div>
+            </div>
+            <div class="axis-box">
+              <div class="ax-h" style="color:var(--d3)">Critical uncertainty B · vertical axis</div>
+              <input type="text" id="ax-b-name" placeholder="Name the uncertainty">
+              <div class="axis-poles">
+                <input type="text" id="ax-b-lo" placeholder="One pole">
+                <input type="text" id="ax-b-hi" placeholder="Opposite pole">
+              </div>
+            </div>
+            <div class="hint" style="margin-top:6px" id="ax-hint">Tip: the Triangle v2.0 Uncertainties below can be clicked to name an axis.</div>
+            <div id="ax-suggest" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sc-card-h">3 · Pull content from the scan <span class="cnt" id="sc-src-count"></span></div>
+          <div class="sc-sub" style="margin-top:0">Signals · Futures Triangle v1.0</div>
+          <div class="sc-tools">
+            <input type="text" id="sc-sig-filter" placeholder="Filter signals…">
+            <button class="lnk" id="sc-sig-all">All</button><button class="lnk" id="sc-sig-none">None</button>
+          </div>
+          <div class="sc-pick" id="sc-sig-pick"></div>
+          <div class="sc-sub">Drivers · Uncertainties · Narratives · Futures Triangle v2.0</div>
+          <div class="sc-tools">
+            <span style="font-size:10.5px;color:var(--tx3);flex:1" id="sc-sense-note"></span>
+            <button class="lnk" id="sc-sense-all">All</button><button class="lnk" id="sc-sense-none">None</button>
+          </div>
+          <div class="sc-pick" id="sc-sense-pick"></div>
+        </div>
+
+        <div class="card">
+          <div class="sc-card-h">4 · Add your own material <span class="cnt" id="sc-up-count"></span></div>
+          <div class="drop" id="sc-drop" style="padding:18px 14px">Drop files here or click to browse<br>
+            <span style="font-size:10.5px">PDF · TXT · MD · CSV · PNG · JPG — up to 6 files, 4 MB each, 12 MB total</span></div>
+          <input type="file" id="sc-files" multiple accept=".pdf,.txt,.md,.csv,.png,.jpg,.jpeg,.webp" style="display:none">
+          <div class="up-list" id="sc-up-list"></div>
+          <div class="field" style="margin:10px 0 0"><label>Or paste extra context</label>
+            <textarea id="sc-paste" rows="3" placeholder="Notes, workshop outputs, excerpts from reports…"></textarea></div>
+          <div class="hint">Uploads are used for this generation only — they are not stored on the platform.</div>
+        </div>
+
+        <div class="card">
+          <div class="field"><label>Author</label><input type="text" id="sc-author" placeholder="Your name"></div>
+          <div id="sc-api-missing" class="api-warn" style="display:none"><b>Not connected to the shared database.</b> Scenario generation needs the backend.</div>
+          <button class="btn primary" id="btn-sc-generate" style="width:100%">Generate scenarios →</button>
+          <div class="hint" style="text-align:center;margin-top:6px">Generation takes one to three minutes. You can edit every field afterwards.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT · WORKSPACE -->
+      <div class="sc-main">
+        <div id="sc-empty" class="sc-empty">
+          <b>No scenario set open.</b><br>Frame the exercise on the left, choose a method and your sources, then generate —<br>or reopen a saved set below.
+        </div>
+        <div id="sc-generating" class="sc-gen" style="display:none">
+          <div class="spin"></div>
+          <div class="a-h">Developing scenarios…</div>
+          <div class="a-t" id="sc-gen-sub"></div>
+        </div>
+        <div id="sc-err"></div>
+        <div id="sc-work" style="display:none">
+          <div class="sc-head">
+            <div>
+              <div class="sh-k" id="sc-w-k"></div>
+              <div class="sh-h" id="sc-w-h"></div>
+              <div class="sh-m" id="sc-w-m"></div>
+            </div>
+            <div class="sc-actions">
+              <div class="sc-mode"><button class="on" id="sc-mode-edit">Edit</button><button id="sc-mode-read">Read</button></div>
+              <button class="btn sm" id="btn-sc-save">💾 Save to platform</button>
+              <button class="btn sm primary" id="btn-sc-download">⬇ Download HTML</button>
+              <button class="btn sm ghost" id="btn-sc-close">Close</button>
+            </div>
+          </div>
+          <div class="sc-diagram" id="sc-diagram"></div>
+          <div id="sc-blocks"></div>
+        </div>
+
+        <div class="sec">Saved scenario sets <span class="sec-note" id="sc-saved-note"></span></div>
+        <div class="saved-list" id="sc-saved"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Scenarios are AI-drafted from the team's scan and your framing — edit them, argue with them, and treat the download as a working draft, not a KHDA position.</div>
     </div>
   </div>
 </div>
@@ -704,11 +1094,17 @@ async function fetchSignals(announce){
       signals = j.signals.map(normalizeSignal); saveSignals();
       if(Array.isArray(j.notes)) notes = j.notes;
       if(j.sense){ const ps = parseSense(j.sense); if(ps) sense = ps; }
+      if(Array.isArray(j.briefs)){ briefs = j.briefs; }
+      if(j.intel){ const pi = parseIntel(j.intel); if(pi) intel = pi; }
       renderStats();
       const active = document.querySelector('.pane.on');
       if(active && active.id==='pane-radar') renderRadar();
       if(active && active.id==='pane-triangle2') renderTriangle();
       if(active && active.id==='pane-wesee') renderBoard();
+      if(active && active.id==='pane-scenarios') renderScenSources();
+      if(active && active.id==='pane-briefs') renderBriefs();
+      if(active && active.id==='pane-scan') renderScanSetup();
+      if(active && active.id==='pane-intel') renderIntel();
       if(announce) toast('Refreshed — '+signals.length+' signal'+(signals.length===1?'':'s')+' in the shared database.');
     }
   }catch(err){ if(announce) toast('Could not reach the shared database: '+err.message); }
@@ -840,6 +1236,10 @@ document.querySelectorAll('.tb-tab').forEach(b=>b.addEventListener('click', ()=>
   if(b.dataset.tab==='radar'){ renderRadar(); fetchSignals(false); }
   if(b.dataset.tab==='triangle2'){ renderTriangle(); fetchSignals(false); }
   if(b.dataset.tab==='wesee'){ renderBoard(); fetchSignals(false); }
+  if(b.dataset.tab==='scenarios'){ renderScenarios(); fetchSignals(false); }
+  if(b.dataset.tab==='briefs'){ renderBriefs(); fetchSignals(false); }
+  if(b.dataset.tab==='scan'){ renderScanSetup(); renderScanProgress(); renderScanResults(); }
+  if(b.dataset.tab==='intel'){ renderIntel(); if(!scSaved.length) scLoadSaved().then(renderIntel); fetchSignals(false); }
   if(b.dataset.tab==='overview') renderStats();
 }));
 
@@ -1685,8 +2085,1200 @@ const DEMO_SIGNALS = [
  sectors:['Nurseries','Private Schools','Higher Education','Vocational & Training'], angleSeed:0.47}
 ];
 
+/* ═════════════════════ TAB 5 · SCENARIOS (v0.6) ═════════════════════ */
+const LS_SCEN = 'khda_scenarios_v06';
+const SC_LIMITS = {files:6, perFile:4*1024*1024, total:12*1024*1024, textChars:60000};
+
+/* Method definitions — grounded in the Scenario resources library:
+   2x2 · Futuribles/GBN "2x2 matrix technique" (Ramírez & Wilkinson; van der Heijden)
+   Change Progression · Inayatullah & Milojević, World Futures Review 15(2-4), 2023 (Futures Triangle special issue)
+   Houston archetypes · Hines & Bishop, Framework Foresight (2013) and its evolution (Dator's four futures, genericised)
+   CLA · Inayatullah, CLA Reader 2.0 — the CLA scenario method: preferred/dominant → disowned → integrated, across four layers */
+const METHODS = {
+  '2x2': {
+    name:'2x2 Matrix', short:'Two critical uncertainties, four futures', color:C.d2,
+    desc:'<b>2x2 scenario matrix.</b> You choose two high-impact, high-uncertainty forces (critical uncertainties) and give each two opposite poles. Their intersection creates four quadrants, each developed into an internally consistent, plausible and clearly differentiated scenario. The forces you do not pick are not discarded — the axes structure the logic; the rest of the scan fills in the story.',
+    slots:[
+      {key:'q1', label:'Quadrant 1', pos:'A-high · B-high'},
+      {key:'q2', label:'Quadrant 2', pos:'A-low · B-high'},
+      {key:'q3', label:'Quadrant 3', pos:'A-low · B-low'},
+      {key:'q4', label:'Quadrant 4', pos:'A-high · B-low'}
+    ],
+    extra:[{key:'logic', label:'Scenario logic', hint:'How this quadrant\'s combination of the two poles drives the story'}]
+  },
+  'cpsm': {
+    name:'Change Progression', short:'No / Marginal / Adaptive / Radical change', color:C.d3,
+    desc:'<b>Change Progression Scenario Method</b> (Inayatullah &amp; Milojević). Scenarios are read off the Futures Triangle: closest to the Weight of the Past is <b>No Change</b> (the past wins). Moving up the triangle come <b>Marginal Change</b> (small, reformist adjustments), <b>Adaptive Change</b> (the system rides the pushes of the present and adapts substantially), and at the apex <b>Radical Change</b>, where the pull of the future — the truly desired vision — is realised. Each scenario states how weight, push and pull resolve, and who (traditionalists, pragmatists, visionaries) it belongs to.',
+    slots:[
+      {key:'none', label:'No Change', pos:'closest to the Weight of the Past'},
+      {key:'marginal', label:'Marginal Change', pos:'reformist adjustments'},
+      {key:'adaptive', label:'Adaptive Change', pos:'riding the Push of the Present'},
+      {key:'radical', label:'Radical Change', pos:'the Pull of the Future realised'}
+    ],
+    extra:[{key:'triangle', label:'Triangle reading', hint:'How the Weight of the Past, Push of the Present and Pull of the Future resolve in this scenario — and which worldview position (traditionalist / pragmatist / visionary) it belongs to'}]
+  },
+  'houston': {
+    name:'Houston Archetypes', short:'Continuation / Collapse / New Equilibrium / Transformation', color:C.d4,
+    desc:'<b>Four archetypes</b> (Hines &amp; Bishop, Framework Foresight, from Dator\'s four futures). The domain is treated as a system — "the way things are done, the rules of the game" — and the key drivers are projected into four common patterns of change: <b>Continuation</b> (the baseline: trends continue without major disruption), <b>Collapse</b> (the system breaks or falls into dysfunction), <b>New Equilibrium</b> (a major challenge forces adaptation and compromise to save itself while keeping the basic structure), and <b>Transformation</b> (the rules are scrapped and new ways of doing things emerge).',
+    slots:[
+      {key:'continuation', label:'Continuation', pos:'the baseline future'},
+      {key:'collapse', label:'Collapse', pos:'the system breaks'},
+      {key:'equilibrium', label:'New Equilibrium', pos:'adapts to save itself'},
+      {key:'transformation', label:'Transformation', pos:'new rules of the game'}
+    ],
+    extra:[{key:'drivers', label:'Drivers in this archetype', hint:'How the key drivers, uncertainties and narratives from the scan play out under this pattern of change'}]
+  },
+  'cla': {
+    name:'Causal Layered Analysis', short:'Dominant · Disowned · Integrated — across four layers', color:C.d1,
+    desc:'<b>CLA scenario method</b> (Inayatullah, CLA Reader 2.0). First the <b>Dominant</b> (preferred, official) future is developed. Then its contradictions are surfaced as the <b>Disowned</b> future — what the preferred pushes away and what comes back to haunt it ("our excellence is our fatal flaw"). Finally the <b>Integrated</b> future reintegrates the disowned rather than discarding it, making the vision more robust. Each is expressed across all four layers: <b>litany</b> (headlines, data, the official description), <b>systemic causes</b> (policies, structures, STEEPLE), <b>worldview / discourse</b> (stakeholder perspectives and ideologies), and <b>myth / metaphor</b> (the deep story and image).',
+    slots:[
+      {key:'dominant', label:'Dominant future', pos:'the preferred / official future'},
+      {key:'disowned', label:'Disowned future', pos:'what the dominant pushes away'},
+      {key:'integrated', label:'Integrated future', pos:'the disowned reintegrated'}
+    ],
+    layers:[
+      {key:'litany', label:'Litany', hint:'Headlines, data, the official description of the problem'},
+      {key:'system', label:'Systemic causes', hint:'Policies, structures, economic / technological / social causes'},
+      {key:'worldview', label:'Worldview / discourse', hint:'Stakeholder perspectives, ideologies, who legitimises this future'},
+      {key:'myth', label:'Myth / metaphor', hint:'The deep story, the image, the unconscious emotive dimension'}
+    ],
+    extra:[]
+  }
+};
+const METHOD_ORDER = ['2x2','cpsm','houston','cla'];
+const SC_COMMON = [
+  {key:'narrative', label:'Scenario narrative', tall:true, hint:'The story of this future, written in the present tense of the horizon year'},
+  {key:'implications', label:'Implications for Dubai\'s learner-centric ecosystem', hint:'Nurseries · private schools · higher education · vocational & training'},
+  {key:'indicators', label:'Early indicators / signposts', hint:'What we would see in the next 2–3 years if this future were unfolding'}
+];
+
+let scen = null;               // the open scenario set
+let scMode = 'edit';
+let scMethod = '2x2';
+let scUploads = [];            // [{name,size,type,file}]
+let scSaved = [];              // saved sets (server list, or local cache in preview mode)
+let scSigSel = new Set(), scSenseSel = new Set();
+let scBusy = false;
+
+function scYears(){ const out=[]; for(let y=2026;y<=2100;y++) out.push(y); return out; }
+
+/* ── set-up panel ── */
+function renderScenSetup(){
+  const hz = document.getElementById('sc-horizon');
+  if(!hz.options.length){
+    hz.innerHTML = scYears().map(y=>'<option value="'+y+'"'+(y===2040?' selected':'')+'>'+y+'</option>').join('');
+  }
+  const mg = document.getElementById('sc-methods');
+  mg.innerHTML = METHOD_ORDER.map(k=>{
+    const m=METHODS[k];
+    return '<button class="meth-opt'+(k===scMethod?' on':'')+'" data-m="'+k+'"><div class="mo-h">'+m.name+'</div><div class="mo-t">'+m.short+'</div></button>';
+  }).join('');
+  mg.querySelectorAll('.meth-opt').forEach(b=>b.addEventListener('click', ()=>{ scMethod=b.dataset.m; renderScenSetup(); }));
+  document.getElementById('sc-meth-desc').innerHTML = METHODS[scMethod].desc;
+  document.getElementById('sc-2x2-axes').style.display = scMethod==='2x2' ? '' : 'none';
+  if(scMethod==='2x2'){
+    const unc = (sense && sense.uncertainties) || [];
+    document.getElementById('ax-suggest').innerHTML = unc.map(u=>'<span class="chip d2" style="cursor:pointer" title="'+esc(u.description||'')+'" onclick="scFillAxis(\''+esc(u.id)+'\')">'+esc(u.id)+' · '+esc(u.title)+'</span>').join('');
+    document.getElementById('ax-hint').style.display = unc.length? '' : 'none';
+  }
+  renderScenSources();
+  renderScenUploads();
+  const au = document.getElementById('sc-author'); if(!au.value && settings.analyst) au.value = settings.analyst;
+  document.getElementById('sc-api-missing').style.display = backendUrl()? 'none' : '';
+}
+function scFillAxis(id){
+  const u = ((sense&&sense.uncertainties)||[]).find(x=>x.id===id); if(!u) return;
+  const a = document.getElementById('ax-a-name'), b = document.getElementById('ax-b-name');
+  const target = !a.value ? a : (!b.value ? b : a);
+  target.value = u.title;
+  toast('Axis named from '+u.id+' — now give it two opposite poles.');
+}
+function renderScenSources(){
+  const q = (document.getElementById('sc-sig-filter').value||'').toLowerCase();
+  const sorted = signals.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const list = sorted.filter(s=>!q || (s.title+' '+s.stir+' '+(s.keywords||[]).join(' ')+' '+(s.sectors||[]).join(' ')).toLowerCase().includes(q));
+  document.getElementById('sc-sig-pick').innerHTML = list.length ? list.map(s=>
+    '<label><input type="checkbox" data-id="'+esc(s.id)+'"'+(scSigSel.has(s.id)?' checked':'')+'><span class="pk-t">'+esc(s.title)+'</span><span class="pk-m">'+esc(s.stir)+'</span></label>').join('')
+    : '<div class="det-empty">'+(signals.length? 'No signals match the filter.' : 'No signals in the scan yet.')+'</div>';
+  document.querySelectorAll('#sc-sig-pick input').forEach(cb=>cb.addEventListener('change', ()=>{
+    if(cb.checked) scSigSel.add(cb.dataset.id); else scSigSel.delete(cb.dataset.id); scCount(); }));
+  const items = senseItems();
+  document.getElementById('sc-sense-note').textContent = items.length
+    ? 'from the sensemaking layer generated '+String(sense.generated).slice(0,10)
+    : 'No sensemaking layer yet — generate it on the Triangle v2.0 tab to use Drivers, Uncertainties and Narratives here.';
+  document.getElementById('sc-sense-pick').innerHTML = items.length ? items.map(it=>{
+    const k = it.kind+':'+it.id;
+    return '<label><input type="checkbox" data-k="'+esc(k)+'"'+(scSenseSel.has(k)?' checked':'')+'><span class="pk-t"><span style="color:'+D2_COLOR[it.kind]+';font-family:var(--mono);font-size:10px;font-weight:600">'+esc(it.id)+'</span> '+esc(it.title)+'</span><span class="pk-m">'+(it.strength??'–')+'%</span></label>';
+  }).join('') : '<div class="det-empty" style="padding:6px 2px">Nothing to pick yet.</div>';
+  document.querySelectorAll('#sc-sense-pick input').forEach(cb=>cb.addEventListener('change', ()=>{
+    if(cb.checked) scSenseSel.add(cb.dataset.k); else scSenseSel.delete(cb.dataset.k); scCount(); }));
+  scCount();
+}
+function scCount(){
+  const n = scSigSel.size + scSenseSel.size;
+  document.getElementById('sc-src-count').textContent = n ? n+' selected' : '';
+}
+document.getElementById('sc-sig-filter').addEventListener('input', renderScenSources);
+document.getElementById('sc-sig-all').addEventListener('click', ()=>{ signals.forEach(s=>scSigSel.add(s.id)); renderScenSources(); });
+document.getElementById('sc-sig-none').addEventListener('click', ()=>{ scSigSel.clear(); renderScenSources(); });
+document.getElementById('sc-sense-all').addEventListener('click', ()=>{ senseItems().forEach(it=>scSenseSel.add(it.kind+':'+it.id)); renderScenSources(); });
+document.getElementById('sc-sense-none').addEventListener('click', ()=>{ scSenseSel.clear(); renderScenSources(); });
+
+/* uploads (context for this generation only — never stored) */
+const scDrop = document.getElementById('sc-drop'), scFileIn = document.getElementById('sc-files');
+scDrop.addEventListener('click', ()=>scFileIn.click());
+scDrop.addEventListener('dragover', e=>{e.preventDefault(); scDrop.classList.add('over');});
+scDrop.addEventListener('dragleave', ()=>scDrop.classList.remove('over'));
+scDrop.addEventListener('drop', e=>{e.preventDefault(); scDrop.classList.remove('over'); scAddFiles(e.dataTransfer.files);});
+scFileIn.addEventListener('change', ()=>{ scAddFiles(scFileIn.files); scFileIn.value=''; });
+function scAddFiles(files){
+  const okTypes = /^(application\/pdf|text\/|image\/(png|jpeg|webp))/;
+  let total = scUploads.reduce((a,f)=>a+f.size,0);
+  Array.from(files).forEach(f=>{
+    const isText = /\.(txt|md|csv)$/i.test(f.name);
+    if(!(okTypes.test(f.type)||isText)){ toast('Skipped '+f.name+' — unsupported type.'); return; }
+    if(scUploads.length>=SC_LIMITS.files){ toast('Up to '+SC_LIMITS.files+' files per generation.'); return; }
+    if(f.size>SC_LIMITS.perFile){ toast('Skipped '+f.name+' — over 4 MB.'); return; }
+    if(total+f.size>SC_LIMITS.total){ toast('Skipped '+f.name+' — 12 MB total limit reached.'); return; }
+    total += f.size;
+    scUploads.push({name:f.name, size:f.size, type:f.type||(isText?'text/plain':''), file:f});
+  });
+  renderScenUploads();
+}
+function renderScenUploads(){
+  const fmt = n => n>1024*1024 ? (n/1048576).toFixed(1)+' MB' : Math.round(n/1024)+' KB';
+  document.getElementById('sc-up-list').innerHTML = scUploads.map((f,i)=>
+    '<div class="up-item"><span class="ui-n" title="'+esc(f.name)+'">'+esc(f.name)+'</span><span class="ui-s">'+fmt(f.size)+'</span><button class="ui-x" title="Remove" onclick="scRemoveUpload('+i+')">×</button></div>').join('');
+  document.getElementById('sc-up-count').textContent = scUploads.length ? scUploads.length+' file'+(scUploads.length===1?'':'s') : '';
+}
+function scRemoveUpload(i){ scUploads.splice(i,1); renderScenUploads(); }
+
+/* ── prompt ── */
+function scSchemaFor(method){
+  const m = METHODS[method];
+  const scenarioShape = s => {
+    const o = {slot:s.key, title:'evocative scenario title (max 8 words)', tagline:'one-sentence essence',
+      narrative:'450-600 words, present tense as of the horizon year, concrete and specific to Dubai\'s learner-centric ecosystem — people, places, institutions, numbers where plausible',
+      implications:'150-220 words: nurseries · private schools · higher education · vocational & training',
+      indicators:'4-6 bullet-style signposts observable within 2-3 years, separated by newlines',
+      signalIds:['ids of the signals and D/U/N items this scenario draws on most']};
+    m.extra.forEach(x=>o[x.key]='120-180 words: '+x.hint);
+    if(m.layers) m.layers.forEach(l=>o[l.key]='90-140 words: '+l.hint);
+    return o;
+  };
+  const out = {
+    intro:'200-280 words framing the exercise: the topic, the horizon, why it matters now, what the scan says the key forces are',
+    methodNote:'120-180 words on how the method was applied to this topic and what the reader should watch for',
+    scenarios: m.slots.map(scenarioShape),
+    comparison:'200-280 words comparing the scenarios: what they share, where they diverge, which forces decide between them',
+    strategic:'200-280 words: implications and questions for KHDA — what is robust across all scenarios, what to monitor, what to decide'
+  };
+  if(method==='2x2') out.axes = {a:{name:'…',lo:'…',hi:'…'}, b:{name:'…',lo:'…',hi:'…'}};
+  return out;
+}
+function scMethodInstructions(method, axes){
+  switch(method){
+    case '2x2': return `METHOD — 2x2 SCENARIO MATRIX (Futuribles / GBN-Shell technique).
+Two critical uncertainties chosen by the user form the axes; their poles create four quadrants. Develop exactly four scenarios, one per quadrant, as follows:
+- q1: "${axes.a.name}" = ${axes.a.hi}  AND  "${axes.b.name}" = ${axes.b.hi}
+- q2: "${axes.a.name}" = ${axes.a.lo}  AND  "${axes.b.name}" = ${axes.b.hi}
+- q3: "${axes.a.name}" = ${axes.a.lo}  AND  "${axes.b.name}" = ${axes.b.lo}
+- q4: "${axes.a.name}" = ${axes.a.hi}  AND  "${axes.b.name}" = ${axes.b.lo}
+Each scenario must be internally consistent, plausible, and clearly differentiated from the others; the "logic" field explains how the combination of the two poles drives the story. Use the other drivers, uncertainties, narratives and signals to fill in texture — they are not relegated, they are structured by the axes. Echo the axes back in the "axes" field (you may tighten pole wording but keep the user's meaning).`;
+    case 'cpsm': return `METHOD — CHANGE PROGRESSION SCENARIO METHOD (Inayatullah & Milojević, World Futures Review 2023).
+Scenarios are read off the Futures Triangle. Develop exactly four:
+- none (No Change): closest to the Weight of the Past — the past wins; existing structures, curricula, interests and habits hold; pushes are absorbed or resisted; the vision remains rhetoric. Belongs to traditionalists/conservatives (and reactionaries who would revert further).
+- marginal (Marginal Change): reformist, pragmatic adjustments within the existing system — pilots that are not extended, policy tweaks, incremental adoption; the weight of history is acknowledged but not lifted.
+- adaptive (Adaptive Change): the system rides the pushes of the present and adapts substantially — new models, structures and roles emerge in response to well-evidenced trends, while the core identity of the system is retained.
+- radical (Radical Change): the apex of the triangle — the pull of the future, the truly desired vision, is realised; the weights of history are minimised; visionaries' futures become the mainstream. Not utopian fantasy: show how it was achieved.
+For each, the "triangle" field must state explicitly how Weight, Push and Pull resolve and which worldview position the scenario belongs to. Scenarios must differ in the degree and depth of change, not just in tone.`;
+    case 'houston': return `METHOD — FOUR ARCHETYPES (Hines & Bishop, University of Houston Framework Foresight; genericised from Dator's four futures).
+Treat the topic as a system: "the way things are done, the established rules of the game". Take the drivers, uncertainties and narratives from the scan and project their outcomes under each of four patterns of change, then build the story. Develop exactly four:
+- continuation (Continuation — the baseline): present trends and forces continue without major disruption or surprise; the system follows its current trajectory. This is the expected future and must be genuinely plausible, not a strawman.
+- collapse (Collapse): the system "breaks" or falls into dysfunction; the established way of doing things no longer works and the health of the system declines. Show the mechanism of breakdown.
+- equilibrium (New Equilibrium): a major challenge to how the system operates forces it to adapt and compromise in order to save itself, keeping its basic structure intact — a re-founded stability.
+- transformation (Transformation): fundamental change — the rules of the game are scrapped and new ways of doing things emerge; show what the new rules are.
+The "drivers" field must state how the key drivers/uncertainties/narratives from the scan play out in that archetype.`;
+    case 'cla': return `METHOD — CLA SCENARIO METHOD (Inayatullah, Causal Layered Analysis Reader 2.0).
+Develop exactly three futures, in this order, each expressed across all four CLA layers:
+- dominant (the Dominant / preferred future): the official, desired, most-invested vision of the topic as the mainstream would describe it.
+- disowned (the Disowned future): the contradictions the dominant future pushes away — "our excellence is our fatal flaw": what is made invisible by the preferred vision (the elephant in the room), the selves, stakeholders, costs or realities it denies, and how they come back to haunt it. This is not simply the worst case; it is the shadow of the dominant.
+- integrated (the Integrated future): reintegrates the disowned into the dominant instead of discarding it — a more robust, paradox-holding future that keeps the vision but includes what it had excluded.
+For each future fill all four layers:
+- litany: the headlines, data and official description of the future (the visible, often exaggerated surface);
+- system: the systemic causes — policies, regulation, economics, technology, demography, institutional structures that produce the litany;
+- worldview: the discourse/worldview — which stakeholders' perspectives and ideologies legitimise this future, how they see time, learners, the state, the market;
+- myth: the myth/metaphor — the deep story, the unconscious image that holds the future together (state the metaphor explicitly, e.g. "the school as a greenhouse").
+The narrative should then integrate all four layers into a story. The comparison should make the movement dominant → disowned → integrated explicit.`;
+  }
+  return '';
+}
+function scBuildBlocks(setup){
+  const m = METHODS[setup.method];
+  const sigs = signals.filter(s=>scSigSel.has(s.id)).map(s=>({id:s.id, title:s.title, date:s.date, stir:s.stir, sectors:s.sectors,
+    summary:s.summary, weightOfPast:s.weight, pushOfPresent:s.push, pullOfFuture:s.pull, primary:s.desig1,
+    balance:{weight:s.weightScore, push:s.pushScore, pull:s.pullScore}, implications:s.implications, url:s.url}));
+  const its = senseItems().filter(it=>scSenseSel.has(it.kind+':'+it.id)).map(it=>({id:it.id, kind:it.kind, title:it.title, description:it.description, strength:it.strength, signalIds:it.signalIds}));
+  let head = `You are supporting the KHDA Future Foresight team (Knowledge and Human Development Authority, Dubai) in a scenario-development exercise for Dubai's learner-centric education ecosystem — nurseries, private schools, higher education institutions, and vocational & training institutes.
+
+EXERCISE
+Topic / title: ${setup.title}
+Time horizon: ${setup.horizon}
+Framing questions / context (from the team):
+"""
+${setup.framing || '(none given — infer a sensible framing from the topic and the scan)'}
+"""
+
+${scMethodInstructions(setup.method, setup.axes)}
+
+SOURCE MATERIAL
+Use the material below as the evidence base. Ground every scenario in it — cite the ids of the signals and Driver/Uncertainty/Narrative items each scenario draws on in "signalIds". Do not invent statistics that contradict the material; where you extrapolate, make it plausible for the horizon year.
+`;
+  if(sigs.length) head += `\nSIGNALS FROM THE SCAN (Futures Triangle v1.0 analyses, JSON):\n${JSON.stringify(sigs)}\n`;
+  else head += `\n(No signals were selected from the scan.)\n`;
+  if(its.length) head += `\nSENSEMAKING LAYER — DRIVERS, UNCERTAINTIES, NARRATIVES (Futures Triangle v2.0, JSON):\n${JSON.stringify(its)}\n`;
+  const blocks = [{type:'text', text: head}];
+  return blocks;
+}
+async function scContextBlocks(){
+  const blocks = [];
+  const pasted = document.getElementById('sc-paste').value.trim();
+  if(pasted) blocks.push({type:'text', text:'ADDITIONAL CONTEXT PASTED BY THE TEAM:\n"""\n'+pasted.slice(0,SC_LIMITS.textChars)+'\n"""'});
+  for(const u of scUploads){
+    if(/^image\//.test(u.type)){
+      blocks.push({type:'text', text:'UPLOADED IMAGE: '+u.name});
+      blocks.push({type:'image', source:{type:'base64', media_type:u.type, data: await fileToBase64(u.file)}});
+    } else if(u.type==='application/pdf' || /\.pdf$/i.test(u.name)){
+      blocks.push({type:'text', text:'UPLOADED DOCUMENT: '+u.name});
+      blocks.push({type:'document', source:{type:'base64', media_type:'application/pdf', data: await fileToBase64(u.file)}});
+    } else {
+      const txt = await u.file.text();
+      blocks.push({type:'text', text:'UPLOADED FILE: '+u.name+'\n"""\n'+txt.slice(0,SC_LIMITS.textChars)+'\n"""'});
+    }
+  }
+  return blocks;
+}
+function scTailBlock(method){
+  return {type:'text', text:`OUTPUT
+Write for an informed policy audience: vivid but disciplined, specific to Dubai, free of hype. British spelling. Keep to the word counts. Do not use markdown headings inside fields; plain paragraphs (separate paragraphs with a blank line) and, for indicators, one signpost per line.
+Respond with ONLY valid JSON (no markdown fences, no commentary) matching exactly this shape — every key present, scenarios in exactly this order with these slot values:
+${JSON.stringify(scSchemaFor(method), null, 1)}`};
+}
+function scParse(raw){
+  let txt = String(raw||'').trim().replace(/^```json\s*/i,'').replace(/^```\s*/,'').replace(/```\s*$/,'').trim();
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+  if(a<0||b<0) throw new Error('No JSON object in the response.');
+  txt = txt.slice(a, b+1);
+  const j = JSON.parse(txt);
+  if(!Array.isArray(j.scenarios) || !j.scenarios.length) throw new Error('Response has no scenarios.');
+  return j;
+}
+function scNormalise(content, method){
+  const m = METHODS[method];
+  const asText = v => Array.isArray(v) ? v.map(x=>typeof x==='string'? x : JSON.stringify(x)).join('\n') : (v==null? '' : String(v));
+  const out = {intro: asText(content.intro), methodNote: asText(content.methodNote), comparison: asText(content.comparison), strategic: asText(content.strategic), scenarios: []};
+  if(method==='2x2'){
+    const ax = content.axes||{};
+    out.axes = {a:{name:asText(ax.a&&ax.a.name), lo:asText(ax.a&&ax.a.lo), hi:asText(ax.a&&ax.a.hi)}, b:{name:asText(ax.b&&ax.b.name), lo:asText(ax.b&&ax.b.lo), hi:asText(ax.b&&ax.b.hi)}};
+  }
+  m.slots.forEach((slot,i)=>{
+    const src = (content.scenarios||[]).find(s=>s && s.slot===slot.key) || content.scenarios[i] || {};
+    const sc = {slot:slot.key, title:asText(src.title)||slot.label, tagline:asText(src.tagline), narrative:asText(src.narrative),
+      implications:asText(src.implications), indicators:asText(src.indicators),
+      signalIds: Array.isArray(src.signalIds)? src.signalIds.map(String) : asText(src.signalIds).split(/[,\n]/).map(s=>s.trim()).filter(Boolean)};
+    m.extra.forEach(x=>sc[x.key]=asText(src[x.key]));
+    if(m.layers) m.layers.forEach(l=>sc[l.key]=asText(src[l.key]));
+    out.scenarios.push(sc);
+  });
+  return out;
+}
+
+/* ── generate ── */
+document.getElementById('btn-sc-generate').addEventListener('click', async ()=>{
+  if(scBusy) return;
+  const title = document.getElementById('sc-topic').value.trim();
+  const framing = document.getElementById('sc-framing').value.trim();
+  const horizon = document.getElementById('sc-horizon').value;
+  if(!title){ toast('Give the exercise a topic / title first.'); document.getElementById('sc-topic').focus(); return; }
+  if(!framing){ toast('Add framing questions or context — it steers the whole generation.'); document.getElementById('sc-framing').focus(); return; }
+  let axes = null;
+  if(scMethod==='2x2'){
+    axes = {a:{name:v('ax-a-name'), lo:v('ax-a-lo'), hi:v('ax-a-hi')}, b:{name:v('ax-b-name'), lo:v('ax-b-lo'), hi:v('ax-b-hi')}};
+    if(!axes.a.name||!axes.a.lo||!axes.a.hi||!axes.b.name||!axes.b.lo||!axes.b.hi){ toast('The 2x2 matrix needs both critical uncertainties with two poles each.'); return; }
+  }
+  if(!scSigSel.size && !scSenseSel.size && !scUploads.length && !document.getElementById('sc-paste').value.trim()){
+    toast('Select some signals or Triangle v2.0 items, or add your own material.'); return;
+  }
+  if(!backendUrl()){ toast('Backend not configured — scenario generation needs the shared database.'); return; }
+  const author = document.getElementById('sc-author').value.trim();
+  if(author){ settings.analyst = author; saveSettings(); }
+  const setup = {title, framing, horizon, method: scMethod, axes};
+  scBusy = true;
+  const btn = document.getElementById('btn-sc-generate'); btn.disabled = true; btn.textContent = 'Generating…';
+  document.getElementById('sc-empty').style.display='none'; document.getElementById('sc-work').style.display='none';
+  document.getElementById('sc-err').innerHTML='';
+  document.getElementById('sc-generating').style.display='';
+  document.getElementById('sc-gen-sub').textContent = METHODS[scMethod].name+' · '+scSigSel.size+' signal'+(scSigSel.size===1?'':'s')+', '+scSenseSel.size+' Triangle v2.0 item'+(scSenseSel.size===1?'':'s')+(scUploads.length? ', '+scUploads.length+' upload'+(scUploads.length===1?'':'s'):'')+' · horizon '+horizon+'. This can take a couple of minutes.';
+  document.getElementById('sc-generating').scrollIntoView({behavior:'smooth', block:'start'});
+  try{
+    const blocks = scBuildBlocks(setup).concat(await scContextBlocks(), [scTailBlock(scMethod)]);
+    const j = await api({action:'scenario_generate', model: settings.model||'claude-sonnet-4-5', blocks});
+    const content = scNormalise(scParse(j.text), scMethod);
+    if(scMethod==='2x2' && !(content.axes && content.axes.a.name)) content.axes = axes;   // keep the user's axes if the AI omitted them
+    scen = {id:'sc_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), title, horizon, method: scMethod, framing, author,
+      created:new Date().toISOString(), updated:'', signalIds:[...scSigSel], senseIds:[...scSenseSel], uploads: scUploads.map(u=>u.name), content, dirty:true};
+    scMode='edit'; renderScenWork();
+    toast('Scenario set drafted — edit anything, then save or download.');
+  }catch(err){
+    document.getElementById('sc-err').innerHTML = '<div class="err-box"><b>Generation failed</b> — '+esc(String(err.message||err))+'\nTry again, reduce the amount of source material, or switch model in Settings.</div>';
+    document.getElementById('sc-empty').style.display='';
+  }
+  document.getElementById('sc-generating').style.display='none';
+  scBusy=false; btn.disabled=false; btn.textContent='Generate scenarios →';
+  function v(id){ return document.getElementById(id).value.trim(); }
+});
+
+/* ── workspace ── */
+function scSlotColor(i){ return [C.d1,C.d2,C.d3,C.d4][i%4]; }
+function renderScenWork(){
+  if(!scen){ document.getElementById('sc-work').style.display='none'; document.getElementById('sc-empty').style.display=''; return; }
+  const m = METHODS[scen.method];
+  document.getElementById('sc-empty').style.display='none';
+  document.getElementById('sc-work').style.display='';
+  document.getElementById('sc-w-k').textContent = m.name+' · horizon '+scen.horizon;
+  document.getElementById('sc-w-h').textContent = scen.title;
+  document.getElementById('sc-w-m').innerHTML = '<span class="chip m">'+esc(m.name)+'</span><span class="chip">'+esc(scen.horizon)+'</span>'
+    + (scen.author? '<span class="chip">'+esc(scen.author)+'</span>':'')
+    + '<span class="chip">'+(scen.signalIds||[]).length+' signals · '+(scen.senseIds||[]).length+' v2.0 items'+((scen.uploads||[]).length? ' · '+scen.uploads.length+' uploads':'')+'</span>'
+    + (scen.updated? '<span class="chip">saved '+esc(String(scen.updated).slice(0,10))+'</span>' : '<span class="chip d3">unsaved</span>');
+  document.getElementById('sc-mode-edit').classList.toggle('on', scMode==='edit');
+  document.getElementById('sc-mode-read').classList.toggle('on', scMode==='read');
+  document.getElementById('sc-diagram').innerHTML = scDiagram(scen);
+  const c = scen.content;
+  const wrap = document.getElementById('sc-blocks');
+  const fld = (path, label, val, opts={}) => scMode==='edit'
+    ? '<div class="sb-f"><label>'+label+'</label>'+(opts.title
+        ? '<input type="text" class="big" data-p="'+path+'" value="'+esc(val)+'">'
+        : '<textarea class="'+(opts.tall?'tall':(opts.short?'short':''))+'" data-p="'+path+'">'+esc(val)+'</textarea>')
+        +(opts.hint? '<div class="fx">'+opts.hint+'</div>':'')+'</div>'
+    : (val ? '<div class="rk">'+label+'</div>'+scPara(val, opts.list) : '');
+  let html = '';
+  html += '<div class="sc-block"><div class="sb-k" style="color:var(--m)">Framing</div>'
+    + (scMode==='edit' ? fld('title','Title',scen.title,{title:true}) : '')
+    + fld('content.intro','Introduction',c.intro,{tall:false})
+    + fld('content.methodNote','How the method was applied',c.methodNote,{short:true})
+    + (scen.method==='2x2' && c.axes ? scAxesEditor(c.axes) : '')
+    + '</div>';
+  c.scenarios.forEach((s,i)=>{
+    const slot = m.slots[i]||{label:s.slot};
+    const col = scSlotColor(i);
+    html += '<div class="sc-block" id="sc-block-'+i+'"><div class="sb-k" style="color:'+col+'">Scenario '+(i+1)+' · '+esc(slot.label)+' <span style="font-weight:500;letter-spacing:0;text-transform:none;color:var(--tx3)">— '+esc(slot.pos||'')+'</span></div>';
+    if(scMode==='edit'){
+      html += fld('content.scenarios.'+i+'.title','Scenario title',s.title,{title:true})
+        + fld('content.scenarios.'+i+'.tagline','Tagline',s.tagline,{short:true});
+    } else {
+      html += '<div class="sb-h">'+esc(s.title)+'</div>'+(s.tagline? '<div class="sb-tag">'+esc(s.tagline)+'</div>':'');
+    }
+    if(m.layers){
+      html += scMode==='edit'
+        ? m.layers.map(l=>fld('content.scenarios.'+i+'.'+l.key, l.label, s[l.key], {hint:l.hint})).join('')
+        : '<div class="cla-layers">'+m.layers.map((l,li)=>'<div class="cla-layer l'+(li+1)+'"><div class="cl-k">'+l.label+'</div>'+esc(s[l.key]||'—')+'</div>').join('')+'</div>';
+    }
+    m.extra.forEach(x=>{ html += fld('content.scenarios.'+i+'.'+x.key, x.label, s[x.key], {hint:x.hint}); });
+    html += fld('content.scenarios.'+i+'.narrative','Scenario narrative',s.narrative,{tall:true});
+    html += (scMode==='edit' ? '<div class="sc-grid2">' : '')
+      + fld('content.scenarios.'+i+'.implications','Implications for Dubai\'s learner-centric ecosystem',s.implications,{hint:'Nurseries · private schools · higher education · vocational & training'})
+      + fld('content.scenarios.'+i+'.indicators','Early indicators / signposts',s.indicators,{hint:'One per line',list:true})
+      + (scMode==='edit' ? '</div>' : '');
+    const chips = (s.signalIds||[]).map(id=>{ const sg=signals.find(x=>x.id===id); const it=senseItems().find(x=>x.id===id);
+      return sg ? '<span class="chip" title="'+esc(sg.title)+'">'+esc(sg.title.slice(0,40))+(sg.title.length>40?'…':'')+'</span>'
+           : it ? '<span class="chip" style="color:'+D2_COLOR[it.kind]+'">'+esc(it.id)+' · '+esc(it.title.slice(0,36))+'</span>'
+           : '<span class="chip">'+esc(id)+'</span>'; }).join(' ');
+    if(chips) html += '<div class="rk" style="font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:8px 0 4px">Draws on</div><div class="det-meta">'+chips+'</div>';
+    html += '</div>';
+  });
+  html += '<div class="sc-block"><div class="sb-k" style="color:var(--m)">Across the scenarios</div>'
+    + fld('content.comparison','Comparing the scenarios',c.comparison)
+    + fld('content.strategic','Implications and questions for KHDA',c.strategic)
+    + '</div>';
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('[data-p]').forEach(el=>el.addEventListener('input', ()=>{ scSet(el.dataset.p, el.value); scen.dirty=true;
+    if(el.tagName==='TEXTAREA') scAutosize(el);
+    if(el.dataset.p==='title') document.getElementById('sc-w-h').textContent = el.value;
+    if(/^content\.axes/.test(el.dataset.p) || /\.title$/.test(el.dataset.p)) document.getElementById('sc-diagram').innerHTML = scDiagram(scen); }));
+  document.querySelectorAll('.sc-block textarea').forEach(scAutosize);
+}
+function scAxesEditor(ax){
+  const f = (p,l,v) => '<div class="sb-f"><label>'+l+'</label><input type="text" data-p="'+p+'" value="'+esc(v)+'"></div>';
+  return '<div class="sc-grid2"><div>'+f('content.axes.a.name','Axis A · uncertainty',ax.a.name)+'<div class="axis-poles">'+f('content.axes.a.lo','A · pole (low)',ax.a.lo)+f('content.axes.a.hi','A · pole (high)',ax.a.hi)+'</div></div>'
+    + '<div>'+f('content.axes.b.name','Axis B · uncertainty',ax.b.name)+'<div class="axis-poles">'+f('content.axes.b.lo','B · pole (low)',ax.b.lo)+f('content.axes.b.hi','B · pole (high)',ax.b.hi)+'</div></div></div>';
+}
+function scSet(path, val){
+  const parts = path.split('.'); let o = scen;
+  for(let i=0;i<parts.length-1;i++){ o = o[parts[i]]; }
+  o[parts[parts.length-1]] = val;
+}
+function scAutosize(t){ t.style.height='auto'; t.style.height=Math.min(600, t.scrollHeight+4)+'px'; }
+function scPara(txt, list){
+  const s = String(txt||'').trim(); if(!s) return '';
+  if(list){ return '<ul>'+s.split(/\n+/).map(l=>l.replace(/^[-•*\d.)\s]+/,'').trim()).filter(Boolean).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>'; }
+  return '<div class="sc-read">'+s.split(/\n\s*\n/).map(p=>'<p>'+esc(p.trim()).replace(/\n/g,'<br>')+'</p>').join('')+'</div>';
+}
+document.getElementById('sc-mode-edit').addEventListener('click', ()=>{ scMode='edit'; renderScenWork(); });
+document.getElementById('sc-mode-read').addEventListener('click', ()=>{ scMode='read'; renderScenWork(); });
+document.getElementById('btn-sc-close').addEventListener('click', ()=>{
+  if(scen && scen.dirty && !confirm('Close without saving? Unsaved edits will be lost.')) return;
+  scen=null; renderScenWork();
+});
+
+/* ── diagrams (also embedded in the download) ── */
+function scDiagram(set){
+  const m = METHODS[set.method], c = set.content, S = c.scenarios;
+  const F = "'DM Sans',sans-serif";
+  const wrapTxt = (t,n) => { const words=String(t||'').split(/\s+/); const lines=[]; let cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>n){ lines.push(cur.trim()); cur=w; } else cur+=' '+w; }); if(cur.trim()) lines.push(cur.trim()); return lines.slice(0,3); };
+  const tspan = (lines,x,y,dy,attrs) => lines.map((l,i)=>'<tspan x="'+x+'" '+(i?'dy="'+dy+'"':'y="'+y+'"')+' '+(attrs||'')+'>'+esc(l)+'</tspan>').join('');
+  if(set.method==='2x2'){
+    const ax = c.axes||{a:{},b:{}};
+    const q = (i,x,y,col) => '<rect x="'+x+'" y="'+y+'" width="380" height="190" rx="10" fill="'+col+'" opacity=".10"/>'
+      + '<text font-family="'+F+'" font-size="10" font-weight="700" fill="'+col+'" letter-spacing="1">'+tspan(['SCENARIO '+(i+1)],x+16,y+24)+'</text>'
+      + '<text font-family="'+F+'" font-size="15" font-weight="600" fill="#18181B">'+tspan(wrapTxt(S[i].title,34),x+16,y+48,19)+'</text>'
+      + '<text font-family="'+F+'" font-size="11" fill="#52525B">'+tspan(wrapTxt(S[i].tagline,58),x+16,y+112,15)+'</text>';
+    return '<svg viewBox="0 0 900 520" role="img" aria-label="2x2 scenario matrix">'
+      + q(1,70,40,C.d2)+q(0,470,40,C.d1)+q(2,70,270,C.d3)+q(3,470,270,C.d4)
+      + '<line x1="460" y1="44" x2="460" y2="470" stroke="#18181B" stroke-width="1.5"/><line x1="60" y1="250" x2="860" y2="250" stroke="#18181B" stroke-width="1.5"/>'
+      + '<text font-family="'+F+'" font-size="11" font-weight="700" fill="#18181B" text-anchor="middle">'+tspan([ax.b.name||'Axis B'],460,20)+'</text>'
+      + '<text font-family="'+F+'" font-size="10.5" fill="#52525B" text-anchor="middle">'+tspan([ax.b.hi||'high'],460,36)+'</text>'
+      + '<text font-family="'+F+'" font-size="10.5" fill="#52525B" text-anchor="middle">'+tspan([ax.b.lo||'low'],460,486)+'</text>'
+      + '<text font-family="'+F+'" font-size="11" font-weight="700" fill="#18181B" text-anchor="middle">'+tspan([ax.a.name||'Axis A'],460,508)+'</text>'
+      + '<text font-family="'+F+'" font-size="10.5" fill="#52525B" text-anchor="start">'+tspan([ax.a.lo||'low'],62,245)+'</text>'
+      + '<text font-family="'+F+'" font-size="10.5" fill="#52525B" text-anchor="end">'+tspan([ax.a.hi||'high'],858,245)+'</text>'
+      + '</svg>';
+  }
+  if(set.method==='cpsm'){
+    const T={x:560,y:60}, BL={x:90,y:440}, BR={x:790,y:440};
+    const pts = [0.10,0.38,0.66,0.94].map(f=>({x:BR.x+(T.x-BR.x)*f, y:BR.y+(T.y-BR.y)*f}));
+    return '<svg viewBox="0 0 1000 500" role="img" aria-label="Change Progression scenarios on the Futures Triangle">'
+      + '<path d="M '+T.x+' '+T.y+' L '+BR.x+' '+BR.y+' L '+BL.x+' '+BL.y+' Z" fill="#FAFAFA" stroke="rgba(0,0,0,.14)" stroke-width="1.2"/>'
+      + '<text font-family="'+F+'" font-size="13" font-weight="700" fill="'+C.d3+'" text-anchor="middle">'+tspan(['Pull of the Future'],T.x,T.y-16)+'</text>'
+      + '<text font-family="'+F+'" font-size="13" font-weight="700" fill="'+C.d2+'" text-anchor="start">'+tspan(['Push of the Present'],BL.x-40,BL.y+24)+'</text>'
+      + '<text font-family="'+F+'" font-size="13" font-weight="700" fill="'+C.d1+'" text-anchor="end">'+tspan(['Weight of the Past'],BR.x+40,BR.y+24)+'</text>'
+      + pts.map((p,i)=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="13" fill="'+scSlotColor(i)+'" stroke="#fff" stroke-width="2"/>'
+          + '<text font-family="\'DM Mono\',monospace" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">'+tspan([String(i+1)],p.x,p.y+3.5)+'</text>'
+          + '<text font-family="'+F+'" font-size="10" font-weight="700" fill="'+scSlotColor(i)+'" text-anchor="start" letter-spacing=".5">'+tspan([m.slots[i].label.toUpperCase()],p.x+24,p.y-4)+'</text>'
+          + '<text font-family="'+F+'" font-size="12.5" font-weight="600" fill="#18181B" text-anchor="start">'+tspan(wrapTxt(S[i].title,30),p.x+24,p.y+12,15)+'</text>').join('')
+      + '<text font-family="'+F+'" font-size="10.5" fill="#A1A1AA" text-anchor="start">'+tspan(['Scenarios progress from the weight of the past (no change)','to the pull of the future (radical change).'],140,300,14)+'</text>'
+      + '</svg>';
+  }
+  if(set.method==='houston'){
+    const ends=[{y:120,col:C.d4},{y:230,col:C.d1},{y:340,col:C.d2},{y:450,col:C.d3}];
+    return '<svg viewBox="0 0 1000 520" role="img" aria-label="Four archetype futures diverging from today">'
+      + '<path d="M 120 285 L 620 90 L 620 480 Z" fill="#FAFAFA" stroke="rgba(0,0,0,.12)"/>'
+      + '<circle cx="120" cy="285" r="7" fill="#18181B"/><text font-family="'+F+'" font-size="11" font-weight="700" fill="#18181B" text-anchor="middle">'+tspan(['Today'],120,310)+'</text>'
+      + '<text font-family="'+F+'" font-size="11" font-weight="700" fill="#18181B" text-anchor="middle">'+tspan([String(set.horizon)],620,70)+'</text>'
+      + ends.map((e,i)=>'<path d="M 120 285 Q 380 '+(285+(e.y-285)*0.35)+' 620 '+e.y+'" fill="none" stroke="'+scSlotColor(i)+'" stroke-width="2.5"'+(i===0?' stroke-dasharray="0"':'')+'/>'
+          + '<circle cx="620" cy="'+e.y+'" r="12" fill="'+scSlotColor(i)+'" stroke="#fff" stroke-width="2"/>'
+          + '<text font-family="\'DM Mono\',monospace" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">'+tspan([String(i+1)],620,e.y+3.5)+'</text>'
+          + '<text font-family="'+F+'" font-size="10" font-weight="700" fill="'+scSlotColor(i)+'" letter-spacing=".5">'+tspan([m.slots[i].label.toUpperCase()],645,e.y-6)+'</text>'
+          + '<text font-family="'+F+'" font-size="12.5" font-weight="600" fill="#18181B">'+tspan(wrapTxt(S[i].title,38),645,e.y+11,15)+'</text>').join('')
+      + '</svg>';
+  }
+  if(set.method==='cla'){
+    const trunc = (t,n)=>{ const s=String(t||'').replace(/\s+/g,' ').trim(); return s.length>n? s.slice(0,n-1)+'…' : s; };
+    return '<div style="display:grid;grid-template-columns:120px repeat(3,1fr);gap:6px;font-size:11px">'
+      + '<div></div>'+S.map((s,i)=>'<div style="font-weight:700;color:'+scSlotColor(i)+';padding:4px 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase">'+esc(m.slots[i].label)+'<div style="font-size:12px;letter-spacing:0;text-transform:none;color:var(--tx);margin-top:2px">'+esc(s.title)+'</div></div>').join('')
+      + m.layers.map((l,li)=>'<div class="cla-layer l'+(li+1)+'" style="font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)">'+l.label+'</div>'
+          + S.map(s=>'<div class="cla-layer l'+(li+1)+'">'+esc(trunc(s[l.key],210))+'</div>').join('')).join('')
+      + '</div>';
+  }
+  return '';
+}
+
+/* ── save / list / open / delete ── */
+function scLocalList(){ try{ return JSON.parse(lsGet(LS_SCEN)||'[]'); }catch(e){ return []; } }
+function scLocalPut(set){
+  const list = scLocalList().filter(x=>x.id!==set.id); list.unshift(set);
+  lsSet(LS_SCEN, JSON.stringify(list.slice(0,20)));
+}
+function scToRecord(){
+  return {id:scen.id, created:scen.created, updated:scen.updated, author:scen.author, title:scen.title, horizon:scen.horizon, method:scen.method,
+    framing:scen.framing, signalIds:scen.signalIds||[], senseIds:scen.senseIds||[], uploads:scen.uploads||[], json: JSON.stringify(scen.content)};
+}
+document.getElementById('btn-sc-save').addEventListener('click', async ()=>{
+  if(!scen) return;
+  const btn = document.getElementById('btn-sc-save'); btn.disabled=true; btn.textContent='Saving…';
+  const rec = scToRecord();
+  try{
+    if(backendUrl()){
+      const j = await api({action:'scenario_save', set: rec});
+      scen.updated = j.updated || new Date().toISOString();
+    } else { scen.updated = new Date().toISOString(); }
+    rec.updated = scen.updated; scLocalPut(rec);
+    scen.dirty=false; renderScenWork(); await scLoadSaved();
+    toast(backendUrl()? 'Scenario set saved to the platform — everyone can reopen it.' : 'Saved locally (preview mode).');
+  }catch(err){ scLocalPut(rec); toast('Saved locally, but NOT to the platform: '+err.message); }
+  btn.disabled=false; btn.textContent='💾 Save to platform';
+});
+async function scLoadSaved(){
+  if(backendUrl()){
+    try{ const j = await api({action:'scenario_list'}); scSaved = j.sets||[]; }
+    catch(e){ scSaved = scLocalList(); }
+  } else scSaved = scLocalList();
+  renderScenSaved();
+}
+function renderScenSaved(){
+  const wrap = document.getElementById('sc-saved');
+  document.getElementById('sc-saved-note').textContent = scSaved.length ? '— '+scSaved.length+' set'+(scSaved.length===1?'':'s')+', newest first' : '';
+  wrap.innerHTML = scSaved.length ? scSaved.map(s=>{
+    const m = METHODS[s.method]||{name:s.method};
+    return '<div class="saved"><div class="sv-h" onclick="scOpen(\''+esc(s.id)+'\')">'+esc(s.title)+'</div>'
+      + '<div><span class="chip m">'+esc(m.name)+'</span> <span class="chip">'+esc(s.horizon)+'</span></div>'
+      + '<div class="sv-m">'+esc(String(s.updated||s.created||'').slice(0,10))+(s.author? ' · '+esc(s.author):'')+'</div>'
+      + '<div class="sv-a"><button class="btn sm" onclick="scOpen(\''+esc(s.id)+'\')">Open</button>'
+      + '<button class="btn sm" onclick="scDownloadSaved(\''+esc(s.id)+'\')">⬇ HTML</button>'
+      + '<button class="btn sm ghost" style="color:var(--red)" onclick="scDelete(\''+esc(s.id)+'\')">Delete</button></div></div>';
+  }).join('') : '<div class="det-empty" style="grid-column:1/-1">No saved scenario sets yet. Generated sets appear here once saved, for anyone on the team to reopen, edit and download.</div>';
+}
+function scFromRecord(r){
+  let content; try{ content = typeof r.json==='string' ? JSON.parse(r.json) : (r.json||{}); }catch(e){ content=null; }
+  if(!content || !Array.isArray(content.scenarios)) throw new Error('This saved set could not be read.');
+  return {id:r.id, title:r.title, horizon:r.horizon, method: METHODS[r.method]? r.method : '2x2', framing:r.framing||'', author:r.author||'',
+    created:r.created||'', updated:r.updated||'', signalIds:r.signalIds||[], senseIds:r.senseIds||[], uploads:r.uploads||[],
+    content: scNormalise(content, METHODS[r.method]? r.method : '2x2'), dirty:false};
+}
+function scOpen(id){
+  const r = scSaved.find(x=>x.id===id); if(!r) return;
+  if(scen && scen.dirty && !confirm('Open another set? Unsaved edits to the current one will be lost.')) return;
+  try{ scen = scFromRecord(r); }catch(err){ toast(err.message); return; }
+  scMode='read'; renderScenWork();
+  document.getElementById('sc-work').scrollIntoView({behavior:'smooth', block:'start'});
+}
+async function scDelete(id){
+  const r = scSaved.find(x=>x.id===id); if(!r) return;
+  if(!confirm('Delete "'+r.title+'" for everyone? This cannot be undone.')) return;
+  if(backendUrl()) api({action:'scenario_delete', id}).catch(err=>toast('Warning — not deleted from the platform: '+err.message));
+  lsSet(LS_SCEN, JSON.stringify(scLocalList().filter(x=>x.id!==id)));
+  scSaved = scSaved.filter(x=>x.id!==id); renderScenSaved();
+  if(scen && scen.id===id){ scen=null; renderScenWork(); }
+  toast('Scenario set deleted.');
+}
+function scDownloadSaved(id){
+  const r = scSaved.find(x=>x.id===id); if(!r) return;
+  try{ scDownload(scFromRecord(r)); }catch(err){ toast(err.message); }
+}
+document.getElementById('btn-sc-download').addEventListener('click', ()=>{ if(scen) scDownload(scen); });
+
+/* ── standalone HTML export ── */
+function scReportHTML(set){
+  const m = METHODS[set.method], c = set.content;
+  const P = (t,list) => scPara(t,list);
+  const date = new Date().toISOString().slice(0,10);
+  const srcSignals = (set.signalIds||[]).map(id=>signals.find(s=>s.id===id)).filter(Boolean);
+  const srcItems = (set.senseIds||[]).map(k=>{ const [kind,id]=String(k).split(':'); return senseItems().find(it=>it.kind===kind&&it.id===id); }).filter(Boolean);
+  const scenarioHTML = c.scenarios.map((s,i)=>{
+    const slot = m.slots[i]||{label:s.slot};
+    let h = '<section class="scen"><div class="k" style="color:'+scSlotColor(i)+'">Scenario '+(i+1)+' · '+esc(slot.label)+' <span>— '+esc(slot.pos||'')+'</span></div>'
+      + '<h2>'+esc(s.title)+'</h2>'+(s.tagline? '<p class="tag">'+esc(s.tagline)+'</p>':'');
+    if(m.layers) h += '<div class="layers">'+m.layers.map((l,li)=>'<div class="layer l'+(li+1)+'"><div class="lk">'+l.label+'</div>'+P(s[l.key])+'</div>').join('')+'</div>';
+    m.extra.forEach(x=>{ if(s[x.key]) h += '<h3>'+x.label+'</h3>'+P(s[x.key]); });
+    h += '<h3>Scenario narrative</h3>'+P(s.narrative);
+    if(s.implications) h += '<h3>Implications for Dubai\'s learner-centric ecosystem</h3>'+P(s.implications);
+    if(s.indicators) h += '<h3>Early indicators / signposts</h3>'+P(s.indicators,true);
+    const refs = (s.signalIds||[]).map(id=>{ const sg=signals.find(x=>x.id===id); const it=senseItems().find(x=>x.id===id); return sg? sg.title : it? it.id+' · '+it.title : id; });
+    if(refs.length) h += '<p class="refs"><b>Draws on:</b> '+refs.map(esc).join(' · ')+'</p>';
+    return h+'</section>';
+  }).join('');
+  const sources = (srcSignals.length||srcItems.length||(set.uploads||[]).length)
+    ? '<section class="scen"><h2>Sources</h2>'
+      + (srcSignals.length? '<h3>Signals from the KHDA scan</h3><ul>'+srcSignals.map(s=>'<li>'+esc(s.title)+(s.url? ' — <a href="'+esc(s.url)+'">'+esc(s.url)+'</a>':'')+(s.analyst? ' <span class="muted">('+esc(s.analyst)+', '+esc(s.date||'')+')</span>':'')+'</li>').join('')+'</ul>':'')
+      + (srcItems.length? '<h3>Futures Triangle v2.0 sensemaking items</h3><ul>'+srcItems.map(it=>'<li><b>'+esc(it.id)+'</b> · '+esc(it.title)+' <span class="muted">('+it.kind+', strength '+(it.strength??'–')+'%)</span></li>').join('')+'</ul>':'')
+      + ((set.uploads||[]).length? '<h3>Material supplied by the team</h3><ul>'+set.uploads.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul>':'')
+      + '</section>' : '';
+  const css = `
+:root{--m:#7B1D41;--ml:#F9EEF3;--tx:#18181B;--tx2:#52525B;--tx3:#A1A1AA;--bdr:rgba(0,0,0,.09)}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--tx);background:#fff;line-height:1.65;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:36px 32px 60px}
+.hero{background:var(--m);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:26px;background-image:radial-gradient(ellipse 70% 120% at 95% -20%,rgba(255,255,255,.10),transparent)}
+.hero .k{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.hero .meta{font-size:12.5px;color:rgba(255,255,255,.78)}
+.hero .meta span{margin-right:14px}
+.k{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin:0 0 6px}
+.k span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--tx3)}
+h2{font-size:21px;margin:0 0 4px;letter-spacing:-.01em;line-height:1.3}
+h3{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:18px 0 4px}
+p{margin:0 0 10px}.tag{font-style:italic;color:var(--tx2);margin-bottom:12px}
+.sc-read p{margin:0 0 10px}ul{margin:0 0 10px 20px;padding:0}li{margin-bottom:4px}
+.scen{border-top:1px solid var(--bdr);padding:26px 0 10px;margin-top:8px;page-break-inside:avoid}
+.diagram{border:1px solid var(--bdr);border-radius:14px;padding:14px;margin:12px 0 22px}
+.diagram svg{display:block;width:100%;height:auto;max-height:520px}
+.layers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 6px}
+.layer{border-radius:10px;padding:12px 14px;font-size:12.5px}.layer .lk{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--tx2)}
+.layer.l1{background:#F4F4F5}.layer.l2{background:#EEF3F8}.layer.l3{background:#E7EEF6}.layer.l4{background:#DFE9F3}
+.cla-layer{border-radius:8px;padding:9px 10px;font-size:11px;line-height:1.5;color:var(--tx2)}
+.cla-layer.l1{background:#F4F4F5}.cla-layer.l2{background:#EEF3F8}.cla-layer.l3{background:#E7EEF6}.cla-layer.l4{background:#DFE9F3}
+.refs{font-size:12px;color:var(--tx2);margin-top:10px}.muted{color:var(--tx3);font-size:12px}
+.note{background:var(--ml);border:1px solid rgba(123,29,65,.14);border-radius:12px;padding:14px 16px;font-size:12.5px;color:var(--tx2);margin:22px 0}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--bdr);font-size:11px;color:var(--tx3)}
+a{color:var(--m)}
+@media print{.wrap{padding:0}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.scen{page-break-before:auto}}
+@media (max-width:640px){.wrap{padding:20px 16px 40px}.layers{grid-template-columns:1fr}.hero h1{font-size:22px}}`;
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">'
+    + '<title>'+esc(set.title)+' · Scenarios '+esc(set.horizon)+' · KHDA Future Foresight</title>'
+    + '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">'
+    + '<style>'+css+'</style></head><body><div class="wrap">'
+    + '<div class="hero"><div class="k">KHDA Future Foresight · Scenarios · '+esc(m.name)+'</div><h1>'+esc(set.title)+'</h1>'
+    + '<div class="meta"><span>Horizon '+esc(set.horizon)+'</span>'+(set.author? '<span>'+esc(set.author)+'</span>':'')+'<span>Generated '+esc(String(set.created||date).slice(0,10))+'</span>'+(set.updated? '<span>Last edited '+esc(String(set.updated).slice(0,10))+'</span>':'')+'</div></div>'
+    + (set.framing? '<div class="k">Framing questions / context</div>'+P(set.framing) : '')
+    + '<div class="k" style="margin-top:18px">Introduction</div>'+P(c.intro)
+    + '<div class="diagram">'+scDiagram(set)+'</div>'
+    + '<div class="k">How the method was applied</div>'+P(c.methodNote)
+    + '<div class="note">'+m.desc+'</div>'
+    + scenarioHTML
+    + '<section class="scen"><h2>Across the scenarios</h2><h3>Comparing the scenarios</h3>'+P(c.comparison)+'<h3>Implications and questions for KHDA</h3>'+P(c.strategic)+'</section>'
+    + sources
+    + '<div class="foot">KHDA Future Foresight · Signals Scanning Platform · Scenario set drafted with AI from the team\'s horizon scan and edited by the team. Scenarios are exploratory working drafts, not KHDA positions or forecasts.</div>'
+    + '</div></body></html>';
+}
+function scDownload(set){
+  const html = scReportHTML(set);
+  const blob = new Blob([html],{type:'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'khda-scenarios-'+String(set.title||'set').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'-'+set.horizon+'.html';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('Scenario set downloaded as a standalone HTML file.');
+}
+function renderScenarios(){ renderScenSetup(); if(!scen) renderScenWork(); scLoadSaved(); }
+
+/* ═════════════════════ v0.7 · BRIEFS · AI SCAN · FF INTELLIGENCE ═════════════════════ */
+let briefs = [];          // [{id,date,title,source,fileId,fileName,synced,markdown}]
+let selectedBrief = null;
+let intel = null;         // parsed latest intelligence pass
+let selectedPriority = null;
+let intelFilter = null;   // shift key or null
+let scanResults = [];     // [{category, candidates:[...], searches, error}]
+let scanBusy = false;
+const LS_SCAN = 'khda_scan_v07';
+
+/* ── tiny markdown renderer (headings, lists, bold/italic, links, quotes, hr) ── */
+function mdInline(t){
+  let s = esc(t);
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:)!?]|$)/g, '$1<i>$2</i>');
+  s = s.replace(/(^|[\s(])_([^_\n]+)_(?=[\s.,;:)!?]|$)/g, '$1<i>$2</i>');
+  return s;
+}
+function mdToHtml(md){
+  const lines = String(md||'').replace(/\r/g,'').split('\n');
+  let out = '', para = [], list = null;
+  const flushP = ()=>{ if(para.length){ out += '<p>'+mdInline(para.join(' '))+'</p>'; para=[]; } };
+  const flushL = ()=>{ if(list){ out += '<'+list.tag+'>'+list.items.map(i=>'<li>'+mdInline(i)+'</li>').join('')+'</'+list.tag+'>'; list=null; } };
+  lines.forEach(raw=>{
+    const l = raw.trimEnd();
+    let m;
+    if(!l.trim()){ flushP(); flushL(); return; }
+    if((m = l.match(/^(#{1,4})\s+(.*)$/))){ flushP(); flushL(); const n=Math.min(3,m[1].length); out += '<h'+n+'>'+mdInline(m[2])+'</h'+n+'>'; return; }
+    if(/^(---|\*\*\*|___)\s*$/.test(l)){ flushP(); flushL(); out += '<hr>'; return; }
+    if((m = l.match(/^\s*[-*•]\s+(.*)$/))){ flushP(); if(!list||list.tag!=='ul'){ flushL(); list={tag:'ul',items:[]}; } list.items.push(m[1]); return; }
+    if((m = l.match(/^\s*\d+[.)]\s+(.*)$/))){ flushP(); if(!list||list.tag!=='ol'){ flushL(); list={tag:'ol',items:[]}; } list.items.push(m[1]); return; }
+    if((m = l.match(/^>\s?(.*)$/))){ flushP(); flushL(); out += '<blockquote>'+mdInline(m[1])+'</blockquote>'; return; }
+    if(list && /^\s{2,}/.test(raw)){ list.items[list.items.length-1] += ' '+l.trim(); return; }
+    flushL(); para.push(l.trim());
+  });
+  flushP(); flushL();
+  return out;
+}
+function wordCount(t){ return String(t||'').trim().split(/\s+/).filter(Boolean).length; }
+function latestBrief(){ return briefs.length ? briefs[0] : null; }
+
+/* ── Risk & Foresight tab ── */
+function renderBriefs(){
+  const rows = document.getElementById('br-rows');
+  const sorted = briefs.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  rows.innerHTML = sorted.map(b=>'<tr class="'+(selectedBrief&&selectedBrief.id===b.id?'sel':'')+'" onclick="openBrief(\''+esc(b.id)+'\')">'
+    + '<td class="bt-d">'+esc(b.date||'—')+'</td><td class="bt-t">'+esc(b.title)+'</td>'
+    + '<td><span class="chip'+(b.source==='drive'?' d4':'')+'">'+(b.source==='drive'?'Drive':'Pasted')+'</span></td>'
+    + '<td class="bt-d">'+wordCount(b.markdown)+'</td></tr>').join('');
+  const empty = document.getElementById('br-empty');
+  empty.style.display = sorted.length ? 'none' : '';
+  empty.textContent = 'No briefs yet — press "Sync from Drive" to pull the briefs the scheduled task has uploaded, or paste one in.';
+  if(selectedBrief && !briefs.find(b=>b.id===selectedBrief.id)) selectedBrief = null;
+}
+function openBrief(id){
+  const b = briefs.find(x=>x.id===id); if(!b) return;
+  selectedBrief = b; renderBriefs();
+  document.getElementById('br-reader').innerHTML =
+    '<div class="br-actions"><span class="chip m">'+esc(b.date||'')+'</span>'
+    + '<span class="chip">'+(b.source==='drive'? 'Synced from Drive · '+esc(b.fileName||'') : 'Pasted into the platform')+'</span>'
+    + '<span style="flex:1"></span>'
+    + '<button class="btn sm" onclick="scanFromBrief(\''+esc(b.id)+'\')">🔍 Scan for signals from this brief</button>'
+    + '<button class="btn sm" onclick="downloadBrief(\''+esc(b.id)+'\')">⬇ .md</button>'
+    + '<button class="btn sm ghost" style="color:var(--red)" onclick="deleteBrief(\''+esc(b.id)+'\')">Delete</button></div>'
+    + '<div class="md">'+mdToHtml(b.markdown)+'</div>';
+  if(innerWidth<=1200) document.getElementById('br-reader').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function downloadBrief(id){
+  const b = briefs.find(x=>x.id===id); if(!b) return;
+  const blob = new Blob([b.markdown],{type:'text/markdown;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = (b.fileName && /\.md$/i.test(b.fileName)) ? b.fileName : 'Risk_Foresight_Brief_'+(b.date||'')+'.md';
+  a.click(); URL.revokeObjectURL(a.href);
+}
+async function deleteBrief(id){
+  const b = briefs.find(x=>x.id===id); if(!b) return;
+  if(!confirm('Remove "'+b.title+'" from the platform? (The Drive file is not touched — it will be re-synced unless you also remove it there.)')) return;
+  if(backendUrl()) api({action:'brief_delete', id}).catch(err=>toast('Warning — not removed from the database: '+err.message));
+  briefs = briefs.filter(x=>x.id!==id); selectedBrief=null; renderBriefs();
+  document.getElementById('br-reader').innerHTML='<div class="det-empty">Brief removed.</div>';
+}
+document.getElementById('btn-br-sync').addEventListener('click', async ()=>{
+  if(!backendUrl()){ toast('Backend not configured — sync needs the shared database.'); return; }
+  const btn = document.getElementById('btn-br-sync'); btn.disabled=true; btn.textContent='Syncing…';
+  try{
+    const j = await api({action:'brief_sync'});
+    briefs = j.briefs||briefs; renderBriefs(); renderScanSetup();
+    toast(j.added ? 'Synced '+j.added+' new brief'+(j.added===1?'':'s')+' from Drive.' : 'Drive folder checked — nothing new ('+(j.seen||0)+' file'+(j.seen===1?'':'s')+' seen).');
+  }catch(err){ toast('Sync failed: '+err.message); }
+  btn.disabled=false; btn.textContent='⟳ Sync from Drive';
+});
+document.getElementById('btn-br-paste').addEventListener('click', ()=>{ const p=document.getElementById('br-paste'); p.style.display = p.style.display==='none'? '' : 'none'; });
+document.getElementById('btn-br-p-cancel').addEventListener('click', ()=>{ document.getElementById('br-paste').style.display='none'; });
+document.getElementById('btn-br-p-save').addEventListener('click', async ()=>{
+  const md = document.getElementById('br-p-md').value.trim(); if(!md){ toast('Paste the brief text first.'); return; }
+  const brief = {title: document.getElementById('br-p-title').value.trim(), date: document.getElementById('br-p-date').value.trim(), markdown: md};
+  if(!brief.title){ brief.title = ((md.match(/^#\s+(.+)$/m)||[])[1]||'Risk & Foresight brief').trim(); }
+  if(!brief.date){ const m = md.match(/(20\d\d)-(\d\d)-(\d\d)/); brief.date = m? m[0] : new Date().toISOString().slice(0,10); }
+  try{
+    if(backendUrl()){ const j = await api({action:'brief_submit', brief}); briefs = j.briefs||briefs; }
+    else { briefs.unshift({id:'b_l'+Date.now().toString(36), source:'manual', synced:new Date().toISOString(), ...brief}); }
+    ['br-p-md','br-p-title','br-p-date'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('br-paste').style.display='none';
+    renderBriefs(); renderScanSetup(); toast('Brief added.');
+  }catch(err){ toast('Could not save the brief: '+err.message); }
+});
+
+/* ── AI Scan ── */
+const STIR_DEF = {
+  Social:'society, culture, family life, parenting, youth, community, social norms and behaviour',
+  Tech:'technology — AI, edtech, digital platforms, automation, data, devices, science breakthroughs',
+  Industry:'the education industry and adjacent sectors — school operators, investors, HE providers, edtech firms, business models, labour market and skills demand',
+  Resources:'physical and human resources — land, campuses, materials, water, food, teacher supply, infrastructure',
+  Demographic:'population, migration, expatriate flows, fertility, ageing, enrolment, student mobility',
+  Economic:'economy, affordability, fees, investment, cost of living, employment, trade, finance',
+  Environmental:'climate, heat, air quality, sustainability, disasters, green skills, campus resilience',
+  Political:'policy, regulation, geopolitics, governance, security, international relations, elections',
+  Energy:'energy prices and supply, oil and gas, renewables, energy transition and its knock-on effects',
+  Religion:'religion, values, spirituality, ethics, faith-based education, identity and belonging'
+};
+let scanCats = new Set(STIR);
+function renderScanSetup(){
+  const wrap = document.getElementById('scan-cats');
+  wrap.innerHTML = STIR.map(c=>{ const n = signals.filter(s=>s.stir===c).length;
+    return '<label><input type="checkbox" data-c="'+c+'"'+(scanCats.has(c)?' checked':'')+'> '+c+'<span class="cg-n" title="signals already in the scan">'+(n||'')+'</span></label>'; }).join('');
+  wrap.querySelectorAll('input').forEach(cb=>cb.addEventListener('change', ()=>{ if(cb.checked) scanCats.add(cb.dataset.c); else scanCats.delete(cb.dataset.c); scanCount(); }));
+  scanCount();
+  const sel = document.getElementById('scan-brief');
+  const cur = sel.value;
+  sel.innerHTML = briefs.length ? briefs.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.date||'')+' · '+esc(b.title.slice(0,60))+'</option>').join('') : '<option value="">(no briefs on the platform yet)</option>';
+  if(cur && briefs.find(b=>b.id===cur)) sel.value = cur;
+  document.getElementById('scan-brief-wrap').style.display = document.getElementById('scan-use-brief').checked ? '' : 'none';
+  document.getElementById('scan-api-missing').style.display = backendUrl()? 'none' : '';
+}
+function scanCount(){ document.getElementById('scan-cat-count').textContent = scanCats.size ? scanCats.size+' of '+STIR.length : ''; }
+document.getElementById('scan-cat-all').addEventListener('click', ()=>{ scanCats = new Set(STIR); renderScanSetup(); });
+document.getElementById('scan-cat-none').addEventListener('click', ()=>{ scanCats.clear(); renderScanSetup(); });
+document.getElementById('scan-use-brief').addEventListener('change', renderScanSetup);
+function scanFromBrief(id){
+  document.getElementById('scan-use-brief').checked = true; renderScanSetup();
+  document.getElementById('scan-brief').value = id;
+  document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='scan'));
+  document.querySelectorAll('.pane').forEach(pn=>pn.classList.toggle('on', pn.id==='pane-scan'));
+  toast('Scan set up to cross-reference this brief — choose categories and run.');
+}
+function scanPrompt(cat, opts){
+  const existing = signals.map(s=>'- '+s.title+(s.url? ' ('+s.url+')':'')).slice(0,150).join('\n');
+  let p = `You are a horizon scanner for the KHDA Future Foresight team (Knowledge and Human Development Authority, Dubai). Your job is to find NEW candidate signals for Dubai's learner-centric education ecosystem — nurseries, private schools, higher education institutions, vocational & training institutes — using web search.
+
+SCANNING CATEGORY (STIRDEEPER): ${cat} — ${STIR_DEF[cat]}.
+TIME WINDOW: prefer items published in the last ${opts.window} days (today is ${new Date().toISOString().slice(0,10)}); older items only if clearly still emerging and not yet widely known.
+${opts.focus ? 'FOCUS: '+opts.focus+' — prioritise signals related to this focus within the category.\n' : ''}
+WHAT COUNTS AS A SIGNAL. A signal is a concrete, sourced observation — an event, launch, decision, study, dataset, movement, investment, or unusual practice — that may indicate how the future of learning in Dubai could change. Look beyond Dubai/UAE for developments elsewhere that could matter here. Each candidate must come from a real page you found via search: give its actual URL, source name and date. Do not invent sources.
+
+STRONG vs WEAK SIGNALS — the team deliberately scans for BOTH, so return a range:
+- STRONG signal: well-evidenced (data, official decisions, multiple credible outlets), easily perceptible (already visible in mainstream reporting or policy), and with a clear, arguable impact on the ecosystem. Strong signals are not the same as well-known trends — they must still be new or newly consequential within the time window.
+- WEAK signal: minimal evidence so far (a single case, pilot, experiment, unusual dataset, fringe practice), originating from an uncommon source (niche outlet, specialist journal, start-up, community group, a different sector or region), and with an unclear or contested impact — but with plausible potential to shape or reshape the future of learning. Weak signals are the "seeds": early, specific, easy to dismiss, and where the scan adds most value.
+${opts.mix==='weak' ? 'MIX FOR THIS SCAN: lean weak — at least two-thirds of the candidates should be weak signals, with at least one strong signal for contrast.' : opts.mix==='strong' ? 'MIX FOR THIS SCAN: lean strong — at least two-thirds of the candidates should be strong signals, with at least one weak signal for contrast.' : 'MIX FOR THIS SCAN: balanced — roughly half strong and half weak (never all one kind when returning two or more).'}
+For every candidate state explicitly whether it is strong or weak and WHY, using the three tests above (evidence · perceptibility · clarity of impact). Search accordingly: for strong signals look at reputable news, regulators, ministries, international organisations and major studies; for weak signals deliberately search niche, specialist and adjacent-sector sources, pilots, preprints, local reporting and unusual places.
+`;
+  if(opts.brief){
+    p += `\nCONTEXT — the team's latest Risk & Foresight brief (${opts.brief.date}, "${opts.brief.title}") is below. Use it to understand what is already known: look for signals the brief does NOT cover, or that extend, complicate or contradict it — especially in the ${cat} category. Do not simply repeat the brief's items.
+"""
+${String(opts.brief.markdown).slice(0, 9000)}
+"""
+`;
+  }
+  if(existing) p += `\nSIGNALS ALREADY IN THE LIBRARY (do not duplicate these):\n${existing}\n`;
+  p += `
+Use web search (up to ${SCAN_MAX_SEARCHES_UI} searches). Then respond with ONLY valid JSON, no markdown fences, no commentary, matching exactly:
+{"category":"${cat}","candidates":[{"title":"headline-style, max 14 words","url":"https://…","source":"publisher","date":"YYYY-MM-DD or best estimate","summary":"3-4 sentences on what happened, factual","whyItMatters":"2-3 sentences on why this could matter for Dubai's learner-centric ecosystem","designation":"Weight of the Past|Push of the Present|Pull of the Future","strength":"weak|strong","strengthWhy":"one sentence: why strong or weak, against evidence · perceptibility · clarity of impact","sectors":["Nurseries","Private Schools","Higher Education","Vocational & Training"]}]}
+Return ${opts.n} candidates (fewer only if the search genuinely yields fewer good ones), respecting the mix above, ordered by relevance to Dubai's learner-centric ecosystem.`;
+  return p;
+}
+const SCAN_MAX_SEARCHES_UI = 6;
+function scanParse(raw){
+  let txt = String(raw||'').trim().replace(/^```json\s*/i,'').replace(/^```\s*/,'').replace(/```\s*$/,'').trim();
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+  if(a<0||b<0) throw new Error('No JSON in the response.');
+  const j = JSON.parse(txt.slice(a,b+1));
+  if(!Array.isArray(j.candidates)) throw new Error('No candidates array.');
+  return j.candidates.map(c=>({title:String(c.title||'').trim(), url:String(c.url||'').trim(), source:String(c.source||''), date:String(c.date||''),
+    summary:String(c.summary||''), whyItMatters:String(c.whyItMatters||''), designation: DESIG1.includes(c.designation)? c.designation : 'Push of the Present',
+    strength: c.strength==='strong'?'strong':'weak', strengthWhy:String(c.strengthWhy||''), sectors: SECTORS.filter(s=>(c.sectors||[]).some(x=>String(x).toLowerCase().includes(s.toLowerCase().split(' ')[0]))), sent:false}));
+}
+function normUrl(u){ return String(u||'').toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/[#?].*$/,'').replace(/\/$/,''); }
+function isDup(c){
+  const u = normUrl(c.url), t = c.title.toLowerCase();
+  return signals.some(s=> (u && normUrl(s.url)===u) || (t && s.title.toLowerCase()===t));
+}
+document.getElementById('btn-scan-run').addEventListener('click', async ()=>{
+  if(scanBusy) return;
+  if(!scanCats.size){ toast('Pick at least one category.'); return; }
+  if(!backendUrl()){ toast('Backend not configured — the AI scan needs the shared database.'); return; }
+  const useBrief = document.getElementById('scan-use-brief').checked;
+  const brief = useBrief ? briefs.find(b=>b.id===document.getElementById('scan-brief').value) || latestBrief() : null;
+  const opts = {focus: document.getElementById('scan-focus').value.trim(), window: document.getElementById('scan-window').value, n: parseInt(document.getElementById('scan-n').value,10)||3, mix: document.getElementById('scan-mix').value, brief};
+  const cats = STIR.filter(c=>scanCats.has(c));
+  scanBusy = true; const btn = document.getElementById('btn-scan-run'); btn.disabled=true; btn.textContent='Scanning…';
+  scanResults = cats.map(c=>({category:c, candidates:[], status:'queued'}));
+  renderScanProgress(); renderScanResults();
+  for(const r of scanResults){
+    r.status='run'; renderScanProgress();
+    try{
+      const j = await api({action:'scan', model: settings.model||'claude-sonnet-4-5', prompt: scanPrompt(r.category, opts)});
+      r.candidates = scanParse(j.text); r.searches = j.searches||0; r.status='done';
+    }catch(err){ r.status='err'; r.error = String(err.message||err); }
+    renderScanProgress(); renderScanResults();
+  }
+  lsSet(LS_SCAN, JSON.stringify({when:new Date().toISOString(), results:scanResults}));
+  scanBusy=false; btn.disabled=false; btn.textContent='Run scan →';
+  const total = scanResults.reduce((a,r)=>a+r.candidates.length,0);
+  toast('Scan complete — '+total+' candidate'+(total===1?'':'s')+' across '+cats.length+' categor'+(cats.length===1?'y':'ies')+'.');
+});
+function renderScanProgress(){
+  document.getElementById('scan-prog').innerHTML = scanResults.map(r=>'<div class="sp-row '+r.status+'"><span>'+r.category+'</span><span class="st">'
+    + (r.status==='queued'?'queued': r.status==='run'?'searching…': r.status==='done'? r.candidates.length+' found · '+(r.searches||0)+' searches' : 'failed')+'</span></div>').join('');
+}
+function renderScanResults(){
+  const wrap = document.getElementById('scan-results');
+  const any = scanResults.length;
+  document.getElementById('scan-empty').style.display = any ? 'none' : '';
+  wrap.innerHTML = scanResults.map((r,ri)=>{
+    let h = '<div class="scan-cat-h">'+r.category+'<span>'+(r.status==='done'? r.candidates.length+' candidate'+(r.candidates.length===1?'':'s') : r.status==='err'? 'failed' : r.status)+'</span></div>';
+    if(r.status==='err') h += '<div class="err-box">'+esc(r.error||'')+'</div>';
+    if(r.status==='done' && !r.candidates.length) h += '<div class="det-empty">Nothing new surfaced for this category in the window.</div>';
+    h += r.candidates.map((c,ci)=>{
+      const dup = isDup(c);
+      return '<div class="cand'+(c.sent?' sent':'')+'" id="cand-'+ri+'-'+ci+'"><div class="cd-top"><div><div class="cd-h">'+esc(c.title)+'</div>'
+        + '<div class="cd-src">'+esc(c.source)+(c.date? ' · '+esc(c.date):'')+(c.url? ' · <a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,70))+'</a>':'')+'</div></div>'
+        + '<div class="tagline-chips"><span class="chip d'+(DESIG1.indexOf(c.designation)+1)+'">'+esc(c.designation)+'</span><span class="chip '+(c.strength==='strong'?'d2':'d3')+'">'+(c.strength==='strong'?'strong signal':'weak signal')+'</span>'+(dup?'<span class="dup">possible duplicate</span>':'')+'</div></div>'
+        + '<div class="cd-k">What happened</div><div class="cd-t">'+esc(c.summary)+'</div>'
+        + '<div class="cd-k">Why it might matter</div><div class="cd-t">'+esc(c.whyItMatters)+'</div>'
+        + (c.strengthWhy? '<div class="cd-k">'+(c.strength==='strong'?'Why strong':'Why weak')+'</div><div class="cd-t">'+esc(c.strengthWhy)+'</div>':'')
+        + '<div class="cd-a">'+(c.sectors.length? c.sectors.map(s=>'<span class="chip">'+esc(s)+'</span>').join(''):'')+'<span style="flex:1"></span>'
+        + (c.sent? '<span class="chip d2">sent to Signal Input</span>' : '<button class="btn sm primary" onclick="sendToInput('+ri+','+ci+')">Send to Signal Input →</button><button class="btn sm ghost" onclick="dismissCand('+ri+','+ci+')">Dismiss</button>')
+        + '</div></div>';
+    }).join('');
+    return h;
+  }).join('');
+}
+function dismissCand(ri,ci){ scanResults[ri].candidates.splice(ci,1); renderScanResults(); renderScanProgress(); }
+function sendToInput(ri,ci){
+  const c = scanResults[ri].candidates[ci]; if(!c) return;
+  c.sent = true; renderScanResults();
+  // prefill the Link form on Signal Input, then let the scanner run the analysis
+  srcMode='link';
+  document.querySelectorAll('.srcbtn').forEach(x=>x.classList.toggle('on', x.dataset.src==='link'));
+  ['link','file','text'].forEach(m=>document.getElementById('src-'+m).style.display = m==='link'?'':'none');
+  document.getElementById('in-url').value = c.url||'';
+  document.getElementById('in-title').value = c.title||'';
+  document.getElementById('in-text').value = 'Found by the platform\'s AI scan ('+scanResults[ri].category+', '+(c.source||'')+(c.date? ', '+c.date:'')+').\n\nWhat happened: '+c.summary+'\n\nWhy it might matter for Dubai\'s learner-centric ecosystem: '+c.whyItMatters
+    + '\n\n(Tip: open the source link and paste the article text above this note for a stronger analysis.)';
+  editingSignal=null; pending=null; setStep(1);
+  document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='input'));
+  document.querySelectorAll('.pane').forEach(pn=>pn.classList.toggle('on', pn.id==='pane-input'));
+  toast('Prefilled Signal Input — review, add the article text if you can, then Analyse.');
+}
+function loadScanCache(){ try{ const j = JSON.parse(lsGet(LS_SCAN)||'null'); if(j && Array.isArray(j.results)){ scanResults = j.results; } }catch(e){} }
+
+/* ── Future Foresight Intelligence ── */
+const SHIFTS = {
+  resilience:{n:1, name:'Resilience', short:'From episodic response to standing capability', desc:'The single biggest structural change in the portfolio: sector resilience becomes a standalone priority (the regulatory-framework priority folds into it). Command & control, crisis communications, institutional safety, FlexiReg and Brand Dubai become standing capabilities.'},
+  wellbeing:{n:2, name:'Wellbeing', short:'Widens from students to the whole system', desc:'Extends to educators, parents and KHDA\'s own staff; from adjacent programme to precondition for quality. Dubai Education Wellbeing Strategy, All Rise rescoped for educators, KHDA staff wellbeing programme.'},
+  talent:{n:3, name:'Talent', short:'Attraction and retention sharpen across the stack', desc:'Emirati educators and international students treated as one shock surface; workforce sustainability becomes a critical concern. Emirati Teacher Strategy, Golden Visa as retention lever, compensation benchmarking.'},
+  evidence:{n:4, name:'Evidence & Responsiveness', short:'Decision-making as an evidence-and-speed exercise', desc:'Fast-track data capability alongside the longer-term Unified Data Architecture; customer happiness and employee happiness named as priorities; live monitoring portals.'}
+};
+const ASPIRATIONS = [
+  {key:'A1', group:'E33', name:'Productive Emiratis empowered with quality education', ns:[1,2,3]},
+  {key:'A2', group:'E33', name:'Equitable and accessible quality education designed around the wellbeing of diverse learners', ns:[4,5,6]},
+  {key:'A3', group:'E33', name:'Engaged educators and parents that nurture life-long learning', ns:[7,8]},
+  {key:'A4', group:'E33', name:'World-class learning destination for all learners', ns:[9]},
+  {key:'A5', group:'E33', name:'Innovative ecosystem that creates impact and activates growth', ns:[10,11,12]},
+  {key:'A6', group:'The Engine', name:'Performance-driven, "Elite" organization', ns:[13,14,15,16,17]},
+  {key:'A7', group:'The Engine', name:'KHDA: the workplace of choice', ns:[18,19]}
+];
+const PRIORITIES = [
+  {n:1, title:'Improve schools with high concentration of Emiratis', owner:'PRP', shifts:[], gc:['Excel Anywhere'], s26:'87% of Emirati students in Good+ schools; 70% of improvement-journey KPIs achieved across 7 Quality Improvement schools.'},
+  {n:2, title:'Strengthen cultural identity and belonging; promote Arabic as a language of choice', owner:'PRP · QACE', shifts:[], gc:['Loughat Al Daad','Emirati Treasures'], s26:'Policy on Arabic in early years; Arabic proficiency baseline; unified Arabic assessment framework launched; National Anthem Assembly Policy issued to all private schools.'},
+  {n:3, title:'Enhance student wellbeing and safeguarding', owner:'GHD · PRP · SD', shifts:['wellbeing'], gc:['Life Camps','Doing Great'], s26:'Safeguarding & Learner Protection policy framework and Safe Space initiative launched; Wellbeing Strategy initiated; 100% anti-vaping compliance; AI policy launched; bicycle pilot before 30x30.'},
+  {n:4, title:'Ensure accountability and transparency through a new QA framework and sector-wide impact measurement', owner:'QACE · GHD · SD', shifts:['evidence'], gc:['Learn Anywhere'], s26:'Dubai Standards & QA framework developed; evaluation protocol for online/hybrid modes; licensing policy updated; sector-wide impact framework launched.'},
+  {n:5, title:'Promote access, quality and affordability for all learners, ensuring inclusion and equity', owner:'SD · GHD · PRP', shifts:['resilience'], gc:['Spark 100','Value not Fee','Al Freej Nurseries','Leaders of Tomorrow','EdTech Fund'], s26:'7 new schools; 1 affordable school with 9,000+ seats; 10% capacity in affordable schools; education masterplan; ECCE strategy (26% of 0–4s, 86% of 4–6s enrolled); EdTech strategy & playbook.'},
+  {n:6, title:'Promote sector resilience', owner:'SD · DGO · BUS · QACE', shifts:['resilience'], gc:['FlexiReg','Command & Control','Crisis Communication','Institutional Safety','Brand Dubai'], s26:'FlexiReg roadmap; business-continuity guidelines for institutions; crisis & incident management committees; emergency WhatsApp channel; crisis-comms and command-and-control framework; institutional safety framework; distance-learning quality expectations.'},
+  {n:7, title:'Build capacity and enhance wellbeing of ALL educators', owner:'GHD · PRP', shifts:['talent','wellbeing'], gc:['Teach in Dubai','All Rise'], s26:'Emirati Teacher Strategy and mentorship launched; 6% Emirati workforce in private schools; Dubai Educator Council; teacher induction; Golden Visa policy; recruitment & qualifications policy; benefits & perks programme.'},
+  {n:8, title:'Engage all parents and empower them in their children\'s educational journey', owner:'GHD', shifts:['wellbeing'], gc:['Pathway Partners'], s26:'First Dubai Parent Council cohort; Education Expo — School & Nursery Show.'},
+  {n:9, title:'Expand global talent and international student attraction', owner:'PRP · SD', shifts:['talent'], gc:['HE Strategic Reform','City of Students'], s26:'Higher education strategy launched; 1 new top-200 university; 37% international students in IBCs; Study Dubai roadshows; talent scholarships.'},
+  {n:10, title:'Establish a research and innovation framework', owner:'PRP', shifts:[], gc:['Research Agenda'], s26:'Research & innovation framework launched; FWCI baseline and targets for Dubai universities.'},
+  {n:11, title:'Strengthen learners\' life and future skills, with a focus on AI and financial literacy', owner:'PRP', shifts:['talent'], gc:['Doing Great','Mihnati33','Skills for Tomorrow'], s26:'Digital Technology & AI in Education framework and toolkits; AI Literacy & FutureBuilders (MIT–KHDA–DPW); financial literacy pilot; Dubai Skills for Life framework; TVET & lifelong-learning framework; Dubai skills-needs system phase 1.'},
+  {n:12, title:'Expand career readiness, exposure to opportunities and clear pathways', owner:'GHD', shifts:[], gc:['Leaders of Tomorrow','Future Astrolabe','Intern DXB'], s26:'100% of internship opportunities allocated; Elite Student Program (50 Emirati students); Dubai Student Council batch 2; Academic & Career Guidance framework; 50 student internships.'},
+  {n:13, title:'Achieve "Elite" in the DGEP assessment', owner:'SD', shifts:[], gc:['DGEP'], s26:'DGEP mock assessment conducted (score 675 by 2027).'},
+  {n:14, title:'Institutionalise a performance-driven culture', owner:'SD', shifts:['evidence'], gc:['Strategy Management Framework'], s26:'Strategy management framework launched.'},
+  {n:15, title:'Enhance customer happiness and service quality', owner:'BUS · GHD', shifts:['evidence'], gc:['Integrated digital city services','IID shared channel','Digital Enablement','New Website','New Licensing Framework'], s26:'2 services on Dubai Now; 27 services on IID; 2 AI use cases; revamped faculty & student services; new website; >96% customer happiness.'},
+  {n:16, title:'Digitise and automate', owner:'BUS', shifts:['evidence'], gc:['Digital Enablement (cloud ICT, internal services, blockchain learner passport)'], s26:'Scalable secure cloud ICT infrastructure; integrated internal digital services; blockchain learner passport.'},
+  {n:17, title:'Adopt evidence-based policymaking and a unified data architecture', owner:'SD · PRP', shifts:['evidence'], gc:['Unified Data Architecture','Impact Evaluation of KHDA policies','Policy-making framework & governance'], s26:'Data governance policy (UDA Phase A/B); impact evaluation of KHDA policies; policy-making framework and taskforces.'},
+  {n:18, title:'Create a world-class work environment; enhance employee happiness, wellbeing and engagement', owner:'BUS', shifts:['wellbeing'], gc:['Comprehensive Wellbeing Programme'], s26:'Comprehensive staff wellbeing programme (mental health, fitness, counselling).'},
+  {n:19, title:'Promote leadership, capability and organisational development', owner:'BUS', shifts:[], gc:['Leadership Development Programme','Succession Planning','KHDA Placement Project (Taskeen)'], s26:'Mid-level leadership development; succession planning; Taskeen placements.'}
+];
+const KHDA_SCENARIOS = [   // KHDA core scenario set — "A New Normal?" deck, July 2026
+  {key:'slingshot', n:'01', name:'Slingshot', sub:'Durable recovery', desc:'The situation resolves; confidence returns faster than it left. Deferred demand releases, the sector recovers to trend within two enrolment cycles, and the crisis-built capabilities become a competitive story.', ewi:'Confirmed by demand leading, risk pricing falling and the at-risk tail clearing — sustained together.'},
+  {key:'three-steps', n:'02', name:'Three Steps Forward, Two Steps Back', sub:'Bounded oscillation', desc:'Progress without resolution. Periods of calm alternate with flare-ups; recovery happens, but unevenly, with each setback smaller than the last. Planning horizons stay short; confidence rebuilds in increments. July 2026 survey evidence reads closest to this path — with early childhood tracking The Road.', ewi:'Confirmed when the system keeps swinging but each swing stays bounded and the at-risk tail neither clears nor grows.'},
+  {key:'new-normal', n:'03', name:'The New Normal', sub:'The conflict that never concludes — focal scenario', desc:'The geopolitical situation neither resolves nor escalates to a decisive end-state. It settles into a protracted pattern — flare-ups, partial de-escalations, failed negotiations, renewed tension — without a treaty, a collapse, or a definitive outcome. Regional volatility becomes a standing feature of the operating environment. The defining shift is psychological and institutional: households, operators, investors and regulators stop waiting.', ewi:'Confirmed by duration, plateau and adaptation: the situation stops moving toward resolution — and the system stops pricing one in.'},
+  {key:'the-road', n:'04', name:'The Road', sub:'Structural contraction', desc:'Attrition compounds. Each departure makes the next more likely; the ecosystem contracts structurally and the strategic task becomes managed decline and protection of the core.', ewi:'Confirmed when decline compounds: each reading lower than the last, swings widening, and the at-risk tail converting into exits.'}
+];
+/* The focal scenario — "The New Normal" (KHDA Future Foresight, July 2026) */
+const NEW_NORMAL = {
+  features:[
+    {key:'oscillation', name:'Oscillation without resolution', desc:'Cycles of tension and calm, measured in months, with no credible end-date on any planning horizon.'},
+    {key:'premium', name:'Priced-in risk premium', desc:'Insurance, logistics, financing and talent costs settle at structurally higher levels — elevated but stable, with employment-contract and dispute pressure rising alongside them.'},
+    {key:'episodic', name:'Episodic disruption', desc:'Occasional short interruptions to travel, connectivity or in-person operations become routine and rehearsed.'},
+    {key:'increments', name:'Confidence in increments', desc:'Families and investors commit in shorter cycles — term by term, year by year — rewarding flexibility.'},
+    {key:'divergence', name:'Regional divergence', desc:'Volatility persists regionally while Dubai differentiates on continuity, safety and institutional resilience.'}
+  ],
+  timeline:[
+    {period:'2026–2028', name:'Adjustment', desc:'The waiting ends. September 2026 opens below the February peak; early childhood consolidates hardest; insurance and logistics costs settle at a higher plateau; the continuity architecture shifts from emergency footing to standing infrastructure.'},
+    {period:'2028–2030', name:'Adaptation architecture', desc:'Resilience becomes a market standard: continuity capability enters licensing expectations; hybrid delivery is a designed feature of provision; operators who priced volatility in expand, those who waited exit or consolidate.'},
+    {period:'2030–2033', name:'Differentiation', desc:'Dubai\'s record — a decade of educating through disruption without losing a school year — becomes the value proposition; regional families and institutions consolidate toward the most reliable hub; E33 quality goals met, volumetric goals met differently.'},
+    {period:'2033–2036', name:'The adapted ecosystem', desc:'A smaller number of stronger operators; a deeper Emirati and long-resident core; continuity embedded in culture, curriculum and infrastructure. Volatility persists — and has stopped being the story.'}
+  ],
+  indicators:[
+    {key:'duration', name:'Duration', threshold:'Twelve months pass (beyond February 2027) with no de-escalation sustained longer than one quarter and no credible resolution pathway priced by markets', source:'Horizon scan · monthly'},
+    {key:'plateau', name:'Risk-premium plateau', threshold:'Insurance, freight and financing premia flat within ±10% for three consecutive quarters — at elevated levels, without a downward trend', source:'Market data · quarterly'},
+    {key:'band', name:'Narrowing band', threshold:'Each September swing smaller than the last: 2027 opening variance below 2026, oscillation settling within ±3% of the new baseline', source:'Registration system · annual gate'},
+    {key:'adaptation', name:'Adaptation from below', threshold:'Business-continuity plans updated at over 85% of institutions (from 73%) and resilience investment visible in operator returns without regulatory mandate', source:'Licensing returns · each cycle'},
+    {key:'desensitisation', name:'Desensitisation', threshold:'Measured demand response to flare-ups (deposit and enquiry movement per episode) at least halves against first-year sensitivity', source:'Termly pulse · each cycle'}
+  ],
+  gate:'Confirmation → adopt persistence as the formal planning premise: institutionalise the continuity architecture, commission the ECCE stabilisation model, and re-baseline strategy to the oscillating demand curve.',
+  pillars:[
+    {key:'continuity', name:'Continuity as a standard, not an emergency', desc:'Reopening thresholds, hybrid delivery capability and rehearsed protocols move from crisis instruments to standing licensing expectations — reviewed annually, tested through exercises, visible to families.'},
+    {key:'absorbers', name:'Financial shock absorbers, regulatory-first', desc:'A pre-designed relief ladder — fee-timing flexibility, licensing and inspection waivers, rent brokerage, exam-fee sequencing — deployable within days of a flare-up; non-financial instruments before cash; time-bound and reviewed.'},
+    {key:'ecce', name:'A stabilised early-childhood segment', desc:'The sector most exposed to oscillation gets a purpose-built model: rent-relief brokerage, consolidation support, demand stimulus, viability monitoring, and accelerated work on home-based, childminder and employer-hosted provision.'},
+    {key:'consolidation', name:'Quality-led consolidation', desc:'Managed exits for non-viable operators, pre-planned student-transfer contingencies, and inspection frameworks that reward resilience investment rather than penalise its costs.'},
+    {key:'wellbeing', name:'Wellbeing as core infrastructure', desc:'Anxiety, financial stress and family strain are the crisis signature, and half of institutions report zero referrals — under-detection. Referral pathways, counsellor networks and staff wellbeing become licensed provision, not goodwill.'}
+  ],
+  valueProp:['Proven continuity','Regulatory agility','Unmatched curriculum diversity','Relative safety & lifestyle','Talent & residency architecture','The regional consolidation prize'],
+  wind:{accelerate:'Where volatility raises the return — digital, AI and hybrid learning capability; learner and educator wellbeing infrastructure; data and intelligence systems; regulatory flexibility instruments; capacity building and a home-grown educator model.', maintain:'Where the logic is untouched — quality of teaching and learning across all learner-journey phases; Emirati identity, language and values; inclusion; the learner-experience goals that define E33\'s core promise.', recalibrate:'Where assumptions changed — volumetric growth targets built on uninterrupted regional stability; education-tourism and new-campus timelines; initiatives premised on a rapid return to trend, re-baselined to the oscillating demand curve with review gates each September.'}
+};
+function priorityByN(n){ return PRIORITIES.find(p=>p.n===n); }
+function parseIntel(raw){
+  if(!raw) return null;
+  try{
+    let txt = String(raw.text||raw).replace(/^```json\s*/i,'').replace(/^```\s*/,'').replace(/```\s*$/,'').trim();
+    const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); txt = txt.slice(a, b+1);
+    const j = JSON.parse(txt);
+    if(!Array.isArray(j.priorities)) return null;
+    return {generated: raw.generated||'', counts: raw.counts||'', overview: j.overview||'', shifts: j.shifts||[], priorities: j.priorities, khdaScenarios: j.khdaScenarios||[], newNormal: j.newNormal||null};
+  }catch(e){ return null; }
+}
+function intelDigest(){
+  const sigs = signals.map(s=>({id:s.id, title:s.title, date:s.date, stir:s.stir, sectors:s.sectors, primary:s.desig1, summary:s.summary, implications:(s.implications||'').slice(0,600)}));
+  const its = senseItems().map(it=>({id:it.id, kind:it.kind, title:it.title, description:it.description, strength:it.strength}));
+  const sets = scSaved.map(r=>{ let c={}; try{ c = typeof r.json==='string'? JSON.parse(r.json) : (r.json||{}); }catch(e){}
+    return {id:r.id, title:r.title, method:(METHODS[r.method]||{}).name||r.method, horizon:r.horizon, scenarios:(c.scenarios||[]).map(s=>({title:s.title, tagline:s.tagline, implications:String(s.implications||'').slice(0,500)})), strategic:String(c.strategic||'').slice(0,800)}; });
+  const brs = briefs.slice(0,2).map(b=>({id:b.id, date:b.date, title:b.title, text:String(b.markdown).slice(0,7000)}));
+  return {sigs, its, sets, brs};
+}
+function intelPrompt(d){
+  const pri = PRIORITIES.map(p=>({n:p.n, title:p.title, aspiration:(ASPIRATIONS.find(a=>a.ns.includes(p.n))||{}).name, group:(ASPIRATIONS.find(a=>a.ns.includes(p.n))||{}).group, shifts:p.shifts, gameChangers:p.gc, success2026:p.s26, owner:p.owner}));
+  return `You are supporting the KHDA Future Foresight team (Knowledge and Human Development Authority, Dubai). Produce a FUTURE FORESIGHT INTELLIGENCE pass: cross-reference everything on the team's signals platform with KHDA's 2026–27 priorities, and read the whole picture against KHDA's four planning scenarios.
+
+KHDA 2026–27 PRIORITIES (E33 sector priorities 1–12, "The Engine" enablers 13–19), with game-changers and what success looks like by end-2026 (JSON):
+${JSON.stringify(pri)}
+
+THE FOUR SHIFTS that define the new emphasis of the portfolio (JSON):
+${JSON.stringify(Object.entries(SHIFTS).map(([k,v])=>({key:k, name:v.name, meaning:v.short+'. '+v.desc})))}
+
+KHDA'S CORE SCENARIO SET — possibilities, not predictions ("A New Normal?" deck, July 2026; JSON):
+${JSON.stringify(KHDA_SCENARIOS.map(s=>({key:s.key, name:s.name, description:s.desc, confirmedBy:s.ewi})))}
+
+THE FOCAL SCENARIO — THE NEW NORMAL. This tab is read primarily against this scenario: persistent uncertainty as the operating environment rather than an interruption to it; the question is how Dubai's education ecosystem thrives in it, not merely survives. Its five structural features, 2026–2036 timeline, five early-warning indicators (with thresholds), the five enabling pillars and the E33 wind-tunnel categories are (JSON):
+${JSON.stringify({features:NEW_NORMAL.features, timeline:NEW_NORMAL.timeline, indicators:NEW_NORMAL.indicators, decisionGate:NEW_NORMAL.gate, pillars:NEW_NORMAL.pillars, valueProposition:NEW_NORMAL.valueProp, windTunnel:NEW_NORMAL.wind})}
+
+PLATFORM CONTENT
+Signals (Futures Triangle v1.0 analyses; ${d.sigs.length}):
+${JSON.stringify(d.sigs)}
+Triangle v2.0 sensemaking items — Drivers, Uncertainties, Narratives (${d.its.length}):
+${JSON.stringify(d.its)}
+Scenario sets developed by the team (${d.sets.length}):
+${JSON.stringify(d.sets)}
+Risk & Foresight briefs (latest ${d.brs.length}, trimmed):
+${JSON.stringify(d.brs)}
+
+TASK
+For EVERY one of the 19 priorities, assess how the platform's content bears on it. Be honest: many enablers (13–19) will have thin or no evidence — give those low relevance and a short reading rather than padding. relevance (0–100) = how much the current scan has to say about this priority (80+ = several strong, directly relevant items; below 25 = little or nothing). Cite only ids that exist in the content above. Then give one reading per shift and one per KHDA scenario (what in the scan supports, strengthens or undermines that scenario, and which priorities it would stress most).
+Then the NEW NORMAL reading — the heart of this pass: (a) a persistence reading: does the scan, taken together, look like oscillation settling into a condition, or like movement toward Slingshot or The Road? (b) each of the five early-warning indicators: what the scan's evidence says relative to its threshold, and whether it supports, contradicts or is silent on persistence (cite ids; be explicit when the platform has no evidence for an indicator — many thresholds depend on registration and market data the scan does not hold); (c) each of the five pillars: what the signals, items, scenarios and briefs imply for it; (d) the E33 wind-tunnel: for EVERY priority 1–19, under the New Normal should KHDA accelerate, maintain or recalibrate it, in one sentence of justification grounded in the scan.
+
+Write for KHDA leadership: specific, evidence-led, British spelling, no hype. Plain paragraphs; for bullet-style fields put one item per line.
+Respond with ONLY valid JSON, no markdown fences, matching exactly:
+{"overview":"220-300 words: the headline intelligence — what the scan, taken together, says about the 2026-27 portfolio, where the pressure is concentrating, and the two or three things leadership should notice",
+ "shifts":[{"key":"resilience|wellbeing|talent|evidence","reading":"110-150 words","priorityNs":[n,...]}],
+ "priorities":[{"n":1,"relevance":0,"reading":"80-140 words on what the scan says for this priority and its game-changers","risks":"2-4 lines, one per line","opportunities":"2-4 lines, one per line","watch":"2-4 signposts, one per line","signalIds":["..."],"senseIds":["D1","U2"],"scenarioIds":["..."],"briefIds":["..."]}],
+ "khdaScenarios":[{"key":"slingshot|three-steps|new-normal|the-road","reading":"90-130 words","evidence":["signal or item ids"],"priorityNs":[n,...]}],
+ "newNormal":{"reading":"180-240 words persistence reading","indicators":[{"key":"duration|plateau|band|adaptation|desensitisation","direction":"supports|contradicts|silent","evidence":"60-100 words on what the scan says relative to the threshold","ids":["..."]}],"pillars":[{"key":"continuity|absorbers|ecce|consolidation|wellbeing","reading":"70-110 words","ids":["..."]}],"wind":[{"n":1,"posture":"accelerate|maintain|recalibrate","why":"one sentence"}]}}
+Include all 19 priorities in numerical order.`;
+}
+document.getElementById('btn-intel-gen').addEventListener('click', async ()=>{
+  if(!signals.length && !briefs.length){ toast('Nothing to cross-reference yet — add signals or briefs first.'); return; }
+  if(!backendUrl()){ toast('Backend not configured — the intelligence pass needs the shared database.'); return; }
+  const btn = document.getElementById('btn-intel-gen'); btn.disabled=true; btn.textContent='Cross-referencing the platform with the priorities… (2–3 min)';
+  try{
+    if(!scSaved.length) await scLoadSaved();
+    const d = intelDigest();
+    const counts = d.sigs.length+' signals · '+d.its.length+' v2.0 items · '+d.sets.length+' scenario sets · '+d.brs.length+' briefs';
+    const j = await api({action:'intel_generate', model: settings.model||'claude-sonnet-4-5', prompt: intelPrompt(d), counts});
+    const parsed = parseIntel(j);
+    if(!parsed) throw new Error('The AI response could not be parsed — try again.');
+    intel = parsed; selectedPriority=null; renderIntel();
+    toast('Intelligence pass updated — shared with everyone.');
+  }catch(err){ toast('Intelligence pass failed: '+err.message); }
+  btn.disabled=false; btn.textContent='⟳ Generate intelligence pass';
+});
+function intelFor(n){ return intel ? (intel.priorities||[]).find(p=>Number(p.n)===n) : null; }
+function renderIntel(){
+  document.getElementById('intel-meta').textContent = intel
+    ? 'Last generated '+String(intel.generated).slice(0,10)+(intel.counts? ' from '+intel.counts:'') : 'Not yet generated for this scan';
+  // filters
+  document.getElementById('intel-filters').innerHTML = '<button class="fchip'+(intelFilter===null?' on':'')+'" data-f="">All priorities</button>'
+    + Object.entries(SHIFTS).map(([k,v])=>'<button class="fchip'+(intelFilter===k?' on':'')+'" data-f="'+k+'">Shift '+v.n+' · '+v.name+'</button>').join('');
+  document.querySelectorAll('#intel-filters .fchip').forEach(b=>b.addEventListener('click', ()=>{ intelFilter = b.dataset.f||null; renderIntel(); }));
+  const ov = document.getElementById('intel-overview');
+  if(intel && intel.overview){ ov.style.display=''; ov.innerHTML = '<div class="sec" style="margin-top:0">Headline intelligence</div>'+scPara(intel.overview); } else ov.style.display='none';
+  // shifts
+  document.getElementById('intel-shifts').innerHTML = Object.entries(SHIFTS).map(([k,v])=>{
+    const r = intel ? (intel.shifts||[]).find(s=>s.key===k) : null;
+    return '<div class="shift" style="border-top-color:'+({resilience:C.d3,wellbeing:C.d2,talent:C.d1,evidence:C.d4})[k]+'"><div class="sf-k">Shift '+v.n+'</div><div class="sf-h">'+v.name+'</div>'
+      + '<div class="sf-t">'+(r? esc(r.reading) : '<i>'+esc(v.short)+'.</i> '+esc(v.desc))+'</div>'
+      + (r && r.priorityNs && r.priorityNs.length ? '<div class="det-meta" style="margin-top:8px">'+r.priorityNs.map(n=>'<span class="chip" style="cursor:pointer" onclick="selectPriority('+Number(n)+')">P'+Number(n)+'</span>').join('')+'</div>':'')
+      + '</div>';
+  }).join('');
+  // table
+  const rows = document.getElementById('intel-rows');
+  let html = '';
+  ASPIRATIONS.forEach(a=>{
+    const ps = a.ns.map(priorityByN).filter(p=> !intelFilter || p.shifts.includes(intelFilter));
+    if(!ps.length) return;
+    html += '<tr class="asp"><td colspan="6">'+esc(a.group)+' · '+esc(a.name)+'</td></tr>';
+    ps.forEach(p=>{
+      const r = intelFor(p.n);
+      const rel = r ? Math.max(0,Math.min(100,Number(r.relevance)||0)) : null;
+      const ev = r ? '<span class="ev"><b>'+(r.signalIds||[]).length+'</b> sig · <b>'+(r.senseIds||[]).length+'</b> v2 · <b>'+(r.scenarioIds||[]).length+'</b> sc · <b>'+(r.briefIds||[]).length+'</b> br</span>' : '<span class="ev" style="color:var(--tx3)">—</span>';
+      html += '<tr class="pr'+(selectedPriority===p.n?' sel':'')+'" onclick="selectPriority('+p.n+')"><td class="pn">'+p.n+'</td>'
+        + '<td class="pt">'+esc(p.title)+'<small>'+esc(p.gc.join(' · '))+'</small></td>'
+        + '<td><div class="tagline-chips">'+p.shifts.map(s=>'<span class="chip sh-'+s+'">'+SHIFTS[s].name+'</span>').join('')+'</div></td>'
+        + '<td>'+(rel===null? '<span class="ev" style="color:var(--tx3)">not run</span>' : '<div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:'+rel+'%"></i></div><span class="ev">'+rel+'</span></div>')+'</td>'
+        + '<td>'+ev+'</td><td>'+postureChip(p.n)+'</td><td class="ev" style="color:var(--tx3)">'+esc(p.owner)+'</td></tr>';
+    });
+  });
+  rows.innerHTML = html;
+  renderNewNormal();
+  // KHDA scenarios
+  document.getElementById('intel-ksc').innerHTML = KHDA_SCENARIOS.map(s=>{
+    const r = intel ? (intel.khdaScenarios||[]).find(x=>x.key===s.key) : null;
+    return '<div class="ksc"'+(s.key==='new-normal'? ' style="border-color:var(--m);background:var(--ml)"':'')+'><div class="k-n">'+s.n+(s.key==='new-normal'? ' · FOCAL':'')+'</div><div class="k-h">'+s.name+'</div><div class="k-s">'+esc(s.sub)+'</div>'
+      + '<div class="k-t">'+(r? esc(r.reading) : esc(s.desc))+'</div>'
+      + (r ? '<div class="det-meta" style="margin-top:8px">'+(r.priorityNs||[]).map(n=>'<span class="chip" style="cursor:pointer" onclick="selectPriority('+Number(n)+')">P'+Number(n)+'</span>').join('')+(r.evidence||[]).map(id=>evChip(id)).join('')+'</div>' : '')
+      + '</div>';
+  }).join('');
+  if(selectedPriority) renderPriorityDetail();
+}
+function evChip(id){
+  const sg = signals.find(x=>x.id===id); if(sg) return '<span class="chip" style="cursor:pointer" title="'+esc(sg.title)+'" onclick="openLib(\''+esc(id)+'\')">'+esc(sg.title.slice(0,42))+(sg.title.length>42?'…':'')+'</span>';
+  const it = senseItems().find(x=>x.id===id); if(it) return '<span class="chip" style="color:'+D2_COLOR[it.kind]+'" title="'+esc(it.title)+'">'+esc(it.id)+' · '+esc(it.title.slice(0,36))+'</span>';
+  const st = scSaved.find(x=>x.id===id); if(st) return '<span class="chip m" style="cursor:pointer" title="scenario set" onclick="scOpenFromIntel(\''+esc(id)+'\')">'+esc(st.title.slice(0,40))+'</span>';
+  const br = briefs.find(x=>x.id===id); if(br) return '<span class="chip d4" style="cursor:pointer" onclick="openBriefFromIntel(\''+esc(id)+'\')">Brief · '+esc(br.date||'')+'</span>';
+  return '<span class="chip">'+esc(id)+'</span>';
+}
+function scOpenFromIntel(id){ document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='scenarios')); document.querySelectorAll('.pane').forEach(pn=>pn.classList.toggle('on', pn.id==='pane-scenarios')); renderScenarios(); scOpen(id); }
+function openBriefFromIntel(id){ document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='briefs')); document.querySelectorAll('.pane').forEach(pn=>pn.classList.toggle('on', pn.id==='pane-briefs')); renderBriefs(); openBrief(id); }
+const POSTURE = {accelerate:{label:'Accelerate', cls:'d2'}, maintain:{label:'Maintain', cls:'d4'}, recalibrate:{label:'Recalibrate', cls:'d3'}};
+function windFor(n){ return intel && intel.newNormal ? (intel.newNormal.wind||[]).find(w=>Number(w.n)===n) : null; }
+function postureChip(n){ const w = windFor(n); if(!w || !POSTURE[w.posture]) return '<span class="ev" style="color:var(--tx3)">—</span>'; return '<span class="chip '+POSTURE[w.posture].cls+'" title="'+esc(w.why||'')+'">'+POSTURE[w.posture].label+'</span>'; }
+function intelIsStale(){ return !!(intel && intel.khdaScenarios && intel.khdaScenarios.length && !intel.khdaScenarios.some(x=>KHDA_SCENARIOS.find(k=>k.key===x.key))); }
+function renderNewNormal(){
+  const nn = intel ? intel.newNormal : null;
+  const wrap = document.getElementById('intel-nn');
+  const DIR = {supports:{t:'supports persistence', c:'var(--grn)', bg:'var(--grnl)'}, contradicts:{t:'contradicts', c:'var(--red)', bg:'var(--redl)'}, silent:{t:'no evidence on the platform', c:'var(--tx3)', bg:'var(--sur2)'}};
+  let h = '';
+  if(intelIsStale()) h += '<div class="api-warn"><b>The scenario family changed</b> (July 2026 "A New Normal?" deck) — the stored intelligence pass still reads against the June set. Regenerate the pass to update the scenario readings and the New Normal section.</div>';
+  h += '<div class="card" style="margin-bottom:12px"><div class="grid2">'
+    + '<div><div class="sec" style="margin-top:0">Persistence reading</div>'+(nn && nn.reading ? scPara(nn.reading) : '<div class="det-empty">Run the intelligence pass to read the scan against the New Normal: is oscillation settling into a condition, or moving toward Slingshot or The Road?</div>')+'</div>'
+    + '<div><div class="sec" style="margin-top:0">Five structural features</div>'+NEW_NORMAL.features.map((f,i)=>'<div class="simp"><div class="simp-h" style="cursor:default">'+(i+1)+' · '+esc(f.name)+'</div><div class="simp-t">'+esc(f.desc)+'</div></div>').join('')+'</div>'
+    + '</div></div>';
+  // indicators
+  h += '<div class="card" style="margin-bottom:12px"><div class="sec" style="margin-top:0">Early-warning indicators · confirming persistence <span class="sec-note">thresholds proposed against the July 2026 baseline; the scan rarely holds the registration or market data behind them — so "no evidence" is an honest reading</span></div>'
+    + '<table class="pr-table"><thead><tr><th>Indicator</th><th>Threshold that signals the New Normal</th><th>What the scan says</th></tr></thead><tbody>'
+    + NEW_NORMAL.indicators.map(ind=>{ const r = nn ? (nn.indicators||[]).find(x=>x.key===ind.key) : null; const d = r && DIR[r.direction] ? DIR[r.direction] : null;
+        return '<tr><td class="pt" style="width:150px">'+esc(ind.name)+'<small>'+esc(ind.source)+'</small></td><td style="font-size:11.5px;color:var(--tx2);line-height:1.5">'+esc(ind.threshold)+'</td>'
+          + '<td style="font-size:11.5px;line-height:1.5">'+(r? '<span class="chip" style="background:'+d.bg+';color:'+d.c+';margin-bottom:5px">'+d.t+'</span><div style="color:var(--tx2)">'+esc(r.evidence||'')+'</div>'+((r.ids||[]).length? '<div class="det-meta" style="margin-top:5px">'+r.ids.map(evChip).join('')+'</div>':'') : '<span class="ev" style="color:var(--tx3)">not yet read</span>')+'</td></tr>'; }).join('')
+    + '</tbody></table><div class="hint" style="margin-top:8px"><b>Decision gate:</b> '+esc(NEW_NORMAL.gate)+'</div></div>';
+  // pillars
+  h += '<div class="card" style="margin-bottom:12px"><div class="sec" style="margin-top:0">Thriving by design · the five pillars <span class="sec-note">what the scan implies for each enabling condition</span></div><div class="grid3" style="grid-template-columns:repeat(5,1fr)">'
+    + NEW_NORMAL.pillars.map((pl,i)=>{ const r = nn ? (nn.pillars||[]).find(x=>x.key===pl.key) : null;
+        return '<div style="border-top:3px solid '+[C.d1,C.d2,C.d3,C.d4,'#7B1D41'][i]+';padding-top:8px"><div class="sn-id" style="font-family:var(--mono);font-size:10px;color:var(--tx3)">PILLAR '+(i+1)+'</div><div class="sn-h" style="font-size:12.5px;font-weight:600;line-height:1.35;margin:3px 0 5px">'+esc(pl.name)+'</div>'
+          + '<div class="sn-t" style="font-size:11px;color:var(--tx3);line-height:1.5">'+esc(pl.desc)+'</div>'
+          + (r? '<div class="det-sec" style="color:var(--m)">What the scan says</div><div class="det-t" style="font-size:11.5px">'+esc(r.reading||'')+'</div>'+((r.ids||[]).length? '<div class="det-meta" style="margin-top:5px">'+r.ids.map(evChip).join('')+'</div>':'') : '')+'</div>'; }).join('')
+    + '</div></div>';
+  // timeline + wind-tunnel summary
+  const counts = nn ? ['accelerate','maintain','recalibrate'].map(k=>k+': '+(nn.wind||[]).filter(w=>w.posture===k).length).join(' · ') : '';
+  h += '<div class="card" style="margin-bottom:12px"><div class="grid2"><div><div class="sec" style="margin-top:0">How a decade of oscillation could unfold</div>'
+    + NEW_NORMAL.timeline.map(t=>'<div class="simp"><div class="simp-h" style="cursor:default"><span style="font-family:var(--mono);color:var(--m);font-size:10.5px">'+esc(t.period)+'</span> · '+esc(t.name)+'</div><div class="simp-t">'+esc(t.desc)+'</div></div>').join('')+'</div>'
+    + '<div><div class="sec" style="margin-top:0">E33 wind-tunnel · recalibrated, not rewritten'+(counts? ' <span class="sec-note">'+esc(counts)+'</span>':'')+'</div>'
+    + Object.entries(NEW_NORMAL.wind).map(([k,v])=>'<div class="simp"><div class="simp-h" style="cursor:default"><span class="chip '+POSTURE[k].cls+'">'+POSTURE[k].label+'</span></div><div class="simp-t">'+esc(v)+'</div></div>').join('')
+    + '<div class="hint" style="margin-top:6px">The per-priority posture (table above, "New Normal" column) comes from the intelligence pass; hover a chip for its justification.</div></div></div></div>';
+  wrap.innerHTML = h;
+}
+function selectPriority(n){ selectedPriority = n; renderIntel(); document.querySelector('#pane-intel .detail').scrollIntoView({behavior:'smooth', block:'nearest'}); }
+function renderPriorityDetail(){
+  const p = priorityByN(selectedPriority); if(!p) return;
+  const r = intelFor(p.n);
+  const a = ASPIRATIONS.find(x=>x.ns.includes(p.n));
+  let h = '<div class="det-h">'+p.n+' · '+esc(p.title)+'</div><div class="det-meta"><span class="chip m">'+esc(a.group)+'</span>'+p.shifts.map(s=>'<span class="chip sh-'+s+'">'+SHIFTS[s].name+'</span>').join('')+'<span class="chip">'+esc(p.owner)+'</span></div>'
+    + '<div class="det-sec">Game-changers</div><div class="det-t">'+esc(p.gc.join(' · '))+'</div>'
+    + '<div class="det-sec">Success by end-2026</div><div class="det-t">'+esc(p.s26)+'</div>';
+  const w = windFor(p.n);
+  if(w && POSTURE[w.posture]) h += '<div class="det-sec">Under the New Normal</div><div class="det-t">'+postureChip(p.n)+' '+esc(w.why||'')+'</div>';
+  if(r){
+    h += '<div class="det-sec" style="color:var(--m)">What the scan says · relevance '+(Number(r.relevance)||0)+'</div>'+scPara(r.reading)
+      + (r.risks? '<div class="det-sec">Risks</div>'+scPara(r.risks,true):'')
+      + (r.opportunities? '<div class="det-sec">Opportunities</div>'+scPara(r.opportunities,true):'')
+      + (r.watch? '<div class="det-sec">Watch for</div>'+scPara(r.watch,true):'')
+      + '<div class="det-sec">Evidence</div><div class="det-meta">'+[].concat(r.signalIds||[], r.senseIds||[], r.scenarioIds||[], r.briefIds||[]).map(evChip).join('')+'</div>';
+  } else h += '<div class="det-empty" style="margin-top:10px">Run the intelligence pass to see how the scan bears on this priority.</div>';
+  document.getElementById('intel-detail').innerHTML = h;
+}
+
 /* ═════════════════════ INIT ═════════════════════ */
 loadState();
+loadScanCache();
 renderStats();
 setStep(1);
 fetchSignals(false);
