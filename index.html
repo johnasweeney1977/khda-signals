@@ -483,6 +483,150 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
   .pg{padding:16px 14px 28px}
   .hero-h{font-size:19px}
 }
+/* ═════════════════════ v0.8 · LEARN ═════════════════════ */
+
+/* Learn · home */
+.ln-hero{background:var(--n);border-radius:var(--rl);padding:24px 30px;margin-bottom:14px;color:#fff;
+  background-image:radial-gradient(ellipse 60% 140% at 100% -30%, rgba(255,255,255,.12), transparent)}
+.ln-hero .hero-k{color:rgba(255,255,255,.55)}
+.ln-hero .hero-s{color:rgba(255,255,255,.78)}
+.ln-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.mod{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:18px 20px;display:flex;flex-direction:column;gap:10px;
+  cursor:pointer;transition:all .15s;position:relative}
+.mod:hover{border-color:var(--m);box-shadow:0 6px 20px rgba(123,29,65,.08);transform:translateY(-1px)}
+.mod.soon{cursor:default;opacity:.65;border-style:dashed}
+.mod.soon:hover{border-color:var(--bdr);box-shadow:none;transform:none}
+.mod-k{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);display:flex;justify-content:space-between;gap:8px}
+.mod-h{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.mod-t{font-size:11.5px;color:var(--tx2);line-height:1.6;flex:1}
+.mod-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mod-prog{height:4px;background:var(--sur2);border-radius:2px;overflow:hidden}
+.mod-prog>i{display:block;height:100%;background:var(--m);transition:width .3s}
+.mod-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--tx3)}
+
+/* Learn · module player */
+.ln-player{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}
+.ln-nav{position:sticky;top:0}
+.ln-nav .card{padding:10px 8px}
+.ln-step{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;cursor:pointer;
+  padding:7px 10px;border-radius:7px;font-size:11.5px;color:var(--tx2);line-height:1.3}
+.ln-step:hover{background:var(--sur2)}
+.ln-step.on{background:var(--ml);color:var(--m);font-weight:600}
+.ln-step .n{font-family:var(--mono);font-size:10px;color:var(--tx3);width:18px;flex:none}
+.ln-step.done .n{color:var(--grn)}
+.ln-step.on .n{color:var(--m)}
+.ln-bar{height:5px;background:var(--sur2);border-radius:3px;overflow:hidden;margin:6px 0 12px}
+.ln-bar>i{display:block;height:100%;background:var(--m);transition:width .3s}
+.ln-main .card{padding:26px 30px}
+.ln-k{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.ln-k .chip{letter-spacing:.05em}
+.ln-h{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.25;margin-bottom:6px}
+.ln-def{font-size:14px;color:var(--tx);line-height:1.6;padding:12px 16px;background:var(--bg);border-left:3px solid var(--m);border-radius:0 8px 8px 0;margin:12px 0 16px}
+.ln-p{font-size:13px;color:var(--tx2);line-height:1.7;margin-bottom:10px}
+.ln-p b{color:var(--tx)}
+.ln-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ln-box{border:1px solid var(--bdr);border-radius:var(--r);padding:12px 14px;background:var(--sur)}
+.ln-box .h{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.ln-box .t{font-size:12px;color:var(--tx2);line-height:1.6}
+.ln-box.why .h{color:var(--d2)}.ln-box.cost .h{color:var(--d1)}.ln-box.eg .h{color:var(--d4)}.ln-box.anti .h{color:var(--grn)}
+.ln-reveal{border:1px dashed var(--bdr2);border-radius:var(--r);padding:12px 14px;margin:12px 0;cursor:pointer;transition:all .15s}
+.ln-reveal:hover{border-color:var(--m);background:var(--ml)}
+.ln-reveal .h{font-size:11px;font-weight:600;color:var(--m);display:flex;justify-content:space-between;gap:8px}
+.ln-reveal .b{display:none;font-size:12.5px;color:var(--tx2);line-height:1.65;margin-top:8px}
+.ln-reveal.open{border-style:solid;background:var(--sur);cursor:default}
+.ln-reveal.open .b{display:block}
+.ln-reflect{background:var(--nl);border-radius:var(--r);padding:14px 16px;margin:14px 0}
+.ln-reflect .h{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--n);margin-bottom:6px}
+.ln-reflect .t{font-size:13px;color:var(--tx);line-height:1.6;font-style:italic}
+.ln-reflect textarea{width:100%;margin-top:10px;font-size:12px;padding:8px 10px;border:1px solid var(--bdr2);border-radius:7px;min-height:56px;resize:vertical;background:var(--sur)}
+.ln-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--bdr)}
+.ln-foot .cnt{font-size:11px;color:var(--tx3);font-family:var(--mono)}
+.ln-list{margin:8px 0 12px 18px;font-size:12.5px;color:var(--tx2);line-height:1.65}
+.ln-list li{margin-bottom:5px}
+.ln-src{font-size:11px;color:var(--tx3);line-height:1.5;margin-top:14px}
+.ln-src a{color:var(--m)}
+.ln-ten{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:12px 0}
+.ln-ten button{text-align:left;border:1px solid var(--bdr);background:var(--sur);border-radius:9px;padding:10px 12px;cursor:pointer;font-size:12px;line-height:1.4;color:var(--tx);transition:all .12s}
+.ln-ten button:hover{border-color:var(--m);background:var(--ml)}
+.ln-ten button .n{font-family:var(--mono);font-size:10px;color:var(--tx3);display:block;margin-bottom:2px}
+.ln-ten button .s{display:block;font-size:11px;color:var(--tx2);margin-top:3px}
+
+/* quiz */
+.qz-q{font-size:14px;line-height:1.55;margin:4px 0 12px}
+.qz-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--bdr);background:var(--sur);
+  border-radius:9px;padding:10px 14px;margin-bottom:7px;cursor:pointer;font-size:12.5px;line-height:1.5;color:var(--tx);transition:all .12s}
+.qz-opt:hover{border-color:var(--m)}
+.qz-opt.ok{border-color:var(--grn);background:var(--grnl)}
+.qz-opt.no{border-color:var(--red);background:var(--redl)}
+.qz-opt.dim{opacity:.55}
+.qz-opt:disabled{cursor:default}
+.qz-fb{font-size:12.5px;line-height:1.6;color:var(--tx2);border-left:3px solid var(--bdr2);padding:6px 12px;margin:10px 0;display:none}
+.qz-fb.show{display:block}
+.qz-score{font-size:28px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* podcast */
+.pod{border:1px solid var(--bdr);border-radius:var(--rl);padding:16px 18px;background:linear-gradient(135deg,var(--sur),var(--ml));margin-top:14px}
+.pod-h{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.pod-s{font-size:11.5px;color:var(--tx2);line-height:1.6;margin-bottom:12px}
+a.btn{text-decoration:none;display:inline-block}
+.pod-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pod-status{font-size:11.5px;color:var(--tx2);margin-top:10px;display:flex;align-items:center;gap:8px;min-height:18px}
+.pod-status .sp{width:12px;height:12px;border:2px solid var(--bdr2);border-top-color:var(--m);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pod-done{margin-top:12px;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:12px 14px}
+.pod-done audio{width:100%;margin:8px 0}
+.pod-script{font-size:12px;line-height:1.65;color:var(--tx2);max-height:260px;overflow-y:auto;border-top:1px solid var(--bdr);margin-top:10px;padding-top:10px}
+.pod-script b{color:var(--m);font-family:var(--mono);font-size:10.5px;letter-spacing:.04em}
+.pod-list{font-size:11.5px;color:var(--tx2);margin-top:8px}
+.pod-list a{color:var(--m)}
+
+/* glossary */
+.gl-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.gl-tools input{flex:1;min-width:220px;font-size:12.5px;padding:8px 12px;border:1px solid var(--bdr2);border-radius:8px;background:var(--sur)}
+.gl-tools input:focus{outline:none;border-color:var(--m)}
+.gl-tag{font-size:10px;font-weight:600;letter-spacing:.05em;padding:4px 10px;border-radius:12px;border:1px solid var(--bdr);background:var(--sur);color:var(--tx2);cursor:pointer}
+.gl-tag.on{background:var(--m);border-color:var(--m);color:#fff}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.gl-e{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);padding:12px 14px}
+.gl-e .h{font-size:13px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.gl-e .h .chip{font-size:9px}
+.gl-e .t{font-size:11.5px;color:var(--tx2);line-height:1.6;margin-top:5px}
+.gl-e .r{font-size:10px;color:var(--tx3);margin-top:6px;font-family:var(--mono)}
+.gl-e .r a{color:var(--m);cursor:pointer}
+.gl-e mark{background:var(--gl);color:inherit;border-radius:2px}
+@media (max-width:900px){.ln-player{grid-template-columns:1fr}.ln-nav{position:static}.ln-2{grid-template-columns:1fr}}
+
+/* Overview v0.8 · tour */
+.ov-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ov-move{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:14px 16px;position:relative}
+.ov-move:not(:last-child)::after{content:'→';position:absolute;right:-11px;top:14px;color:var(--tx3);font-size:14px;z-index:1}
+.ov-n{font-family:var(--mono);font-size:20px;font-weight:300;color:var(--m);line-height:1}
+.ov-h{font-size:13px;font-weight:600;margin:8px 0 4px}
+.ov-t{font-size:11.5px;color:var(--tx2);line-height:1.6}
+.ov-t b{color:var(--tx)}
+.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ov-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:16px 18px;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:5px}
+.ov-card:hover{border-color:var(--m);box-shadow:0 6px 20px rgba(123,29,65,.08);transform:translateY(-1px)}
+.ov-k{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m);display:flex;align-items:center}
+.ov-ch{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.ov-ct{font-size:11.5px;color:var(--tx2);line-height:1.6;flex:1}
+.ov-ct b{color:var(--tx)}
+.ov-who{font-size:10px;color:var(--tx3);font-family:var(--mono);margin-top:4px}
+@media (max-width:1100px){.ov-flow{grid-template-columns:repeat(2,1fr)}.ov-move::after{display:none}.ov-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.ov-flow,.ov-grid{grid-template-columns:1fr}}
+#btn-refresh{white-space:nowrap}
+/* Overview · framework */
+.fw{display:grid;grid-template-columns:3fr 1fr 1fr;gap:10px}
+.fw-q{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.fw-qh{display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid var(--bdr)}
+.fw-n{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--m);background:var(--ml);border-radius:6px;padding:3px 7px;flex:none;margin-top:1px}
+.fw-t{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.fw-s{font-size:11px;color:var(--tx3);line-height:1.5;margin-top:2px}
+.fw-moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;flex:1}
+.fw .ov-move{background:var(--bg);border-color:transparent;padding:12px 13px}
+.fw .ov-move::after{display:none}
+@media (max-width:1100px){.fw{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -496,17 +640,17 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
   </div>
   <div class="tb-tabs" role="tablist">
     <button class="tb-tab on" data-tab="overview" role="tab">Overview</button>
+    <button class="tb-tab" data-tab="learn" role="tab">Learn</button>
     <button class="tb-tab" data-tab="input" role="tab">Signal Input</button>
     <button class="tb-tab" data-tab="briefs" role="tab">Risk &amp; Foresight</button>
     <button class="tb-tab" data-tab="scan" role="tab">AI Scan</button>
-    <button class="tb-tab" data-tab="wesee" role="tab">Discussion</button>
     <button class="tb-tab" data-tab="radar" role="tab">Triangle v1.0</button>
     <button class="tb-tab" data-tab="triangle2" role="tab">Triangle v2.0 &amp; Sectors</button>
     <button class="tb-tab" data-tab="scenarios" role="tab">Scenarios</button>
     <button class="tb-tab" data-tab="intel" role="tab">FF Intelligence</button>
   </div>
   <div class="tb-right">
-    <div class="tb-badge">LIVE v0.7</div>
+    <div class="tb-badge">LIVE v0.8</div>
     <div class="tb-count" id="tb-count">0 signals</div>
     <button class="btn sm" id="btn-refresh" title="Reload the latest signals from the shared database">↻ Refresh</button>
     <button class="tb-gear" id="btn-settings" title="Settings">⚙</button>
@@ -517,96 +661,91 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
 <div class="pane on" id="pane-overview">
   <div class="pg">
     <div class="hero">
-      <div class="hero-k">KHDA Future Foresight · Horizon Scanning</div>
-      <div class="hero-h">Scanning the horizon for Dubai's learner-centric ecosystem</div>
-      <div class="hero-s">KHDA's signal scanning platform is a shared repository for signals that may have an impact on
-        Dubai's learner-centric ecosystem. Signals may be strong (well-evidenced, easily perceptible, and clear impact)
-        or weak (minimal evidence, originates from an uncommon resource, and unclear impact) depending on context and
-        perspective. Both are valuable for understanding the factors and forces that can and might shape the future of
-        education in Dubai. Follow the instructions below to contribute!</div>
+      <div class="hero-k">KHDA Future Foresight · Signals Scanning Platform</div>
+      <div class="hero-h">From signals to strategy — a shared space for thinking about the future of learning in Dubai</div>
+      <div class="hero-s">The platform began as a repository for signals of change that may affect Dubai's learner-centric ecosystem
+        — strong signals (well-evidenced, easily perceptible, clear impact) and weak ones (minimal evidence, uncommon source, unclear
+        impact). It has grown into a full foresight workbench: anyone can contribute a signal, AI drafts the analysis and you own it,
+        the Futures Triangle makes sense of the whole scan, scenario methods turn it into alternative futures, and an intelligence
+        layer reads those futures against KHDA's priorities. Start with the tour below, or go straight to <b>Learn</b> if you are new to foresight.</div>
       <a class="hero-btn" href="mailto:john.sweeney@khda.gov.ae?subject=Signals%20Platform%20feedback">✉ Send feedback on the platform</a>
     </div>
 
-    <div class="sec">How to contribute</div>
-    <div class="steps3">
-      <div class="stepc"><div class="stepc-num">01</div><div>
-        <div class="stepc-h">Submit a signal</div>
-        <div class="stepc-t">Find a strong or weak signal and paste a link, upload a document, or share an image in the <b>Signal Input</b> tab.</div></div></div>
-      <div class="stepc"><div class="stepc-num">02</div><div>
-        <div class="stepc-h">AI + Human Analysis</div>
-        <div class="stepc-t">You find the signal, and AI starts the analysis. You can (and should) edit what is there based on your experience and perspective. You own the analysis!</div></div></div>
-      <div class="stepc"><div class="stepc-num">03</div><div>
-        <div class="stepc-h">Sensemaking with the Futures Triangle</div>
-        <div class="stepc-t">Using an established future foresight method, KHDA's signal scanning platform is a living library that serves to help the organization enable future-readiness across Dubai's learner-centric ecosystem. Then take the scan further in the <b>Scenarios</b> tab — develop, edit and download scenario sets using the 2x2 matrix, Change Progression, Houston archetypes, or CLA.</div></div></div>
-    </div>
-
-    <div class="sec">Signal library <span class="sec-note" id="lib-note"></span>
-      <button class="btn sm" id="btn-lib-export" style="margin-left:auto">Export CSV</button></div>
-    <div class="card" id="sig-library" style="padding:8px 18px"></div>
-
-    <div class="sec">KHDA Future Foresight methodology · the Futures Triangle</div>
-    <div class="grid3">
-      <div class="card">
-        <div class="hcol-h c-d1">Weight of the Past <span>What holds us</span></div>
-        <div class="hcol-t">The obstacles, barriers and deep structures that resist change — legacy regulation, inherited
-          models of schooling, established interests — together with the valuable elements of heritage, identity and
-          practice that can and must be carried forward. The Weight asks: <i>what history are we carrying, and which
-          parts of it still serve learners?</i></div>
+    <div class="sec">How the platform works · KHDA's Future Foresight Framework <span class="sec-note">three questions, five moves</span></div>
+    <div class="fw">
+      <div class="fw-q">
+        <div class="fw-qh"><span class="fw-n">Q1</span><div><div class="fw-t">What's next?</div><div class="fw-s">Understand the present and emerging landscape through systematic intelligence gathering and analysis.</div></div></div>
+        <div class="fw-moves">
+          <div class="ov-move"><div class="ov-n">01</div><div class="ov-h">Scan</div><div class="ov-t">Find signals yourself, or let the <b>AI Scan</b> search the web by STIRDEEPER category. Read the <b>Risk &amp; Foresight</b> briefs for the regional context.</div></div>
+          <div class="ov-move"><div class="ov-n">02</div><div class="ov-h">Analyse</div><div class="ov-t">Submit a link, file or observation in <b>Signal Input</b>. AI drafts the analysis; you edit it from your own experience and perspective.</div></div>
+          <div class="ov-move"><div class="ov-n">03</div><div class="ov-h">Make sense</div><div class="ov-t">The <b>Futures Triangle</b> places each signal (v1.0) and reads the whole scan as Drivers, Uncertainties and Narratives (v2.0). Each Triangle tab has its own discussion board, so the conversation stays beside the evidence.</div></div>
+        </div>
       </div>
-      <div class="card">
-        <div class="hcol-h c-d2">Push of the Present <span>What drives us</span></div>
-        <div class="hcol-t">Well-evidenced trends and quantifiable drivers already creating "buzz" in how people think,
-          feel and speak about the future — demographics, technology adoption, investment flows, policy momentum.
-          The Push asks: <i>which forces, visible in the data today, are propelling the ecosystem forward?</i></div>
+      <div class="fw-q">
+        <div class="fw-qh"><span class="fw-n">Q2</span><div><div class="fw-t">What if?</div><div class="fw-s">Explore alternative futures through creative imagination, scenario development and implications analysis.</div></div></div>
+        <div class="fw-moves">
+          <div class="ov-move"><div class="ov-n">04</div><div class="ov-h">Imagine</div><div class="ov-t">Build, edit and download scenario sets in <b>Scenarios</b> — 2×2 matrix, Change Progression, Houston archetypes or Causal Layered Analysis — from the signals and readings in the scan.</div></div>
+        </div>
       </div>
-      <div class="card">
-        <div class="hcol-h c-d3">Pull of the Future <span>What calls us</span></div>
-        <div class="hcol-t">Emerging issues, weak signals and images of the future with the potential to shape or
-          reshape what comes next — new aspirations, technologies at the edge, alternative models of learning.
-          The Pull asks: <i>which futures are calling to us, and how strongly?</i></div>
+      <div class="fw-q">
+        <div class="fw-qh"><span class="fw-n">Q3</span><div><div class="fw-t">What now?</div><div class="fw-s">Translate foresight insights into actionable strategies, decisions and monitoring.</div></div></div>
+        <div class="fw-moves">
+          <div class="ov-move"><div class="ov-n">05</div><div class="ov-h">Decide</div><div class="ov-t"><b>FF Intelligence</b> cross-references everything with KHDA's 2026–27 priorities, the four shifts and the core scenario set — a wind-tunnel posture for every priority.</div></div>
+        </div>
       </div>
     </div>
 
-    <div class="sec">From v1.0 to v2.0 · Drivers, Uncertainties, Narratives</div>
-    <div class="grid2">
-      <div class="card">
-        <div class="hcol-h">Triangle v1.0 <span>Classic framing · Radar tab</span></div>
-        <div class="hcol-t">Each signal receives a full three-corner analysis, and the <b>scanner sets the balance</b> across
-          Weight, Push, and Pull — signals rarely sit firmly in one corner. The Triangle v1.0 tab places each signal
-          by that balance: firmly toward one force, or between them, with an even mix at the centre.</div>
-      </div>
-      <div class="card">
-        <div class="hcol-h">Triangle v2.0 <span>Interpretive framing · Triangle tab</span></div>
-        <div class="hcol-t">The second pass is a <b>sensemaking layer</b>, not a filter: <b class="c-d1">Drivers</b> (forces
-          reliably shaping change), <b class="c-d2">Uncertainties</b> (critical hinges that could break multiple
-          ways), and <b class="c-d3">Narratives</b> (the stories in circulation) are synthesised by AI across the
-          WHOLE v1.0 scan — each a named, aggregate reading citing its contributing signals, plotted from the
-          centre by how strongly the scan characterises it, together with a short reading of how the three forces
-          are acting on each other.</div>
-      </div>
+    <div class="sec">The tabs · what each one is for <span class="sec-note">click a card to open it</span></div>
+    <div class="ov-grid">
+      <div class="ov-card" data-go="learn"><div class="ov-k">Learn</div><div class="ov-ch">Modules &amp; glossary</div>
+        <div class="ov-ct">Short click-through modules on how we think about the future — starting with <i>Futures Fallacies</i> — each with a quick self-check and a downloadable podcast. A glossary of every term used on the platform.</div><div class="ov-who">Open to everyone · 15–25 min per module</div></div>
+      <div class="ov-card" data-go="input"><div class="ov-k">Signal Input</div><div class="ov-ch">Contribute a signal</div>
+        <div class="ov-ct">Paste a link, upload a document or image, or describe something you observed. AI drafts the summary, STIRDEEPER category, Futures Triangle reading, implications and sectors; you review, edit and submit. The <b>Signal library</b> and the STIRDEEPER scanning frame live here too.</div><div class="ov-who">Open to everyone · 5 min per signal</div></div>
+      <div class="ov-card" data-go="briefs"><div class="ov-k">Risk &amp; Foresight</div><div class="ov-ch">Daily mini-briefs</div>
+        <div class="ov-ct">The daily mini-brief (every morning, Gulf time) on the regional situation and its implications for Dubai schools, synced from its Drive folder. Read, download, paste a brief in, or scan a brief for signals.</div><div class="ov-who">Open to everyone</div></div>
+      <div class="ov-card" data-go="scan"><div class="ov-k">AI Scan</div><div class="ov-ch">Search the horizon</div>
+        <div class="ov-ct">Claude searches the web for candidate signals in the STIRDEEPER categories you pick, over a time window you set, with a strong/weak mix you choose. Review the candidates and send the good ones to Signal Input — nothing enters the library unreviewed.</div><div class="ov-who">Open to everyone · ~1 min per category</div></div>
+      <div class="ov-card" data-go="radar"><div class="ov-k">Triangle v1.0</div><div class="ov-ch">Every signal, placed</div>
+        <div class="ov-ct">The classic Futures Triangle: each signal plotted by the scanner's balance across Weight of the Past, Push of the Present and Pull of the Future. Filter by STIRDEEPER; click a signal for its full analysis. Has its own discussion board.</div><div class="ov-who">Open to everyone</div></div>
+      <div class="ov-card" data-go="triangle2"><div class="ov-k">Triangle v2.0 &amp; Sectors</div><div class="ov-ch">Sensemaking across the scan</div>
+        <div class="ov-ct">The interpretive layer: AI reads the whole scan as named Drivers, Uncertainties and Narratives, each citing its signals, with clusters and a sector-by-sector reading for nurseries, schools, higher education and vocational training. Has its own discussion board.</div><div class="ov-who">Open to everyone</div></div>
+      <div class="ov-card" data-go="scenarios"><div class="ov-k">Scenarios</div><div class="ov-ch">Alternative futures</div>
+        <div class="ov-ct">Choose a method, pick your sources from the scan, generate a scenario set, then make it yours — edit, save for everyone, download. Four methods: 2×2 matrix, Change Progression, Houston archetypes, Causal Layered Analysis.</div><div class="ov-who">Open to everyone · ~3 min to generate</div></div>
+      <div class="ov-card" data-go="intel"><div class="ov-k">FF Intelligence</div><div class="ov-ch">Priorities under pressure</div>
+        <div class="ov-ct">A generated intelligence pass that cross-references signals, v2.0 readings, scenario sets and briefs with KHDA's 2026–27 priorities, the four shifts and the core scenario set — with a wind-tunnel posture (accelerate / maintain / recalibrate) for every priority under The New Normal.</div><div class="ov-who">Open to everyone</div></div>
     </div>
-
-    <div class="sec">Scanning frame · STIRDEEPER</div>
-    <div class="card">
-      <div class="hcol-t" style="margin-bottom:10px">To keep the scan broad, every signal is tagged with one primary
-        STIRDEEPER category. A healthy scan shows movement across most of them; empty categories are a prompt to go
-        looking.</div>
-      <div class="stir-row" id="stir-chips"></div>
-    </div>
-
-    <div class="meth-note"><b>A note on method.</b> The Futures Triangle (Inayatullah) maps the plausible future as the
-      resolution of three competing forces. In the KHDA Future Foresight approach it is used as a shared, fast,
-      repeatable first read on any signal — not as a final verdict. Designations are provisional; the value is in the
-      conversation the triangle provokes, and in watching how the balance of Weight, Push and Pull shifts across the
-      scan over time. Submitted signals are stored in a shared Google Sheet database, so everyone sees the same living
-      library — use <b>↻ Refresh</b> (top right) to pull in your colleagues' latest submissions, and Export CSV / JSON
-      for offline copies.</div>
 
     <div class="footer">
-      <div>KHDA Future Foresight · Signals Scanning Platform · Draft v0.1 · Signals are provisional analyst judgements, not official KHDA positions.</div>
-      <div class="chip m">Internal working draft</div>
+      <div>KHDA Future Foresight · Signals Scanning Platform · v0.8 · Signals, scenarios and intelligence passes are provisional analyst judgements, not official KHDA positions.</div>
+      <div class="chip m">Internal working platform</div>
     </div>
   </div>
+</div>
+
+<!-- ══════════ TAB · LEARN (v0.8) ══════════ -->
+<div class="pane" id="pane-learn">
+  <div class="pg" id="learn-home">
+    <div class="ln-hero">
+      <div class="hero-k">KHDA Future Foresight · Learn</div>
+      <div class="hero-h">Short, clickable modules on how we think about the future</div>
+      <div class="hero-s">Each module takes 15–25 minutes, works on its own, and ends with a quick self-check. Every module can also be turned
+        into a short podcast you can download and listen to on the way to work. The glossary below collects the terms used across the
+        KHDA Future Foresight Practitioner Guidance and this platform.</div>
+    </div>
+
+    <div class="sec">Modules <span class="sec-note" id="ln-mod-note"></span></div>
+    <div class="ln-grid" id="ln-modules"></div>
+
+    <div class="sec" id="glossary">Glossary <span class="sec-note">terms from the KHDA Future Foresight Practitioner Guidance (v2.0, May 2026) and the Learn modules</span>
+      <span class="sec-note" id="gl-count" style="margin-left:auto"></span></div>
+    <div class="gl-tools">
+      <input type="search" id="gl-q" placeholder="Search the glossary — e.g. weak signal, wind-tunneling, Push of the Present…">
+      <div id="gl-tags" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+    </div>
+    <div class="gl-grid" id="gl-grid"></div>
+  </div>
+
+  <div class="pg" id="learn-player" style="display:none"></div>
 </div>
 
 <!-- ══════════ TAB 2 · SIGNAL INPUT ══════════ -->
@@ -731,6 +870,18 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
         </div>
       </div>
     </div>
+
+    <div class="sec" style="margin-top:26px">Scanning frame · STIRDEEPER</div>
+    <div class="card">
+      <div class="hcol-t" style="margin-bottom:10px">To keep the scan broad, every signal is tagged with one primary
+        STIRDEEPER category. A healthy scan shows movement across most of them; empty categories are a prompt to go
+        looking.</div>
+      <div class="stir-row" id="stir-chips"></div>
+    </div>
+
+    <div class="sec">Signal library <span class="sec-note" id="lib-note"></span>
+      <button class="btn sm" id="btn-lib-export" style="margin-left:auto">Export CSV</button></div>
+    <div class="card" id="sig-library" style="padding:8px 18px"></div>
   </div>
 </div>
 
@@ -738,7 +889,7 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
 <div class="pane" id="pane-briefs">
   <div class="pg">
     <div class="sec" style="margin-top:2px">Risk &amp; Foresight Mini-Briefs
-      <span class="sec-note">the Mon/Thu brief on the regional situation and its implications for Dubai schools — synced from the brief's Drive folder into the platform database</span>
+      <span class="sec-note">the daily mini-brief on the regional situation and its implications for Dubai schools — synced from the brief's Drive folder into the platform database</span>
       <span style="margin-left:auto;display:flex;gap:6px">
         <button class="btn sm" id="btn-br-paste">+ Paste a brief</button>
         <button class="btn sm primary" id="btn-br-sync">⟳ Sync from Drive</button></span></div>
@@ -825,26 +976,6 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
   </div>
 </div>
 
-<!-- ══════════ TAB · WHAT WE SEE ══════════ -->
-<div class="pane" id="pane-wesee">
-  <div class="pg">
-    <div class="sec" style="margin-top:2px">Discussion
-      <span class="sec-note">a shared board — post ideas, reflections, impacts and implications sparked by the signals</span></div>
-    <div class="card" style="margin-bottom:14px">
-      <div class="board-form">
-        <input type="text" id="note-author" placeholder="Your name">
-        <select id="note-cat">
-          <option>Idea</option><option>Reflection</option><option>Implication</option><option>Question</option>
-        </select>
-        <textarea id="note-text" placeholder="What are you seeing? Post a thought, a connection between signals, a possible impact…"></textarea>
-        <button class="btn primary" id="btn-note-post">Post</button>
-      </div>
-      <div class="hint" style="font-size:10.5px;color:var(--tx3)">Same rules as signals: external, non-sensitive content only. Notes are shared with everyone and stored in the team database.</div>
-    </div>
-    <div class="board" id="board"></div>
-  </div>
-</div>
-
 <!-- ══════════ TAB 3 · RADAR (TRIANGLE v1.0) ══════════ -->
 <div class="pane" id="pane-radar">
   <div class="pg">
@@ -858,6 +989,72 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
       </div>
       <div class="detail"><div class="card" id="radar-detail"><div class="det-empty">Select a signal on the triangle to read its full Futures Triangle analysis.</div></div></div>
     </div>
+
+    <div class="sec">The method underneath · the Futures Triangle</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="hcol-h c-d1">Weight of the Past <span>What holds us</span></div>
+        <div class="hcol-t">The obstacles, barriers and deep structures that resist change — legacy regulation, inherited
+          models of schooling, established interests — together with the valuable elements of heritage, identity and
+          practice that can and must be carried forward. The Weight asks: <i>what history are we carrying, and which
+          parts of it still serve learners?</i></div>
+      </div>
+      <div class="card">
+        <div class="hcol-h c-d2">Push of the Present <span>What drives us</span></div>
+        <div class="hcol-t">Well-evidenced trends and quantifiable drivers already creating "buzz" in how people think,
+          feel and speak about the future — demographics, technology adoption, investment flows, policy momentum.
+          The Push asks: <i>which forces, visible in the data today, are propelling the ecosystem forward?</i></div>
+      </div>
+      <div class="card">
+        <div class="hcol-h c-d3">Pull of the Future <span>What calls us</span></div>
+        <div class="hcol-t">Emerging issues, weak signals and images of the future with the potential to shape or
+          reshape what comes next — new aspirations, technologies at the edge, alternative models of learning.
+          The Pull asks: <i>which futures are calling to us, and how strongly?</i></div>
+      </div>
+    </div>
+
+    <div class="meth-note"><b>A note on method.</b> The Futures Triangle (Inayatullah) maps the plausible future as the
+      resolution of three competing forces. In the KHDA Future Foresight approach it is used as a shared, fast,
+      repeatable first read on any signal — not as a final verdict. Designations are provisional; the value is in the
+      conversation the triangle provokes, and in watching how the balance of Weight, Push and Pull shifts across the
+      scan over time. Everything you submit — signals, notes, scenario sets — is stored in a shared database, so everyone
+      sees the same living platform. Use <b>↻ Refresh</b> (top right) to pull in your colleagues' latest work, and Export
+      CSV / JSON in Settings for offline copies.</div>
+
+    <div class="sec">From v1.0 to v2.0 · Drivers, Uncertainties, Narratives</div>
+    <div class="grid2">
+      <div class="card">
+        <div class="hcol-h">Triangle v1.0 <span>Classic framing · this tab</span></div>
+        <div class="hcol-t">Each signal receives a full three-corner analysis, and the <b>scanner sets the balance</b> across
+          Weight, Push, and Pull — signals rarely sit firmly in one corner. The Triangle v1.0 tab places each signal
+          by that balance: firmly toward one force, or between them, with an even mix at the centre.</div>
+      </div>
+      <div class="card">
+        <div class="hcol-h">Triangle v2.0 <span>Interpretive framing · Triangle v2.0 &amp; Sectors tab</span></div>
+        <div class="hcol-t">The second pass is a <b>sensemaking layer</b>, not a filter: <b class="c-d1">Drivers</b> (forces
+          reliably shaping change), <b class="c-d2">Uncertainties</b> (critical hinges that could break multiple
+          ways), and <b class="c-d3">Narratives</b> (the stories in circulation) are synthesised by AI across the
+          WHOLE v1.0 scan — each a named, aggregate reading citing its contributing signals, plotted from the
+          centre by how strongly the scan characterises it, together with a short reading of how the three forces
+          are acting on each other.</div>
+      </div>
+    </div>
+
+    <div class="sec" id="disc-v1">Discussion · Triangle v1.0
+      <span class="sec-note">a shared board for this view — ideas, reflections, impacts and implications sparked by the signals and where they sit</span></div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="board-form">
+        <input type="text" class="note-author" data-space="v1" placeholder="Your name">
+        <select class="note-cat" data-space="v1">
+          <option>Idea</option><option>Reflection</option><option>Implication</option><option>Question</option>
+        </select>
+        <textarea class="note-text" data-space="v1" placeholder="What are you seeing here? Post a thought, a connection between signals, a possible impact…"></textarea>
+        <button class="btn primary note-post" data-space="v1">Post</button>
+      </div>
+      <div class="hint" style="font-size:10.5px;color:var(--tx3)">Same rules as signals: external, non-sensitive content only. Notes are shared with everyone and stored in the team database.</div>
+    </div>
+    <div class="board" id="board-v1"></div>
+
   </div>
 </div>
 
@@ -884,6 +1081,21 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
 
     <div class="sec">Sector-specific analysis · Dubai's learner-centric ecosystem</div>
     <div class="sector-cards" id="sector-cards"></div>
+
+    <div class="sec" id="disc-v2">Discussion · Triangle v2.0 &amp; Sectors
+      <span class="sec-note">a shared board for this view — reactions to the Drivers, Uncertainties, Narratives and the sector readings</span></div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="board-form">
+        <input type="text" class="note-author" data-space="v2" placeholder="Your name">
+        <select class="note-cat" data-space="v2">
+          <option>Idea</option><option>Reflection</option><option>Implication</option><option>Question</option>
+        </select>
+        <textarea class="note-text" data-space="v2" placeholder="What are you seeing here? Post a thought, a connection between signals, a possible impact…"></textarea>
+        <button class="btn primary note-post" data-space="v2">Post</button>
+      </div>
+      <div class="hint" style="font-size:10.5px;color:var(--tx3)">Same rules as signals: external, non-sensitive content only. Notes are shared with everyone and stored in the team database.</div>
+    </div>
+    <div class="board" id="board-v2"></div>
 
     <div class="footer">
       <div>The sensemaking layer is an AI synthesis of the team's v1.0 analyses — regenerate it as the library grows, and treat it as a conversation starter, not a verdict.</div>
@@ -1100,7 +1312,7 @@ async function fetchSignals(announce){
       const active = document.querySelector('.pane.on');
       if(active && active.id==='pane-radar') renderRadar();
       if(active && active.id==='pane-triangle2') renderTriangle();
-      if(active && active.id==='pane-wesee') renderBoard();
+      if(active && (active.id==='pane-radar' || active.id==='pane-triangle2')) renderBoard();
       if(active && active.id==='pane-scenarios') renderScenSources();
       if(active && active.id==='pane-briefs') renderBriefs();
       if(active && active.id==='pane-scan') renderScanSetup();
@@ -1230,18 +1442,20 @@ async function buildContentBlocks(src){
 }
 
 /* ═════════════════════ TAB SWITCHING ═════════════════════ */
-document.querySelectorAll('.tb-tab').forEach(b=>b.addEventListener('click', ()=>{
-  document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x===b));
-  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+b.dataset.tab));
-  if(b.dataset.tab==='radar'){ renderRadar(); fetchSignals(false); }
-  if(b.dataset.tab==='triangle2'){ renderTriangle(); fetchSignals(false); }
-  if(b.dataset.tab==='wesee'){ renderBoard(); fetchSignals(false); }
-  if(b.dataset.tab==='scenarios'){ renderScenarios(); fetchSignals(false); }
-  if(b.dataset.tab==='briefs'){ renderBriefs(); fetchSignals(false); }
-  if(b.dataset.tab==='scan'){ renderScanSetup(); renderScanProgress(); renderScanResults(); }
-  if(b.dataset.tab==='intel'){ renderIntel(); if(!scSaved.length) scLoadSaved().then(renderIntel); fetchSignals(false); }
-  if(b.dataset.tab==='overview') renderStats();
-}));
+function openTab(tab){
+  document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab===tab));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+tab));
+  if(tab==='radar'){ renderRadar(); renderBoard(); fetchSignals(false); }
+  if(tab==='triangle2'){ renderTriangle(); renderBoard(); fetchSignals(false); }
+  if(tab==='scenarios'){ renderScenarios(); fetchSignals(false); }
+  if(tab==='briefs'){ renderBriefs(); fetchSignals(false); }
+  if(tab==='scan'){ renderScanSetup(); renderScanProgress(); renderScanResults(); }
+  if(tab==='intel'){ renderIntel(); if(!scSaved.length) scLoadSaved().then(renderIntel); fetchSignals(false); }
+  if(tab==='overview' || tab==='input') renderStats();
+  if(tab==='learn') renderLearn();
+}
+document.querySelectorAll('.ov-card').forEach(c=>c.addEventListener('click', ()=>openTab(c.dataset.go)));
+document.querySelectorAll('.tb-tab').forEach(b=>b.addEventListener('click', ()=>openTab(b.dataset.tab)));
 
 /* ═════════════════════ TAB 1 RENDER ═════════════════════ */
 function renderStats(){
@@ -1264,7 +1478,7 @@ function renderStats(){
       + '<span class="chip">'+esc(s.stir)+'</span>'
       + '<span class="librow-d">'+esc(s.date||'')+(s.analyst? ' · '+esc(s.analyst):'')+'</span></div>'
       + '</div>';
-  }).join('') : '<div class="det-empty">No signals yet — be the first to contribute via the Signal Input tab.</div>';
+  }).join('') : '<div class="det-empty">No signals yet — be the first to contribute using the form above.</div>';
 }
 function openLib(id){
   const s = signals.find(x=>x.id===id); if(!s) return;
@@ -1858,42 +2072,48 @@ function focusSignal(id){
   document.querySelector('.detail').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
-/* ═════════════════════ WHAT WE SEE · WHITEBOARD ═════════════════════ */
+/* ═════════════════════ DISCUSSION · one board per Triangle tab (v0.8) ═════════════════════ */
 const NOTE_CAT_COLOR = {'Idea':C.d3, 'Reflection':C.d2, 'Implication':C.d1, 'Question':C.d4};
 const PASTELS = ['#FFF6BF','#FFE0EA','#D9EDFF','#DCF7E3','#EFE4FF','#FFE8D2','#E4F7F5','#F4EFDD'];
+const NOTE_SPACES = ['v1','v2'];          // v1 = Triangle v1.0 tab · v2 = Triangle v2.0 & Sectors tab; notes without a space (pre-v0.8) show under v1
 function noteColor(id){
   let h=0; const str=String(id||'');
   for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))>>>0;
   return PASTELS[h % PASTELS.length];
 }
+function noteSpace(n){ return NOTE_SPACES.includes(n.space) ? n.space : 'v1'; }
 function renderBoard(){
-  const board = document.getElementById('board');
-  const author = document.getElementById('note-author');
-  if(!author.value && settings.analyst) author.value = settings.analyst;
-  const sorted = notes.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  board.innerHTML = sorted.length ? sorted.map(n=>{
-    const c = NOTE_CAT_COLOR[n.category] || 'var(--tx3)';
-    return '<div class="note-card" style="background-color:'+noteColor(n.id)+'">'
-      + '<button class="nc-del" title="Delete note" onclick="deleteNote(\''+esc(n.id)+'\')">×</button>'
-      + '<div class="nc-text">'+esc(n.text)+'</div>'
-      + '<div class="nc-meta"><span class="chip" style="color:'+c+'">'+esc(n.category||'Note')+'</span>'
-      + esc(n.author||'Anonymous')+' · '+esc(String(n.date||'').slice(0,10))+'</div>'
-      + '</div>';
-  }).join('') : '<div class="det-empty">Nothing here yet — post the first thought! What patterns, impacts, or implications do you see in the signals?</div>';
+  NOTE_SPACES.forEach(space=>{
+    const board = document.getElementById('board-'+space); if(!board) return;
+    const author = document.querySelector('.note-author[data-space="'+space+'"]');
+    if(author && !author.value && settings.analyst) author.value = settings.analyst;
+    const sorted = notes.filter(n=>noteSpace(n)===space).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+    board.innerHTML = sorted.length ? sorted.map(n=>{
+      const c = NOTE_CAT_COLOR[n.category] || 'var(--tx3)';
+      return '<div class="note-card" style="background-color:'+noteColor(n.id)+'">'
+        + '<button class="nc-del" title="Delete note" onclick="deleteNote(\''+esc(n.id)+'\')">×</button>'
+        + '<div class="nc-text">'+esc(n.text)+'</div>'
+        + '<div class="nc-meta"><span class="chip" style="color:'+c+'">'+esc(n.category||'Note')+'</span>'
+        + esc(n.author||'Anonymous')+' · '+esc(String(n.date||'').slice(0,10))+'</div>'
+        + '</div>';
+    }).join('') : '<div class="det-empty">Nothing here yet — post the first thought! What patterns, impacts, or implications do you see in this view?</div>';
+  });
 }
-document.getElementById('btn-note-post').addEventListener('click', ()=>{
-  const text = document.getElementById('note-text').value.trim();
+document.querySelectorAll('.note-post').forEach(btn=>btn.addEventListener('click', ()=>{
+  const space = btn.dataset.space;
+  const q = sel => document.querySelector(sel+'[data-space="'+space+'"]');
+  const text = q('.note-text').value.trim();
   if(!text){ toast('Write something first.'); return; }
   const note = {
     id: uid().replace('s_','n_'),
     date: new Date().toISOString().slice(0,10),
-    author: document.getElementById('note-author').value.trim() || 'Anonymous',
-    category: document.getElementById('note-cat').value,
-    text
+    author: q('.note-author').value.trim() || 'Anonymous',
+    category: q('.note-cat').value,
+    text, space
   };
   settings.analyst = note.author!=='Anonymous' ? note.author : settings.analyst; saveSettings();
   notes.unshift(note); renderBoard();
-  document.getElementById('note-text').value='';
+  q('.note-text').value='';
   if(backendUrl()){
     api({action:'note_submit', note})
       .then(()=>toast('Posted to the shared board.'))
@@ -1901,7 +2121,7 @@ document.getElementById('btn-note-post').addEventListener('click', ()=>{
   } else {
     toast('Posted locally (preview mode — no shared database configured).');
   }
-});
+}));
 function deleteNote(id){
   if(backendUrl()) api({action:'note_delete', id}).catch(err=>toast('Warning — not deleted from the shared board: '+err.message));
   notes = notes.filter(n=>n.id!==id); renderBoard();
@@ -3283,6 +3503,410 @@ renderStats();
 setStep(1);
 fetchSignals(false);
 setInterval(()=>fetchSignals(false), 120000);   // pick up teammates' submissions every 2 min
+
+/* ═════════════════════ v0.8 · LEARN · MODULE CONTENT ═════════════════════ */
+/* Module 1 — Futures Fallacies. Source: Ivana Milojević (2021), "Futures Fallacies: What They Are and What We Can Do
+   About Them", Journal of Futures Studies 25(4), 1–16, DOI 10.6531/JFS.202106_25(4).0001. Definitions follow the
+   article's summary tables; examples and antidotes are from the article text. KHDA prompts are ours. */
+const FALLACIES = [
+  {id:'linear', n:1, name:'The linear projection fallacy', who:'Dorr, 2017',
+   def:'The error of presuming that future change will be a simple and steady extension of past trends.',
+   why:'It is comfortable and easy to communicate. Most disciplines envision futures with only minor changes compared with the present moment, so a straight line through the data looks like rigour.',
+   cost:'Accelerating or discontinuous change is missed entirely. Dorr argues that most professional, academic and scientific disciplines hold unrealistic views of the future beyond a 15–20-year timeframe because they fail to account for the full implications of accelerating technological change.',
+   eg:'A "next 50 years" vision that is really the present with slightly better gadgets — the same institutions, the same relationships, the same pace — while technological, social and ecological change compound in the background.',
+   anti:['FutureS — work with plural, alternative futures rather than one trajectory','Emerging issues analysis — look for the early, peripheral signals that break the line','"Black swan" discussion (Taleb) — rehearse the improbable, high-impact event'],
+   khda:'Which projections about learning in Dubai — enrolment, school places, teacher supply, fees — assume the next five years will look like the last five? What would break the line?',
+   plat:'The weak signals in the Signal library are precisely the evidence that trends do not extend in straight lines — try filtering the library for weak signals in one STIRDEEPER category.'},
+  {id:'ceteris', n:2, name:'The ceteris paribus fallacy', who:'Dorr, 2017',
+   def:'The error of considering only one aspect of change at a time — one technological, social, economic, political or ecological change — while holding "all else equal".',
+   why:'Isolating one variable makes analysis tractable and arguments clean. It is how most models, business cases and policy papers are built.',
+   cost:'Changes interact. The second- and third-order consequences — the ones that actually reshape a system — are never seen, so strategies are designed for a world that will not exist.',
+   eg:'Modelling what AI tutoring does to learning outcomes while assuming teacher supply, school fees, parent expectations and the regulator\'s own capacity all stay exactly where they are today.',
+   anti:['The futures wheel — trace first, second and third-order consequences outward from one change','Cross-impact thinking — ask what else moves when this moves'],
+   khda:'When one thing changes in Dubai\'s education ecosystem — a new technology in classrooms, a funding shift, a change in family mobility — what else moves with it? Which of those interactions do we usually leave out?',
+   plat:'The Guidebook\'s Futures Wheel (Section 2C) is the antidote in practice; the Scenarios tab lets you build consequence chains from selected signals.'},
+  {id:'arrival', n:3, name:'The arrival fallacy', who:'Dorr, 2017',
+   def:'The error of envisioning possible futures as static objects — a destination or a goal — rather than as snapshots of an inherently dynamic process, an ongoing procession of changes.',
+   why:'Targets and end-states are motivating and measurable. "By 2033 we will have…" is how strategy is written and reported.',
+   cost:'The future "arrives" and keeps moving. Plans built for a frozen end-state are brittle the moment the date passes — or the moment conditions shift before it.',
+   eg:'Treating a vision year as a finish line, with nothing imagined for the day after, rather than as one frame in a film that continues to run.',
+   anti:['Meimei Song\'s time machine — move through several moments in a future, not one','Historical change examples — show how previous "arrivals" kept changing afterwards'],
+   khda:'Is a 2033 education vision a destination the ecosystem reaches, or one snapshot of a system that keeps changing after 2033? What is the 2034 question?',
+   plat:'Scenario sets on the platform carry a horizon date — reading them as a moving picture (triggers → signposts → effects, as in the Guidebook) rather than an end-state is the point.'},
+  {id:'planning', n:4, name:'The planning fallacy', who:'Kahneman & Tversky, 1977',
+   def:'The error of over-promising due to an "optimistic bias in prediction".',
+   why:'It generates action. Ambitious estimates win approval, mobilise people and feel like leadership. Researchers find the optimistic bias increases with temporal distance — and that power makes it worse: those typically in charge of planning are the most at risk.',
+   cost:'Financial, psychological, social and temporal. Governments fall for "overpromising"; families and teams are strained by missed deadlines; overly ambitious timescales put employees under pressure and induce stress and overtime.',
+   eg:'The Sydney Opera House: original cost estimate $7 million, final cost $102 million; expected to take four years, it took fourteen. Everyone "knows" that a renovation costs twice as much and takes three times longer — but only in hindsight, and only about other people\'s projects.',
+   anti:['Inclusion of the less powerful — participatory futures; change who is in the room when timelines are set','Take the "outside view" — use distributional information from similar ventures (Kahneman)','Make salient the consequences of failed predictions; reduce the desirability of the promised outcome','The occasional healthy dose of pessimism'],
+   khda:'When a timeline is set for a new school, programme or reform in Dubai, who in the room has the least power — and have they been asked how long it will really take? What did comparable projects elsewhere actually cost?',
+   plat:'Wind-tunneling (Guidebook Part 4) asks the "process" question for every priority: can this be implemented under each scenario\'s conditions? It is a structured outside view.'},
+  {id:'prediction', n:5, name:'The prediction fallacy', who:'Milojević, 2021',
+   def:'The error of believing it is possible to predict the future.',
+   why:'Certainty. Decision-makers want a number; futurists are subtly or not so subtly pressured to present findings "in prophetic perfect tense". Even a 99% probability is read as 100%.',
+   cost:'Cynicism towards futures work. Because most predictions fail, genuinely valid warnings are no longer heard — and the forecasting organisation can pay dearly too.',
+   eg:'In 2007 engineering group Arup was paid handsomely for traffic forecasts on Brisbane\'s Airport Link. The forecast — 194,000 vehicles a day — was some 75% off the mark: actual tolled traffic was around 50,000. BrisConnections went into receivership in 2013 and a $2.2 billion lawsuit brought Arup "to the brink of bankruptcy".',
+   anti:['FutureS and alternatives — outline the more viable futures, especially those that challenge the dominant framework','Critical futures thinking — question the assumptions behind "given" futures and implicit prophecies','A clear disclaimer whenever you are pressured to provide predictive findings'],
+   khda:'When a forecast about Dubai\'s learners or schools is quoted in a meeting, is it treated as one alternative among several — or has it quietly become a fact?',
+   plat:'Nothing on this platform is a prediction: signals are evidence, scenarios are alternatives, and the Intelligence pass reads priorities against several futures at once.'},
+  {id:'agency', n:6, name:'The fallacy of overinflated agency', who:'Milojević, 2020b / Bale, 2007',
+   def:'The error of not being able to separate conspiratorial politics — real-world covert and clandestine activities — from conspiratorial ideation such as conspiracy theories.',
+   why:'It relegates and reaffirms responsibility at the same time: "they" control the future, and by exposing "them" I can control it too. The fallacy intensifies during impactful societal crises — fires, floods, wars, rapid social change.',
+   cost:'Scapegoating and disempowerment. Belief in one conspiracy theory makes belief in the next more likely, including mutually incompatible ones.',
+   eg:'The belief that our collective future is created by an individual or a small secret group. Real covert activity exists — but, as Karl Popper argued, a conspiracy never, or hardly ever, turns out the way it was intended, because "nothing ever comes off exactly as intended". The future is partly history and structure, partly chance, innovation and human choice.',
+   anti:['Promote analytic thinking and rational argument','Reduce fear — instil a sense of security, control, hope and empowerment','Personal and local futures; work within your zone of influence','Visioning desired futures and backcasting — "own" your preferred future'],
+   khda:'Which single actor do we tend to credit — or blame — for the direction of education in Dubai? What would a map of competing interests, chance events and structural forces show instead?',
+   plat:'The Futures Triangle on this platform is deliberately a map of forces, not of actors: weights, pushes and pulls that no single party controls.'},
+  {id:'negation', n:7, name:'The future negation fallacy', who:'Milojević, 2021',
+   def:'The error of denying the existence of the future because "there is only now / the present moment".',
+   why:'Present bias and a preference for immediate gratification. In economics it takes a more insidious form — future discounting — where values in the far future have present values "close to nothing".',
+   cost:'"Shock" when the future turns into the present. What is spatially and temporally "out there" becomes very hard to deal with once it is lived experience in the here and now.',
+   eg:'"The past is history, the future is mystery, today is a gift…" — the meme recommends living only in the present. Yet brain research shows the same neural systems that recall the past are critical for imagining the future: people who lose one lose the other, and with it the capacity to plan and solve problems in the present.',
+   anti:['The narrative of prevention being better than cure','Connect "me now" and "me in the future" — future-self visualisations, legacy, later life stages','Intergenerational connectivity and responsibility','Embodied, experiential futures — futures labs and games'],
+   khda:'Which future costs for learning in Dubai — climate and heat, operator fragility, educator attrition, infrastructure strain — are being discounted in today\'s decisions because they still feel "out there"?',
+   plat:'The Guidebook\'s Set G watchlist exists so that exogenous risks are tracked before they turn into the present. The Risk & Foresight briefs do the same for the regional situation.'},
+  {id:'time', n:8, name:'The time imbalance fallacy', who:'Zimbardo & Boyd, 1999 / Milojević, 2021',
+   def:'The error of an unconscious cognitive response style — an internal time perspective — favouring either the past, the present or the future, rather than using the tenses as appropriate.',
+   why:'Three variants, three pay-offs. Back to the past: certainty and simplicity. Present-centredness: pleasure, living in the moment. Overinflated futures: escapism. Each perspective has benefits; the fallacy is the imbalance.',
+   cost:'Inability to respond adequately to change, and inability to use different time perspectives as time and place require. Declinism — the belief that things are irreversibly getting worse — often rides along with the back-to-the-past variant.',
+   eg:'Australia, December 2019: "No one could have envisaged what has transpired this week," said the Acting Prime Minister as fires raged — a month after dismissing warnings about the fire season, and after years of fire chiefs who clearly did see it coming. Present-centred thinking is "shocked" when causes produce their logical consequences.',
+   anti:['Futures literacy — the ability to envision futures significantly different from the present','A balanced time perspective — make the preferences conscious and use each as appropriate','Three Horizons — hold the declining, the emerging and the transitional in one frame'],
+   khda:'What is the default stance in our conversations about education in Dubai: "back to how it was", "manage today", or "everything is about to change"? Which signals would challenge that stance?',
+   plat:'The Polak Game in the Guidebook (Section 1A) surfaces exactly these default stances — optimism/pessimism and influence/essence — before any scenario work begins.'},
+  {id:'attention', n:9, name:'The fallacy of present-attention', who:'Dator / Cialdini / Kahneman',
+   def:'The error of ignoring or minimising phenomena that exist but which cannot be remembered or retrieved with ease in the present moment.',
+   why:'Ease of retrieval. We assess the importance of issues by how easily they come to mind, and the media — traditional and social — is remarkably good at telling us what to think about.',
+   cost:'A narrow focus on the latest newsworthy issue. Whatever is not being talked about simply fades from consciousness when thinking about both the present and the future — which is also why our imaginations of the future are, by and large, not very imaginative.',
+   eg:'Jim Dator asked students on day one to describe a day in their life 25–30 years ahead. Images of the future tracked the news: a bus strike in the present produced traffic problems in the future — but only in the year of the strike. Nuclear risks have grown since the 1980s while discussion of them has followed the reverse curve, except after an incident such as Fukushima.',
+   anti:['Consciously pursue futures issues framing — put concentrated effort into thinking about the future','Emerging issues and "black swan" awareness — or at least acknowledge such events may change current trajectories'],
+   khda:'What is not in this week\'s news about education — and therefore not in this week\'s thinking? Which STIRDEEPER categories in the Signal library are thin, and is that because nothing is happening there?',
+   plat:'The AI Scan runs per STIRDEEPER category so that quiet categories still get looked at; empty categories in the Triangle v1.0 filter are a present-attention warning light.'},
+  {id:'exemption', n:10, name:'The fallacy of future personal exemption', who:'Dator / Ariely',
+   def:'The error of being overly optimistic about one\'s own future despite a realistic or even dystopian take on our collective futures.',
+   why:'It protects us from difficult and inconvenient truths. We have a general tendency to fall in love with, and be overly optimistic about, anything to do with ourselves — the "Lake Wobegon effect", special pleading, positivity bias.',
+   cost:'Hard to sustain, and it can easily slip into denial.',
+   eg:'Dator\'s students: the image of one\'s self in the future is highly positive while the community will be wretched — "My community is going to hell, but I am the president of it." Or: "the ship is sinking, but they are the captains of it."',
+   anti:['Exposure — bring the collective future into direct contact with personal plans','Interconnectedness — trace how the collective outcome reaches me','Holism — one system, not "them" and "me"'],
+   khda:'Scenario work often ends with "the sector struggles, but we adapt". What would have to be true for that to hold for learners, schools and institutions in Dubai — and what would it look like if it did not?',
+   plat:'The Intelligence tab\'s wind-tunnel posture (accelerate / maintain / recalibrate) is a way of making the organisation\'s own exposure explicit, priority by priority.'}
+];
+
+const QUIZ = [
+  {q:'A ten-year forecast of school places extends the 2015–2025 growth curve as a straight line.', a:'linear',
+   fb:'Linear projection — the future as a steady extension of past trends. Emerging issues analysis and alternative futures are the antidote.'},
+  {q:'"No one could have seen this coming," says a leader — after warnings had been issued for years.', a:'time',
+   fb:'Time imbalance (present-centredness): a past–present orientation expects its own present to extend indefinitely, and is "shocked" when causes produce their logical consequences.'},
+  {q:'A new campus is budgeted at AED 40 million and 18 months. It opens three years later at roughly twice the cost.', a:'planning',
+   fb:'The planning fallacy — the optimistic bias in prediction, strongest among those with the power to set the timeline. Take the outside view.'},
+  {q:'The team models the effect of AI tutors on inspection outcomes while assuming teacher supply, fees and budgets stay unchanged.', a:'ceteris',
+   fb:'Ceteris paribus — one change at a time with all else held equal. A futures wheel would surface the interactions.'},
+  {q:'A workshop concludes that the sector faces a hard contraction — and every participant believes their own unit will be fine.', a:'exemption',
+   fb:'Future personal exemption — "my community is going to hell, but I am the president of it."'},
+  {q:'A 194,000-vehicles-a-day traffic forecast is written into the financing as a certainty.', a:'prediction',
+   fb:'The prediction fallacy — believing the future can be predicted. The real-world cost was a $2.2 billion lawsuit and a company in receivership.'},
+  {q:'"A small group behind closed doors is steering the whole education market."', a:'agency',
+   fb:'Overinflated agency — real covert activity exists, but no group controls the future; nothing ever comes off exactly as intended.'}
+];
+
+/* Steps are built from the data above: intro · ten fallacies · quick check · wrap-up */
+const MODULES = [
+  {id:'fallacies', title:'Futures Fallacies', k:'Module 01 · Thinking about the future', mins:'20–25 min', level:'Foundations',
+   blurb:'Ten ways our thinking about the future predictably goes wrong — from straight-line projections to "it won\'t happen to us" — and what futurists do about each. Based on Ivana Milojević\'s 2021 article in the Journal of Futures Studies.',
+   steps: [{id:'intro', label:'What is a futures fallacy?'}]
+     .concat(FALLACIES.map(f=>({id:f.id, label:f.name.replace(/^The /,'').replace(/ fallacy$/,'').replace(/^fallacy of /,'').replace(/^(.)/, c=>c.toUpperCase())})))
+     .concat([{id:'quiz', label:'Quick check'},{id:'wrap', label:'Antidotes & wrap-up'}])}
+];
+
+
+/* ═════════════════════ v0.8 · LEARN · GLOSSARY ═════════════════════ */
+/* Terms used on this platform — one entry per concept a visitor meets on the tabs. */
+const GL_TAGS = ['Signals','Triangle','Scenarios','Intelligence'];
+const GLOSSARY = [
+  // ── Signals (Overview · Signal Input · AI Scan · Risk & Foresight · Discussion)
+  {t:'Signal', g:'Signals', ref:'Signal Input', d:'Any piece of evidence that suggests the future may be different from the present — an article, a report, a policy move, an observation. Every signal on the platform is submitted by a person, analysed with AI, and edited by the person who found it.'},
+  {t:'Strong signal', g:'Signals', ref:'Overview · AI Scan', d:'A signal that is well-evidenced, easily perceptible and has a clear impact — typically a trend already visible in the data.'},
+  {t:'Weak signal', g:'Signals', ref:'Overview · AI Scan', d:'A signal with minimal evidence, originating from an uncommon source, with an as-yet unclear impact — an emerging issue at the margins. Whether a signal is strong or weak depends on context and perspective; both are valuable.'},
+  {t:'Horizon scanning', g:'Signals', ref:'Overview', d:'The disciplined, continuous practice of identifying, categorising and analysing signals of change — strong and weak — so that surprises become anticipated possibilities. The platform is KHDA\'s shared horizon-scanning repository for Dubai\'s learner-centric ecosystem.'},
+  {t:'Signal library', g:'Signals', ref:'Signal Input', d:'The living list of every submitted signal, newest first, shared by everyone through the platform database. Click a signal to open its full analysis; Export CSV gives an offline copy.'},
+  {t:'STIRDEEPER', g:'Signals', ref:'Signal Input · AI Scan', d:'The platform\'s scanning frame: Social, Technological, Industry, Resources, Demographic, Economic, Environmental, Political, Energy, Religion. Every signal carries one primary category; a healthy scan shows movement across most of them, and empty categories are a prompt to go looking.'},
+  {t:'AI + human analysis', g:'Signals', ref:'Signal Input', d:'The platform\'s working rule: you find the signal, AI drafts the analysis (summary, keywords, STIRDEEPER category, Futures Triangle reading, implications, sectors), and you edit it from your own experience before submitting. You own the analysis.'},
+  // ── Triangle (Triangle v1.0 · Triangle v2.0 & Sectors)
+  {t:'Futures Triangle', g:'Triangle', ref:'Overview · Triangle tabs', d:'Sohail Inayatullah\'s method for mapping the plausible future as the resolution of three competing forces — the Weight of the Past, the Push of the Present and the Pull of the Future. On this platform it is the shared, fast, repeatable first read on every signal, and the frame for sensemaking across the whole scan.'},
+  {t:'Weight of the Past', g:'Triangle', ref:'Triangle v1.0', d:'What holds us: the obstacles, barriers and deep structures that resist change — legacy regulation, inherited models of schooling, established interests — together with the heritage, identity and practice worth carrying forward.'},
+  {t:'Push of the Present', g:'Triangle', ref:'Triangle v1.0', d:'What drives us: well-evidenced trends and quantifiable drivers already creating "buzz" in how people think, feel and speak about the future — demographics, technology adoption, investment flows, policy momentum.'},
+  {t:'Pull of the Future', g:'Triangle', ref:'Triangle v1.0', d:'What calls us: emerging issues, weak signals and images of the future with the potential to shape or reshape what comes next — new aspirations, technologies at the edge, alternative models of learning.'},
+  {t:'Triangle v1.0', g:'Triangle', ref:'Triangle v1.0', d:'The classic framing. Each signal receives a full three-corner analysis and a primary designation (Weight, Push or Pull); the scanner sets the balance across the three forces, and the signal is plotted by that balance — firmly toward one corner or between them.'},
+  {t:'Triangle v2.0', g:'Triangle', ref:'Triangle v2.0 & Sectors', d:'The interpretive, sensemaking layer. Across the whole v1.0 scan, AI synthesises named, aggregate readings — Drivers, Uncertainties and Narratives — each citing its contributing signals and plotted from the centre by how strongly the scan characterises it, with a short reading of how the three forces act on each other.'},
+  {t:'Driver', g:'Triangle', ref:'Triangle v2.0 & Sectors', d:'A force reliably shaping change in the scan — the v2.0 reading most often derived from signals that push.'},
+  {t:'Uncertainty', g:'Triangle', ref:'Triangle v2.0 & Sectors', d:'A critical hinge that could break several ways — the v2.0 reading most often derived from signals that pull.'},
+  {t:'Narrative', g:'Triangle', ref:'Triangle v2.0 & Sectors', d:'A story in circulation about where things are heading — the v2.0 reading most often rooted in the weight of the past.'},
+  // ── Scenarios
+  {t:'Scenario set', g:'Scenarios', ref:'Scenarios', d:'A group of alternative futures generated from selected signals, v2.0 readings and your own framing, using one of the platform\'s four methods. Sets can be edited, saved for everyone, and downloaded.'},
+  {t:'2×2 Matrix', g:'Scenarios', ref:'Scenarios', d:'Two high-impact, high-uncertainty forces (critical uncertainties), each with two opposite poles, give four internally consistent scenarios — one per quadrant — plus the logic that links them.'},
+  {t:'Change Progression', g:'Scenarios', ref:'Scenarios', d:'Inayatullah and Milojević\'s method: four scenarios ordered by depth of change — no change, marginal change, adaptive change and radical change — read against the Futures Triangle.'},
+  {t:'Houston Archetypes', g:'Scenarios', ref:'Scenarios', d:'Four archetypal futures (Hines & Bishop\'s Framework Foresight, from Dator\'s four futures): Continuation, Collapse, Equilibrium (discipline) and Transformation, each shaped by the scan\'s drivers.'},
+  {t:'Causal Layered Analysis (CLA)', g:'Scenarios', ref:'Scenarios', d:'Inayatullah\'s layered method: a Dominant (preferred) future, the Disowned future it pushes away, and an Integrated future that reconciles the two — each told across four layers: litany, systemic causes, worldview and myth/metaphor.'},
+  {t:'KHDA core scenario set', g:'Scenarios', ref:'FF Intelligence', d:'The four scenarios of the July 2026 "A New Normal?" work: Slingshot (durable recovery), Three Steps Forward, Two Steps Back (bounded oscillation), The New Normal (the conflict that never concludes — the focal scenario), and The Road (structural contraction).'},
+  {t:'The New Normal', g:'Scenarios', ref:'FF Intelligence', d:'The focal scenario: the regional situation neither resolves nor escalates but settles into a protracted pattern — oscillation without resolution, a priced-in risk premium, episodic disruption, confidence in increments, regional divergence. The Intelligence pass reads every priority against it.'},
+  // ── Intelligence
+  {t:'Early-warning indicators', g:'Intelligence', ref:'FF Intelligence', d:'The five signposts of The New Normal — Duration, Risk-premium plateau, Narrowing band, Adaptation from below, Desensitisation — each with a threshold. The pass records whether the scan supports, contradicts or is silent on each.'},
+  {t:'Wind-tunnel posture', g:'Intelligence', ref:'FF Intelligence', d:'For every priority, the stance the pass recommends under the focal scenario: accelerate, maintain or recalibrate — with a short justification. Hover a posture in the priorities table to read it.'},
+];
+
+
+/* ═════════════════════ v0.8 · LEARN · HOME · PLAYER · QUIZ · PODCAST · GLOSSARY ═════════════════════ */
+const LS_LEARN = 'khda_learn_v08';
+let learn = {};                 // {moduleId:{done:[stepId], quiz:{score,total}, notes:{stepId:text}}}
+let lnMod = null, lnStep = 0;   // current module + step index
+let podcasts = {};              // moduleId → [{id,title,created,url,fileId}] (from the backend)
+let podBusy = false;
+let quizState = {i:0, score:0, answered:false};
+function learnLoad(){ const t = lsGet(LS_LEARN); if(t){ try{ learn = JSON.parse(t)||{}; }catch(e){ learn = {}; } } }
+function learnSave(){ lsSet(LS_LEARN, JSON.stringify(learn)); }
+function lnState(id){ learn[id] = learn[id] || {done:[], quiz:null, notes:{}}; return learn[id]; }
+function lnProgress(m){ if(!m.steps) return 0; const d = lnState(m.id).done.length; return Math.round(100*Math.min(d, m.steps.length)/m.steps.length); }
+function fmtDay(iso){ try{ return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return String(iso||'').slice(0,10); } }
+
+/* ── home ─────────────────────────────────────────────────────────────── */
+function renderLearn(){
+  learnLoad();
+  document.getElementById('learn-home').style.display = lnMod ? 'none' : '';
+  document.getElementById('learn-player').style.display = lnMod ? '' : 'none';
+  if(lnMod){ renderPlayer(); return; }
+  const live = MODULES.filter(m=>!m.soon).length;
+  document.getElementById('ln-mod-note').textContent = live+' module'+(live===1?'':'s')+' available';
+  document.getElementById('ln-modules').innerHTML = MODULES.map(m=>{
+    const p = lnProgress(m), st = lnState(m.id);
+    const pods = podcasts[m.id] || [];
+    return '<div class="mod'+(m.soon?' soon':'')+'" data-mod="'+m.id+'">'
+      +'<div class="mod-k"><span>'+esc(m.k)+'</span><span>'+esc(m.mins)+'</span></div>'
+      +'<div class="mod-h">'+esc(m.title)+'</div>'
+      +'<div class="mod-t">'+esc(m.blurb)+'</div>'
+      +'<div class="mod-meta"><span class="chip">'+esc(m.level)+'</span>'
+        +(m.soon ? '<span class="chip">In development</span>'
+          : '<span class="chip m">Click-through · '+m.steps.length+' steps</span><span class="chip d4">🎧 Podcast</span>'
+            +(st.quiz ? '<span class="chip d2">Quick check '+st.quiz.score+'/'+st.quiz.total+'</span>' : ''))+'</div>'
+      +(m.soon ? '' : '<div class="mod-prog"><i style="width:'+p+'%"></i></div>'
+        +'<div class="mod-foot"><span>'+(p===0?'Not started':p===100?'Completed ✓':p+'% complete')+'</span>'
+        +'<span>'+(pods.length? pods.length+' podcast'+(pods.length===1?'':'s')+' ready' : '')+'</span></div>')
+      +'</div>';
+  }).join('');
+  document.querySelectorAll('#ln-modules .mod:not(.soon)').forEach(el=>el.addEventListener('click', ()=>openModule(el.dataset.mod)));
+  renderGlossary();
+  if(!podcasts._loaded) podcastList();
+}
+function openModule(id, stepId){
+  const m = MODULES.find(x=>x.id===id); if(!m || m.soon) return;
+  lnMod = m; lnStep = 0;
+  if(stepId){ const i = m.steps.findIndex(s=>s.id===stepId); if(i>=0) lnStep = i; }
+  else { const st = lnState(id); const i = m.steps.findIndex(s=>!st.done.includes(s.id)); lnStep = i>=0 ? i : 0; }
+  openTab('learn'); renderLearn();
+  document.getElementById('pane-learn').scrollTop = 0;
+}
+function closeModule(){ lnMod = null; renderLearn(); }
+
+/* ── player ───────────────────────────────────────────────────────────── */
+function renderPlayer(){
+  const m = lnMod, st = lnState(m.id), step = m.steps[lnStep], p = lnProgress(m);
+  const nav = '<div class="ln-nav"><div class="card">'
+    +'<button class="btn ghost sm" id="ln-back" style="margin:2px 0 8px">← All modules</button>'
+    +'<div style="font-size:12.5px;font-weight:600;padding:0 10px">'+esc(m.title)+'</div>'
+    +'<div style="font-size:10.5px;color:var(--tx3);padding:2px 10px 0">'+p+'% complete</div>'
+    +'<div class="ln-bar" style="margin:8px 10px 10px"><i style="width:'+p+'%"></i></div>'
+    +m.steps.map((s,i)=>'<button class="ln-step'+(i===lnStep?' on':'')+(st.done.includes(s.id)?' done':'')+'" data-i="'+i+'">'
+      +'<span class="n">'+(st.done.includes(s.id)?'✓':(i===0?'·':i))+'</span><span>'+esc(s.label)+'</span></button>').join('')
+    +'</div></div>';
+  let body = '';
+  if(step.id==='intro') body = stepIntro(m);
+  else if(step.id==='quiz') body = stepQuiz(m);
+  else if(step.id==='wrap') body = stepWrap(m);
+  else body = stepFallacy(FALLACIES.find(f=>f.id===step.id), st);
+  const foot = '<div class="ln-foot"><button class="btn" id="ln-prev"'+(lnStep===0?' disabled':'')+'>← Previous</button>'
+    +'<span class="cnt">'+(lnStep+1)+' / '+m.steps.length+'</span>'
+    +(lnStep<m.steps.length-1 ? '<button class="btn primary" id="ln-next">'+(step.id==='intro'?'Start the module →':'Next →')+'</button>'
+      : '<button class="btn primary" id="ln-finish">Finish module ✓</button>')+'</div>';
+  document.getElementById('learn-player').innerHTML = '<div class="ln-player">'+nav+'<div class="ln-main"><div class="card">'+body+foot+'</div></div></div>';
+  // wiring
+  document.getElementById('ln-back').addEventListener('click', closeModule);
+  document.querySelectorAll('.ln-step').forEach(b=>b.addEventListener('click', ()=>gotoStep(Number(b.dataset.i))));
+  const prev = document.getElementById('ln-prev'); if(prev) prev.addEventListener('click', ()=>gotoStep(lnStep-1));
+  const next = document.getElementById('ln-next'); if(next) next.addEventListener('click', ()=>{ markDone(step.id); gotoStep(lnStep+1); });
+  const fin = document.getElementById('ln-finish'); if(fin) fin.addEventListener('click', ()=>{ markDone(step.id); toast('Module complete — nicely done.'); closeModule(); });
+  document.querySelectorAll('.ln-reveal').forEach(r=>r.addEventListener('click', ()=>r.classList.add('open')));
+  document.querySelectorAll('.ln-ten button').forEach(b=>b.addEventListener('click', ()=>{ const i = m.steps.findIndex(s=>s.id===b.dataset.go); if(i>=0) gotoStep(i); }));
+  const note = document.getElementById('ln-note'); if(note) note.addEventListener('input', ()=>{ st.notes[step.id] = note.value; learnSave(); });
+  if(step.id==='quiz') wireQuiz(m);
+  if(step.id==='wrap') wirePodcast(m);
+  document.getElementById('pane-learn').scrollTop = 0;
+}
+function gotoStep(i){ if(!lnMod) return; lnStep = Math.max(0, Math.min(lnMod.steps.length-1, i)); if(lnMod.steps[lnStep].id==='quiz') quizState = {i:0, score:0, answered:false}; renderPlayer(); }
+function markDone(stepId){ const st = lnState(lnMod.id); if(!st.done.includes(stepId)) st.done.push(stepId); learnSave(); }
+
+function stepIntro(m){
+  return '<div class="ln-k">Module 01 · Introduction</div><div class="ln-h">What is a futures fallacy?</div>'
+    +'<div class="ln-def">A futures fallacy is a thinking pattern about the future that stands in direct contradiction to a truly desired longer-term future, runs contrary to our best existing evidence and logic, or is a cognitive frame that ensures chosen strategies fail.</div>'
+    +'<p class="ln-p">Futurist <b>Ivana Milojević</b> has collected these patterns for over a decade — in workshops, in the literature of social psychology, behavioural economics, policy studies and futures studies, and in everyday life: the smoker "shocked" by a smoking-related illness, the family that wants harmony and bickers daily, the warnings about climate, violence or disease that go unheeded. They show up at the individual level and at the collective level, and they challenge the comfortable view that people are mostly rational and that more (and more correct) information would fix faulty thinking.</p>'
+    +'<p class="ln-p">This module walks through <b>ten futures fallacies</b>. The first three come from Adam Dorr\'s 2017 work on common errors in reasoning about the future; Milojević adds seven more, drawn from research into the "predictable irrationality" of thinking about the future. For each one you will see what it is, why we do it anyway, what it costs, a real example, the antidotes futurists use — and one question to take back to your own work on learning and education in Dubai.</p>'
+    +'<div class="ln-reflect"><div class="h">Before you start</div><div class="t">Think of one recent planning conversation about learning or education in Dubai — in your own team, a school, an institution. Keep it in mind — by the end of the module, see how many of the ten you can spot in it (including in your own contributions).</div></div>'
+    +'<div class="sec" style="margin-top:18px">The ten fallacies</div><div class="ln-ten">'
+    +FALLACIES.map(f=>'<button data-go="'+f.id+'"><span class="n">'+('0'+f.n).slice(-2)+'</span>'+esc(f.name)+'<span class="s">'+esc(f.def.length>90? f.def.slice(0,88)+'…' : f.def)+'</span></button>').join('')+'</div>'
+    +'<div class="ln-src">Source: Milojević, I. (2021). Futures Fallacies: What They Are and What We Can Do About Them. <i>Journal of Futures Studies</i>, 25(4), 1–16. <a href="https://doi.org/10.6531/JFS.202106_25(4).0001" target="_blank" rel="noopener">doi:10.6531/JFS.202106_25(4).0001</a></div>';
+}
+function stepFallacy(f, st){
+  return '<div class="ln-k"><span>Fallacy '+('0'+f.n).slice(-2)+' of 10</span><span class="chip">'+esc(f.who)+'</span></div>'
+    +'<div class="ln-h">'+esc(f.name)+'</div>'
+    +'<div class="ln-def">'+esc(f.def)+'</div>'
+    +'<div class="ln-2"><div class="ln-box why"><div class="h">Why we do it anyway</div><div class="t">'+esc(f.why)+'</div></div>'
+    +'<div class="ln-box cost"><div class="h">What it costs</div><div class="t">'+esc(f.cost)+'</div></div></div>'
+    +'<div class="ln-box eg" style="margin-bottom:12px"><div class="h">In the wild</div><div class="t">'+esc(f.eg)+'</div></div>'
+    +'<div class="ln-reveal"><div class="h"><span>What do futurists do about it? — click to reveal the antidotes</span><span>▾</span></div>'
+    +'<div class="b"><ul class="ln-list" style="margin-top:0">'+f.anti.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>'
+    +'<div style="font-size:11.5px;color:var(--tx3)">On this platform: '+esc(f.plat)+'</div></div></div>'
+    +'<div class="ln-reflect"><div class="h">Spot it in education in Dubai</div><div class="t">'+esc(f.khda)+'</div>'
+    +'<textarea id="ln-note" placeholder="Jot a thought (saved in this browser only)…">'+esc(st.notes[f.id]||'')+'</textarea></div>';
+}
+
+/* ── quick check ──────────────────────────────────────────────────────── */
+function stepQuiz(m){
+  const q = QUIZ[quizState.i];
+  if(!q){
+    const st = lnState(m.id); st.quiz = {score:quizState.score, total:QUIZ.length}; learnSave();
+    return '<div class="ln-k">Quick check · results</div><div class="ln-h">You spotted '+quizState.score+' of '+QUIZ.length+'</div>'
+      +'<div class="qz-score" style="margin:10px 0">'+Math.round(100*quizState.score/QUIZ.length)+'%</div>'
+      +'<p class="ln-p">'+(quizState.score>=6?'Excellent — you can name the pattern while it is happening, which is most of the battle.':quizState.score>=4?'Good — the ones you missed are worth a second look; use the step list on the left.':'A useful start — the fallacies are easier to spot in other people than in ourselves, which is precisely why naming them helps. Revisit the steps on the left and try again.')+'</p>'
+      +'<button class="btn" id="qz-again">Try again</button>';
+  }
+  const others = shuffleStable(FALLACIES.filter(f=>f.id!==q.a).map(f=>f.id), quizState.i+11).slice(0,3);
+  const opts = shuffleStable([q.a].concat(others), quizState.i);
+  return '<div class="ln-k">Quick check · '+(quizState.i+1)+' of '+QUIZ.length+'</div><div class="ln-h">Which fallacy is this?</div>'
+    +'<div class="qz-q">“'+esc(q.q)+'”</div>'
+    +opts.map(id=>{ const f = FALLACIES.find(x=>x.id===id); return '<button class="qz-opt" data-a="'+id+'"><span style="font-family:var(--mono);font-size:10px;color:var(--tx3);padding-top:3px">'+('0'+f.n).slice(-2)+'</span><span>'+esc(f.name)+'</span></button>'; }).join('')
+    +'<div class="qz-fb" id="qz-fb"></div>'
+    +'<div style="display:flex;justify-content:flex-end"><button class="btn primary" id="qz-next" style="display:none">'+(quizState.i===QUIZ.length-1?'See results →':'Next question →')+'</button></div>';
+}
+function shuffleStable(arr, seed){ const a = arr.slice(); let s = seed*9301+49297; for(let i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; const j = Math.floor(s/233280*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function wireQuiz(m){
+  const again = document.getElementById('qz-again'); if(again){ again.addEventListener('click', ()=>{ quizState={i:0,score:0,answered:false}; renderPlayer(); }); return; }
+  const q = QUIZ[quizState.i];
+  document.querySelectorAll('.qz-opt').forEach(b=>b.addEventListener('click', ()=>{
+    if(quizState.answered) return; quizState.answered = true;
+    const ok = b.dataset.a===q.a; if(ok) quizState.score++;
+    document.querySelectorAll('.qz-opt').forEach(x=>{ x.disabled = true; if(x.dataset.a===q.a) x.classList.add('ok'); else if(x===b) x.classList.add('no'); else x.classList.add('dim'); });
+    const fb = document.getElementById('qz-fb'); fb.innerHTML = (ok?'<b style="color:var(--grn)">Correct.</b> ':'<b style="color:var(--red)">Not quite.</b> ')+esc(q.fb); fb.classList.add('show');
+    document.getElementById('qz-next').style.display = '';
+  }));
+  document.getElementById('qz-next').addEventListener('click', ()=>{ quizState.i++; quizState.answered=false; renderPlayer(); });
+}
+
+/* ── wrap-up + podcast ────────────────────────────────────────────────── */
+function stepWrap(m){
+  return '<div class="ln-k">Module 01 · Wrap-up</div><div class="ln-h">Antidotes, and a note on compassion</div>'
+    +'<p class="ln-p">The table below is the article\'s own summary. Notice how many antidotes are already part of everyday foresight practice — alternative futures, emerging issues analysis, the futures wheel, participatory work, visioning and backcasting, three horizons — and how often "futures literacy" is the answer.</p>'
+    +'<div class="card" style="padding:4px 14px;margin:10px 0 14px"><table class="br-table"><thead><tr><th>Futures fallacy</th><th>Antidotes</th></tr></thead><tbody>'
+    +FALLACIES.map(f=>'<tr><td style="white-space:nowrap;font-weight:500">'+esc(f.name.replace(/^The /,'').replace(/^(.)/, c=>c.toUpperCase()))+'</td><td style="color:var(--tx2)">'+esc(f.anti.map(a=>a.split(' — ')[0]).join(' · '))+'</td></tr>').join('')
+    +'</tbody></table></div>'
+    +'<p class="ln-p">Milojević closes with two reminders. First, that it is always easier to recognise other people\'s fallacies than our own — biases make us "blind to the obvious, and blind to our blindness" — so we need other people and their worldviews to see ours. Second, that <b>behind every future denier is a person frightened about the speed and type of change they are experiencing</b>. Futurists encounter these protective mechanisms in every workshop; a compassionate response is itself an antidote. Her closing question: can futurists become our fear healers rather than fear enhancers — and are we willing to address our own futures fallacies, not only those of the people we work with?</p>'
+    +'<div class="ln-reflect"><div class="h">Back to your planning conversation</div><div class="t">How many of the ten did you spot? Which one is most alive in your own work — and which antidote could you bring to the next meeting?</div></div>'
+    +'<div class="pod" id="pod-panel"></div>'
+    +'<div class="ln-src">Source: Milojević, I. (2021). Futures Fallacies: What They Are and What We Can Do About Them. <i>Journal of Futures Studies</i>, 25(4), 1–16. <a href="https://doi.org/10.6531/JFS.202106_25(4).0001" target="_blank" rel="noopener">doi:10.6531/JFS.202106_25(4).0001</a> · Antidotes draw on Inayatullah (2015), <i>What Works: Case Studies in the Practice of Foresight</i>.</div>';
+}
+function podModuleText(m){
+  /* the module content handed to Claude for the script */
+  return 'MODULE: '+m.title+'\n\nWHAT A FUTURES FALLACY IS: a thinking pattern about the future that contradicts a truly desired longer-term future, runs contrary to our best evidence and logic, or ensures a chosen strategy fails. Source: Ivana Milojevic (2021), Futures Fallacies, Journal of Futures Studies 25(4). The first three fallacies are from Adam Dorr (2017); Milojevic adds seven.\n\n'
+    + FALLACIES.map(f=>'FALLACY '+f.n+': '+f.name+' ('+f.who+')\nDefinition: '+f.def+'\nWhy we do it: '+f.why+'\nCost: '+f.cost+'\nExample: '+f.eg+'\nAntidotes: '+f.anti.join('; ')+'\nReflection question: '+f.khda).join('\n\n')
+    + '\n\nCLOSING: It is easier to see other people\'s fallacies than our own; behind every future denier is a person frightened about the speed and type of change; a compassionate response is itself an antidote. Can futurists become fear healers rather than fear enhancers?';
+}
+function renderPodPanel(m, state){
+  const el = document.getElementById('pod-panel'); if(!el) return;
+  const list = podcasts[m.id] || [];
+  let h = '<div class="pod-h">🎧 Generate a podcast</div>'
+    +'<div class="pod-s">Turn this module into a short two-host conversation (about 8–10 minutes) that you can download as an MP3. Claude writes the script from the module content; a text-to-speech service then voices it. Generating takes a minute or two — the finished file is saved for everyone, so once one exists you can simply download it.</div>'
+    +'<div class="pod-row"><button class="btn primary" id="pod-gen"'+(podBusy?' disabled':'')+'>'+(list.length?'↻ Generate a fresh episode':'🎧 Generate podcast')+'</button>'
+    +'<button class="btn" id="pod-script-only"'+(podBusy?' disabled':'')+'>Script only (no audio)</button></div>'
+    +'<div class="pod-status" id="pod-status">'+(state&&state.status ? (state.busy?'<span class="sp"></span>':'')+esc(state.status) : '')+'</div>';
+  if(state && state.done){
+    const d = state.done;
+    h += '<div class="pod-done"><div style="font-size:12.5px;font-weight:600">'+esc(d.title||m.title+' — the podcast')+'</div>'
+      +(d.url ? '<audio controls preload="none" src="'+esc(d.url)+'"></audio>' : '')
+      +'<div class="pod-row">'+(d.url?'<a class="btn primary sm" href="'+esc(d.url)+'" download="'+esc((d.fileName||'KHDA_Learn_'+m.id+'.mp3'))+'" target="_blank" rel="noopener">⬇ Download MP3</a>':'')
+      +(d.script?'<button class="btn sm" id="pod-dl-script">⬇ Download script (.txt)</button><button class="btn sm" id="pod-read">▶ Read aloud in this browser</button><button class="btn sm ghost" id="pod-toggle">Show script</button>':'')+'</div>'
+      +(d.script?'<div class="pod-script" id="pod-script" style="display:none">'+d.script.lines.map(l=>'<div><b>'+esc(l.host)+'</b> &nbsp;'+esc(l.text)+'</div>').join('')+'</div>':'')+'</div>';
+  }
+  if(list.length){
+    h += '<div class="pod-list"><b style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3)">Episodes already generated</b><br>'
+      +list.map(p=>'· '+fmtDay(p.created)+' — <a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title||'episode')+'</a> <a href="'+esc(p.url)+'" download>⬇ MP3</a>').join('<br>')+'</div>';
+  }
+  el.innerHTML = h;
+  document.getElementById('pod-gen').addEventListener('click', ()=>podcastGenerate(m, true));
+  document.getElementById('pod-script-only').addEventListener('click', ()=>podcastGenerate(m, false));
+  const dl = document.getElementById('pod-dl-script'); if(dl) dl.addEventListener('click', ()=>downloadText((state.done.title||m.title)+'.txt', scriptText(state.done)));
+  const rd = document.getElementById('pod-read'); if(rd) rd.addEventListener('click', ()=>readAloud(state.done.script, rd));
+  const tg = document.getElementById('pod-toggle'); if(tg) tg.addEventListener('click', ()=>{ const s = document.getElementById('pod-script'); const open = s.style.display!=='none'; s.style.display = open?'none':''; tg.textContent = open?'Show script':'Hide script'; });
+}
+let podState = {};  // moduleId → {status,busy,done}
+function wirePodcast(m){ renderPodPanel(m, podState[m.id]); }
+function scriptText(d){ return (d.title||'')+'\n\n'+d.script.lines.map(l=>l.host+': '+l.text).join('\n\n'); }
+function downloadText(name, text){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download = name.replace(/[^\w .-]+/g,'_'); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); }
+async function podcastList(){
+  if(!backendUrl()) return;
+  try{ const j = await api({action:'podcast_list'}); podcasts = {_loaded:true};
+    (j.podcasts||[]).forEach(p=>{ (podcasts[p.moduleId] = podcasts[p.moduleId]||[]).push(p); });
+    if(!lnMod) renderLearn(); else if(lnMod.steps[lnStep].id==='wrap') wirePodcast(lnMod);
+  }catch(e){ podcasts._loaded = true; }
+}
+async function podcastGenerate(m, withAudio){
+  if(podBusy) return; podBusy = true;
+  const set = (status, busy, done)=>{ podState[m.id] = {status, busy, done: done===undefined ? (podState[m.id]||{}).done : done}; renderPodPanel(m, podState[m.id]); };
+  try{
+    set('Writing the script with Claude (about 30 seconds)…', true);
+    const s = await api({action:'podcast_script', moduleId:m.id, title:m.title, content:podModuleText(m), model:settings.model});
+    const script = s.script; if(!script || !Array.isArray(script.lines) || !script.lines.length) throw new Error('The script came back empty — please try again.');
+    const done = {title:script.title||m.title, script};
+    if(!withAudio){ set('Script ready — download it below, or read it aloud in this browser.', false, done); return; }
+    set('Script ready ('+script.lines.length+' lines). Rendering the audio — this takes a minute or two…', true, done);
+    const a = await api({action:'podcast_audio', moduleId:m.id, title:done.title, script});
+    done.url = a.url; done.fileId = a.fileId; done.fileName = a.fileName; done.created = a.created;
+    podcasts._loaded = false; await podcastList();
+    set('Episode ready — play it here or download the MP3.', false, done);
+  }catch(err){
+    const msg = String(err.message||err);
+    set('Could not finish: '+msg+(/OPENAI_API_KEY|TTS/i.test(msg)?' — the script is still available below.':''), false);
+  }finally{ podBusy = false; renderPodPanel(m, podState[m.id]); }
+}
+/* browser fallback: read the script with two system voices (no file is produced) */
+let speakOn = false;
+function readAloud(script, btn){
+  if(!('speechSynthesis' in window)){ toast('This browser cannot read aloud.'); return; }
+  if(speakOn){ speechSynthesis.cancel(); speakOn=false; btn.textContent='▶ Read aloud in this browser'; return; }
+  const voices = speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const vA = voices.find(v=>/female|zira|samantha|karen|moira|fiona|tessa/i.test(v.name)) || voices[0];
+  const vB = voices.find(v=>v!==vA && /male|daniel|david|alex|fred|oliver|george/i.test(v.name)) || voices[1] || voices[0];
+  speakOn = true; btn.textContent='■ Stop reading';
+  const hosts = [...new Set(script.lines.map(l=>l.host))];
+  script.lines.forEach((l,i)=>{ const u = new SpeechSynthesisUtterance(l.text); u.voice = (l.host===hosts[0]? vA : vB) || null; u.rate = 1.02;
+    if(i===script.lines.length-1) u.onend = ()=>{ speakOn=false; btn.textContent='▶ Read aloud in this browser'; }; speechSynthesis.speak(u); });
+}
+
+/* ── glossary ─────────────────────────────────────────────────────────── */
+let glTag = null;
+function renderGlossary(){
+  const tags = document.getElementById('gl-tags');
+  if(!tags.children.length){
+    tags.innerHTML = '<button class="gl-tag on" data-g="">All</button>'+GL_TAGS.map(g=>'<button class="gl-tag" data-g="'+g+'">'+g+'</button>').join('');
+    tags.querySelectorAll('.gl-tag').forEach(b=>b.addEventListener('click', ()=>{ glTag = b.dataset.g||null; tags.querySelectorAll('.gl-tag').forEach(x=>x.classList.toggle('on', x===b)); renderGlossary(); }));
+    document.getElementById('gl-q').addEventListener('input', renderGlossary);
+  }
+  const q = document.getElementById('gl-q').value.trim().toLowerCase();
+  const hl = s => q ? esc(s).replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'), '<mark>$1</mark>') : esc(s);
+  const rows = GLOSSARY.filter(e=>(!glTag || e.g===glTag) && (!q || (e.t+' '+e.d+' '+e.g).toLowerCase().includes(q)))
+    .sort((a,b)=>a.t.localeCompare(b.t));
+  document.getElementById('gl-count').textContent = rows.length+' of '+GLOSSARY.length+' terms';
+  document.getElementById('gl-grid').innerHTML = rows.length ? rows.map(e=>'<div class="gl-e"><div class="h"><span>'+hl(e.t)+'</span><span class="chip">'+esc(e.g)+'</span></div><div class="t">'+hl(e.d)+'</div>'
+    +'<div class="r">'+(e.mod?'<a data-mod="fallacies" data-step="'+e.mod+'">Open in Module 01 →</a>':esc(e.ref))+'</div></div>').join('')
+    : '<div class="det-empty">No terms match — try a shorter word.</div>';
+  document.querySelectorAll('#gl-grid a[data-mod]').forEach(a=>a.addEventListener('click', ()=>openModule(a.dataset.mod, a.dataset.step)));
+}
+
 </script>
 </body>
 </html>
