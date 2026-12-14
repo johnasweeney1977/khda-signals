@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
+<!-- KHDA Signals Platform v0.9 · built 2026-12-10 -->
 <title>Signals Scanning Platform · KHDA Future Foresight</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -372,31 +373,6 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
 @media (max-width:760px){.meth-grid,.sc-grid2,.cla-layers,.axis-poles{grid-template-columns:1fr}}
 @media print{.topbar,.sc-side,.sc-actions,.sc-mode{display:none!important}.pane{height:auto;overflow:visible}}
 
-/* ── TAB · RISK & FORESIGHT BRIEFS ── */
-.br-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:start}
-.br-table{width:100%;border-collapse:collapse;font-size:12px}
-.br-table th{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--bdr)}
-.br-table td{padding:9px 8px;border-bottom:1px solid var(--bdr);vertical-align:top;line-height:1.45}
-.br-table tr{cursor:pointer}
-.br-table tr:hover td{background:var(--bg)}
-.br-table tr.sel td{background:var(--ml)}
-.br-table .bt-d{font-family:var(--mono);font-size:10.5px;color:var(--tx3);white-space:nowrap}
-.br-table .bt-t{font-weight:600}
-.br-reader{position:sticky;top:0}
-.br-reader .card{max-height:calc(100vh - 90px);overflow-y:auto;padding:20px 24px}
-.md{font-size:13px;line-height:1.7;color:var(--tx)}
-.md h1{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:0 0 12px}
-.md h2{font-size:14px;font-weight:700;margin:20px 0 8px;color:var(--m)}
-.md h3{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:16px 0 6px}
-.md p{margin:0 0 10px}
-.md ul,.md ol{margin:0 0 10px 20px}
-.md li{margin-bottom:5px}
-.md a{color:var(--m)}
-.md blockquote{border-left:3px solid var(--bdr2);padding-left:12px;color:var(--tx2);margin:0 0 10px}
-.md code{font-family:var(--mono);font-size:11.5px;background:var(--bg);padding:1px 4px;border-radius:4px}
-.md hr{border:0;border-top:1px solid var(--bdr);margin:14px 0}
-.br-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--bdr)}
-
 /* ── TAB · AI SCAN ── */
 .scan-layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;align-items:start}
 .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
@@ -422,38 +398,9 @@ textarea,input,select{font-family:inherit;color:var(--tx)}
 .toggle{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--tx2);cursor:pointer;margin-bottom:8px}
 .toggle input{accent-color:var(--m)}
 
-/* ── TAB · FF INTELLIGENCE ── */
-.in-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
-.shift-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
-.shift{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:13px 15px;border-top:3px solid var(--m)}
-.shift .sf-k{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:3px}
-.shift .sf-h{font-size:13px;font-weight:600;margin-bottom:5px}
-.shift .sf-t{font-size:11.5px;color:var(--tx2);line-height:1.55}
-.pr-table{width:100%;border-collapse:collapse;font-size:12px}
-.pr-table th{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--bdr)}
-.pr-table td{padding:8px;border-bottom:1px solid var(--bdr);vertical-align:middle;line-height:1.4}
-.pr-table tr.asp td{background:var(--bg);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);padding:7px 8px}
-.pr-table tr.pr{cursor:pointer}
-.pr-table tr.pr:hover td{background:var(--bg)}
-.pr-table tr.pr.sel td{background:var(--ml)}
-.pr-table .pn{font-family:var(--mono);font-size:11px;color:var(--tx3);width:26px}
-.pr-table .pt{font-weight:600}
-.pr-table .pt small{display:block;font-weight:400;color:var(--tx3);font-size:10.5px;margin-top:2px}
-.bar{height:7px;background:var(--sur2);border-radius:4px;overflow:hidden;width:110px}
-.bar i{display:block;height:100%;background:var(--m);border-radius:4px}
-.ev{font-family:var(--mono);font-size:10.5px;color:var(--tx2);white-space:nowrap}
-.ev b{color:var(--m);font-weight:600}
 .tagline-chips{display:flex;gap:4px;flex-wrap:wrap}
-.chip.sh-resilience{background:#FDEED8;color:#B45309}.chip.sh-wellbeing{background:#D9F4F0;color:#0D9488}
-.chip.sh-talent{background:#F9E8EF;color:#B02E5C}.chip.sh-evidence{background:#E3EDF7;color:#3B6EA5}
-.ksc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-.ksc{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--rl);padding:13px 15px}
-.ksc .k-n{font-family:var(--mono);font-size:10px;color:var(--tx3)}
-.ksc .k-h{font-size:13px;font-weight:600;margin:2px 0 2px}
-.ksc .k-s{font-size:10.5px;color:var(--tx3);font-style:italic;margin-bottom:6px}
-.ksc .k-t{font-size:11.5px;color:var(--tx2);line-height:1.55}
-@media (max-width:1200px){.br-layout,.scan-layout,.in-layout{grid-template-columns:1fr}.br-reader{position:static}.br-reader .card{max-height:none}.shift-row,.ksc-row{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.shift-row,.ksc-row,.cat-grid{grid-template-columns:1fr}}
+@media (max-width:1200px){.scan-layout{grid-template-columns:1fr}}
+@media (max-width:760px){.cat-grid{grid-template-columns:1fr}}
 
 /* ── MODAL ── */
 .modal-bg{position:fixed;inset:0;background:rgba(24,24,27,.45);display:none;align-items:center;
@@ -627,6 +574,89 @@ a.btn{text-decoration:none;display:inline-block}
 .fw .ov-move::after{display:none}
 @media (max-width:1100px){.fw{grid-template-columns:1fr}}
 
+/* ── TAB · WIND-TUNNELING (v0.9) ── */
+.wt-what{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.wt-what .card{padding:14px 16px}
+.wt-what .k{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--m);margin-bottom:5px}
+.wt-what .h{font-size:13.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:5px}
+.wt-what .t{font-size:11.5px;color:var(--tx2);line-height:1.6}
+.wt-what .t b{color:var(--tx)}
+.wt-scens{display:flex;flex-direction:column;gap:5px}
+.wt-scens label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--bdr);border-radius:9px;padding:8px 10px;cursor:pointer;background:var(--sur)}
+.wt-scens label.on{border-color:var(--m);background:var(--ml)}
+.wt-scens input{accent-color:var(--m);margin-top:3px;flex:none}
+.wt-scens .ws-n{font-size:12px;font-weight:600;line-height:1.35}
+.wt-scens .ws-s{font-size:10.5px;color:var(--tx3);line-height:1.45;margin-top:1px}
+.wt-custom{display:flex;flex-direction:column;gap:8px}
+.wt-custom .wc{border:1px solid var(--bdr);border-radius:9px;padding:8px 10px}
+.wt-custom input,.wt-custom textarea{width:100%;border:1px solid var(--bdr2);border-radius:7px;padding:6px 9px;font-size:11.5px;outline:none;background:var(--sur)}
+.wt-custom textarea{margin-top:5px;min-height:46px;resize:vertical;line-height:1.5}
+.wt-custom input:focus,.wt-custom textarea:focus{border-color:var(--m)}
+.wt-lenses{display:flex;flex-direction:column;gap:7px}
+.wt-lenses .wl{font-size:11px;color:var(--tx2);line-height:1.5}
+.wt-lenses .wl b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx)}
+.wt-prog{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.wt-scroll{overflow-x:auto;margin-bottom:12px;border:1px solid var(--bdr);border-radius:var(--rl);background:var(--sur)}
+.wt-grid{display:grid}
+.wt-grid>div{padding:12px 13px;border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);min-width:0}
+.wt-grid>div.last-c{border-right:0}
+.wt-grid>div.last-r{border-bottom:0}
+.wt-hd{background:var(--bg)}
+.wt-hd .n{font-family:var(--mono);font-size:10px;color:var(--tx3)}
+.wt-hd .h{font-size:13px;font-weight:600;line-height:1.3;margin:2px 0}
+.wt-hd .s{font-size:10.5px;color:var(--tx3);font-style:italic;line-height:1.4;margin-bottom:7px}
+.wt-hd .w{font-size:11px;color:var(--tx2);line-height:1.5;margin-top:6px}
+.wt-lens{background:var(--bg)}
+.wt-lens .h{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--m);margin-bottom:4px}
+.wt-lens .q{font-size:10.5px;color:var(--tx3);line-height:1.5}
+.wt-cell{font-size:11.5px;color:var(--tx2);line-height:1.6}
+.wt-cell ul{margin:0 0 0 16px}
+.wt-cell li{margin-bottom:3px}
+.wt-cell textarea{width:100%;border:1px solid var(--bdr2);border-radius:7px;padding:7px 9px;font-size:11.5px;line-height:1.55;outline:none;resize:vertical;min-height:92px;background:var(--sur)}
+.wt-cell textarea:focus{border-color:var(--m)}
+.wt-cell.wait{color:var(--tx3);font-style:italic}
+.wt-v{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:12px;background:var(--sur2);color:var(--tx2)}
+.wt-v.ok{background:var(--grnl);color:var(--grn)}
+.wt-v.ad{background:var(--gl);color:var(--g)}
+.wt-v.no{background:var(--redl);color:var(--red)}
+.wt-hd select,.wt-post select{font-size:11px;border:1px solid var(--bdr2);border-radius:7px;padding:4px 8px;background:var(--sur);outline:none}
+.wt-strip{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0 12px}
+.wt-strip .lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-right:4px}
+.wt-post{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.wt-post .big{font-size:20px;font-weight:600;letter-spacing:-.01em;padding:6px 16px;border-radius:10px}
+.wt-post .big.d2{background:var(--d2l);color:var(--d2)}.wt-post .big.d4{background:var(--d4l);color:var(--d4)}.wt-post .big.d3{background:var(--d3l);color:var(--d3)}
+.wt-post .big.none{background:var(--sur2);color:var(--tx3)}
+.wt-post .why{flex:1;min-width:240px;font-size:13px;line-height:1.6;color:var(--tx)}
+.wt-post .def{font-size:10.5px;color:var(--tx3);line-height:1.5;margin-top:4px}
+.wt-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.wt-box{border:1px solid var(--bdr);border-radius:var(--r);padding:12px 14px;border-top:3px solid var(--bdr2)}
+.wt-box.rb{border-top-color:var(--grn)}.wt-box.ct{border-top-color:var(--g)}.wt-box.fr{border-top-color:var(--red)}
+.wt-box .h{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.wt-box.rb .h{color:var(--grn)}.wt-box.ct .h{color:var(--g)}.wt-box.fr .h{color:var(--red)}
+.wt-box .s{font-size:10.5px;color:var(--tx3);line-height:1.45;margin-bottom:8px}
+.wt-box .sc-read{font-size:11.5px;color:var(--tx2)}
+.wt-box textarea,.wt-syn textarea{width:100%;border:1px solid var(--bdr2);border-radius:7px;padding:7px 9px;font-size:11.5px;line-height:1.55;outline:none;resize:vertical;min-height:88px;background:var(--sur)}
+.wt-box textarea:focus,.wt-syn textarea:focus{border-color:var(--m)}
+.wt-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.wt-steps .card{padding:14px 16px}
+.wt-steps .n{font-family:var(--mono);font-size:20px;font-weight:300;color:var(--m);line-height:1}
+.wt-steps .h{font-size:13px;font-weight:600;margin:8px 0 4px}
+.wt-steps .t{font-size:11.5px;color:var(--tx2);line-height:1.6}
+.wt-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wt-2 .card .h{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.wt-2 .card .t{font-size:11.5px;color:var(--tx2);line-height:1.65}
+.wt-2 .card .t b{color:var(--tx)}
+.wt-2 .card ol,.wt-2 .card ul{margin:6px 0 0 18px;font-size:11.5px;color:var(--tx2);line-height:1.65}
+.wt-2 .card li{margin-bottom:4px}
+.wt-2 .card a{color:var(--m)}
+.ln-table{width:100%;border-collapse:collapse;font-size:12px}
+.ln-table th{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--bdr)}
+.ln-table td{padding:9px 8px;border-bottom:1px solid var(--bdr);vertical-align:top;line-height:1.45}
+.ln-table tr:last-child td{border-bottom:0}
+@media (max-width:1200px){.wt-what,.wt-3{grid-template-columns:1fr}.wt-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.wt-steps,.wt-2{grid-template-columns:1fr}}
+@media print{.wt-scroll{overflow:visible}.wt-what,.wt-method{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -642,15 +672,14 @@ a.btn{text-decoration:none;display:inline-block}
     <button class="tb-tab on" data-tab="overview" role="tab">Overview</button>
     <button class="tb-tab" data-tab="learn" role="tab">Learn</button>
     <button class="tb-tab" data-tab="input" role="tab">Signal Input</button>
-    <button class="tb-tab" data-tab="briefs" role="tab">Risk &amp; Foresight</button>
     <button class="tb-tab" data-tab="scan" role="tab">AI Scan</button>
     <button class="tb-tab" data-tab="radar" role="tab">Triangle v1.0</button>
     <button class="tb-tab" data-tab="triangle2" role="tab">Triangle v2.0 &amp; Sectors</button>
     <button class="tb-tab" data-tab="scenarios" role="tab">Scenarios</button>
-    <button class="tb-tab" data-tab="intel" role="tab">FF Intelligence</button>
+    <button class="tb-tab" data-tab="wind" role="tab">Wind-tunneling</button>
   </div>
   <div class="tb-right">
-    <div class="tb-badge">LIVE v0.8</div>
+    <div class="tb-badge">LIVE v0.9</div>
     <div class="tb-count" id="tb-count">0 signals</div>
     <button class="btn sm" id="btn-refresh" title="Reload the latest signals from the shared database">↻ Refresh</button>
     <button class="tb-gear" id="btn-settings" title="Settings">⚙</button>
@@ -666,8 +695,8 @@ a.btn{text-decoration:none;display:inline-block}
       <div class="hero-s">The platform began as a repository for signals of change that may affect Dubai's learner-centric ecosystem
         — strong signals (well-evidenced, easily perceptible, clear impact) and weak ones (minimal evidence, uncommon source, unclear
         impact). It has grown into a full foresight workbench: anyone can contribute a signal, AI drafts the analysis and you own it,
-        the Futures Triangle makes sense of the whole scan, scenario methods turn it into alternative futures, and an intelligence
-        layer reads those futures against KHDA's priorities. Start with the tour below, or go straight to <b>Learn</b> if you are new to foresight.</div>
+        the Futures Triangle makes sense of the whole scan, scenario methods turn it into alternative futures, and wind-tunneling
+        tests policies and priorities against those futures. Start with the tour below, or go straight to <b>Learn</b> if you are new to foresight.</div>
       <a class="hero-btn" href="mailto:john.sweeney@khda.gov.ae?subject=Signals%20Platform%20feedback">✉ Send feedback on the platform</a>
     </div>
 
@@ -676,7 +705,7 @@ a.btn{text-decoration:none;display:inline-block}
       <div class="fw-q">
         <div class="fw-qh"><span class="fw-n">Q1</span><div><div class="fw-t">What's next?</div><div class="fw-s">Understand the present and emerging landscape through systematic intelligence gathering and analysis.</div></div></div>
         <div class="fw-moves">
-          <div class="ov-move"><div class="ov-n">01</div><div class="ov-h">Scan</div><div class="ov-t">Find signals yourself, or let the <b>AI Scan</b> search the web by STIRDEEPER category. Read the <b>Risk &amp; Foresight</b> briefs for the regional context.</div></div>
+          <div class="ov-move"><div class="ov-n">01</div><div class="ov-h">Scan</div><div class="ov-t">Find signals yourself, or let the <b>AI Scan</b> search the web by STIRDEEPER category.</div></div>
           <div class="ov-move"><div class="ov-n">02</div><div class="ov-h">Analyse</div><div class="ov-t">Submit a link, file or observation in <b>Signal Input</b>. AI drafts the analysis; you edit it from your own experience and perspective.</div></div>
           <div class="ov-move"><div class="ov-n">03</div><div class="ov-h">Make sense</div><div class="ov-t">The <b>Futures Triangle</b> places each signal (v1.0) and reads the whole scan as Drivers, Uncertainties and Narratives (v2.0). Each Triangle tab has its own discussion board, so the conversation stays beside the evidence.</div></div>
         </div>
@@ -690,7 +719,7 @@ a.btn{text-decoration:none;display:inline-block}
       <div class="fw-q">
         <div class="fw-qh"><span class="fw-n">Q3</span><div><div class="fw-t">What now?</div><div class="fw-s">Translate foresight insights into actionable strategies, decisions and monitoring.</div></div></div>
         <div class="fw-moves">
-          <div class="ov-move"><div class="ov-n">05</div><div class="ov-h">Decide</div><div class="ov-t"><b>FF Intelligence</b> cross-references everything with KHDA's 2026–27 priorities, the four shifts and the core scenario set — a wind-tunnel posture for every priority.</div></div>
+          <div class="ov-move"><div class="ov-n">05</div><div class="ov-h">Decide</div><div class="ov-t"><b>Wind-tunneling</b> tests a policy, strategy or 2026–27 priority against the scenarios — what holds, what breaks, how to strengthen it — and ends with a posture: accelerate, maintain or recalibrate.</div></div>
         </div>
       </div>
     </div>
@@ -698,11 +727,9 @@ a.btn{text-decoration:none;display:inline-block}
     <div class="sec">The tabs · what each one is for <span class="sec-note">click a card to open it</span></div>
     <div class="ov-grid">
       <div class="ov-card" data-go="learn"><div class="ov-k">Learn</div><div class="ov-ch">Modules &amp; glossary</div>
-        <div class="ov-ct">Short click-through modules on how we think about the future — starting with <i>Futures Fallacies</i> — each with a quick self-check and a downloadable podcast. A glossary of every term used on the platform.</div><div class="ov-who">Open to everyone · 15–25 min per module</div></div>
+        <div class="ov-ct">Short click-through modules on how we think about the future — <i>Futures Fallacies</i>, <i>Horizon Scanning in an Evidence-Based Culture</i> and <i>The Art and Strategy of Scenario Writing</i> — each with a quick self-check and a downloadable podcast. A glossary of every term used on the platform.</div><div class="ov-who">Open to everyone · 15–25 min per module</div></div>
       <div class="ov-card" data-go="input"><div class="ov-k">Signal Input</div><div class="ov-ch">Contribute a signal</div>
         <div class="ov-ct">Paste a link, upload a document or image, or describe something you observed. AI drafts the summary, STIRDEEPER category, Futures Triangle reading, implications and sectors; you review, edit and submit. The <b>Signal library</b> and the STIRDEEPER scanning frame live here too.</div><div class="ov-who">Open to everyone · 5 min per signal</div></div>
-      <div class="ov-card" data-go="briefs"><div class="ov-k">Risk &amp; Foresight</div><div class="ov-ch">Daily mini-briefs</div>
-        <div class="ov-ct">The daily mini-brief (every morning, Gulf time) on the regional situation and its implications for Dubai schools, synced from its Drive folder. Read, download, paste a brief in, or scan a brief for signals.</div><div class="ov-who">Open to everyone</div></div>
       <div class="ov-card" data-go="scan"><div class="ov-k">AI Scan</div><div class="ov-ch">Search the horizon</div>
         <div class="ov-ct">Claude searches the web for candidate signals in the STIRDEEPER categories you pick, over a time window you set, with a strong/weak mix you choose. Review the candidates and send the good ones to Signal Input — nothing enters the library unreviewed.</div><div class="ov-who">Open to everyone · ~1 min per category</div></div>
       <div class="ov-card" data-go="radar"><div class="ov-k">Triangle v1.0</div><div class="ov-ch">Every signal, placed</div>
@@ -711,12 +738,12 @@ a.btn{text-decoration:none;display:inline-block}
         <div class="ov-ct">The interpretive layer: AI reads the whole scan as named Drivers, Uncertainties and Narratives, each citing its signals, with clusters and a sector-by-sector reading for nurseries, schools, higher education and vocational training. Has its own discussion board.</div><div class="ov-who">Open to everyone</div></div>
       <div class="ov-card" data-go="scenarios"><div class="ov-k">Scenarios</div><div class="ov-ch">Alternative futures</div>
         <div class="ov-ct">Choose a method, pick your sources from the scan, generate a scenario set, then make it yours — edit, save for everyone, download. Four methods: 2×2 matrix, Change Progression, Houston archetypes, Causal Layered Analysis.</div><div class="ov-who">Open to everyone · ~3 min to generate</div></div>
-      <div class="ov-card" data-go="intel"><div class="ov-k">FF Intelligence</div><div class="ov-ch">Priorities under pressure</div>
-        <div class="ov-ct">A generated intelligence pass that cross-references signals, v2.0 readings, scenario sets and briefs with KHDA's 2026–27 priorities, the four shifts and the core scenario set — with a wind-tunnel posture (accelerate / maintain / recalibrate) for every priority under The New Normal.</div><div class="ov-who">Open to everyone</div></div>
+      <div class="ov-card" data-go="wind"><div class="ov-k">Wind-tunneling</div><div class="ov-ch">Policies under pressure</div>
+        <div class="ov-ct">Test a policy, strategy or 2026–27 priority against KHDA's core scenario set, or any set saved in Scenarios. Four lenses per scenario — viability, process, capabilities, how to strengthen — then a reading of what is robust and what is contingent, and a posture: accelerate, maintain or recalibrate.</div><div class="ov-who">Open to everyone · ~1 min to draft</div></div>
     </div>
 
     <div class="footer">
-      <div>KHDA Future Foresight · Signals Scanning Platform · v0.8 · Signals, scenarios and intelligence passes are provisional analyst judgements, not official KHDA positions.</div>
+      <div>KHDA Future Foresight · Signals Scanning Platform · v0.9 · Signals, scenarios and wind-tunnel readings are provisional analyst judgements, not official KHDA positions.</div>
       <div class="chip m">Internal working platform</div>
     </div>
   </div>
@@ -885,32 +912,6 @@ a.btn{text-decoration:none;display:inline-block}
   </div>
 </div>
 
-<!-- ══════════ TAB · RISK & FORESIGHT BRIEFS ══════════ -->
-<div class="pane" id="pane-briefs">
-  <div class="pg">
-    <div class="sec" style="margin-top:2px">Risk &amp; Foresight Mini-Briefs
-      <span class="sec-note">the daily mini-brief on the regional situation and its implications for Dubai schools — synced from the brief's Drive folder into the platform database</span>
-      <span style="margin-left:auto;display:flex;gap:6px">
-        <button class="btn sm" id="btn-br-paste">+ Paste a brief</button>
-        <button class="btn sm primary" id="btn-br-sync">⟳ Sync from Drive</button></span></div>
-    <div class="card" id="br-paste" style="display:none;margin-bottom:12px">
-      <div class="review-cols">
-        <div class="field"><label>Title (optional — taken from the first heading)</label><input type="text" id="br-p-title"></div>
-        <div class="field"><label>Date (YYYY-MM-DD, optional)</label><input type="text" id="br-p-date" placeholder="2026-09-28"></div>
-      </div>
-      <div class="field"><label>Brief text (markdown)</label><textarea id="br-p-md" rows="10" placeholder="Paste the brief here…"></textarea></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="btn-br-p-cancel">Cancel</button><button class="btn primary" id="btn-br-p-save">Add brief</button></div>
-    </div>
-    <div class="br-layout">
-      <div class="card" style="padding:8px 12px">
-        <table class="br-table"><thead><tr><th>Date</th><th>Brief</th><th>Source</th><th>Words</th></tr></thead><tbody id="br-rows"></tbody></table>
-        <div class="det-empty" id="br-empty" style="display:none"></div>
-      </div>
-      <div class="br-reader"><div class="card" id="br-reader"><div class="det-empty">Select a brief to read it here. The newest brief is also used as context by the AI Scan and the Future Foresight Intelligence pass.</div></div></div>
-    </div>
-  </div>
-</div>
-
 <!-- ══════════ TAB · AI SCAN ══════════ -->
 <div class="pane" id="pane-scan">
   <div class="pg">
@@ -933,9 +934,6 @@ a.btn{text-decoration:none;display:inline-block}
           <div class="field"><label>Signal mix</label>
             <select id="scan-mix"><option value="balanced" selected>Balanced — strong and weak</option><option value="weak">Lean weak — seeds and early cases</option><option value="strong">Lean strong — well-evidenced and visible</option></select>
             <div class="hint">Strong = well-evidenced, easily perceptible, clear impact · Weak = minimal evidence, uncommon source, unclear impact.</div></div>
-          <label class="toggle"><input type="checkbox" id="scan-use-brief" checked> Cross-reference the latest Risk &amp; Foresight brief</label>
-          <div class="field" id="scan-brief-wrap"><label>Brief to use</label><select id="scan-brief"></select></div>
-          <div class="hint">With the brief on, Claude looks for signals the brief does not yet cover — or that extend or contradict it — and avoids repeating the scan's existing signals.</div>
         </div>
         <div class="card">
           <div id="scan-api-missing" class="api-warn" style="display:none"><b>Not connected to the shared database.</b> The AI scan needs the backend.</div>
@@ -949,30 +947,6 @@ a.btn{text-decoration:none;display:inline-block}
         <div id="scan-results"></div>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- ══════════ TAB · FUTURE FORESIGHT INTELLIGENCE ══════════ -->
-<div class="pane" id="pane-intel">
-  <div class="pg">
-    <div class="sec" style="margin-top:2px">Future Foresight Intelligence
-      <span class="sec-note">everything on the platform — signals, the Triangle v2.0 layer, scenario sets and briefs — cross-referenced with KHDA's 2026–27 priorities</span></div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
-      <button class="btn primary" id="btn-intel-gen">⟳ Generate intelligence pass</button>
-      <span style="font-size:11px;color:var(--tx3)" id="intel-meta"></span>
-      <span style="margin-left:auto;display:flex;gap:4px;flex-wrap:wrap" id="intel-filters"></span>
-    </div>
-    <div class="card" id="intel-overview" style="margin-bottom:12px;display:none"></div>
-    <div class="shift-row" id="intel-shifts"></div>
-    <div class="in-layout">
-      <div class="card" style="padding:8px 12px"><table class="pr-table"><thead><tr><th></th><th>Priority</th><th>Shifts</th><th>Relevance</th><th>Evidence</th><th title="E33 wind-tunnel posture under The New Normal">New Normal</th><th>Owner</th></tr></thead><tbody id="intel-rows"></tbody></table></div>
-      <div class="detail"><div class="card" id="intel-detail"><div class="det-empty">Select a priority to read how the scan bears on it — the evidence, risks, opportunities and what to watch.</div></div></div>
-    </div>
-    <div class="sec">Focal scenario · The New Normal <span class="sec-note">the conflict that never concludes — persistent uncertainty as the operating environment, and how the ecosystem thrives in it</span></div>
-    <div id="intel-nn"></div>
-    <div class="sec">Reading against KHDA's core scenario set <span class="sec-note">Slingshot · Three Steps Forward, Two Steps Back · The New Normal · The Road</span></div>
-    <div class="ksc-row" id="intel-ksc"></div>
-    <div class="footer"><div>Priorities from "KHDA 2026–27 Priorities and success metrics" (June 2026) and the scenario set from "A New Normal? Enabling a thriving ecosystem under deep uncertainty" (July 2026) — both internal. The intelligence pass is an AI cross-reference of the team's own scan — regenerate it as the library grows and treat it as a prompt for discussion, not a verdict.</div></div>
   </div>
 </div>
 
@@ -1224,6 +1198,103 @@ a.btn{text-decoration:none;display:inline-block}
   </div>
 </div>
 
+<!-- ══════════ TAB · WIND-TUNNELING (v0.9) ══════════ -->
+<div class="pane" id="pane-wind">
+  <div class="pg">
+    <div class="sec" style="margin-top:2px">Wind-tunneling
+      <span class="sec-note">test a policy, strategy or priority against a set of scenarios — see what holds, what breaks and how to strengthen it</span></div>
+
+    <div class="wt-what">
+      <div class="card"><div class="k">What it is</div><div class="h">A stress test for decisions</div>
+        <div class="t">Engineers put a model aircraft in a wind tunnel before anyone flies the real one. Wind-tunneling does the same for a policy or strategy: each scenario is treated <b>as if it were real</b>, and the policy is examined inside it. What works reasonably well in every scenario is <b>robust</b>; what works in only some is <b>contingent</b> and needs indicators to watch.</div></div>
+      <div class="card"><div class="k">Why it matters here</div><div class="h">A government entity commits for years</div>
+        <div class="t">A regulation, framework or funding decision binds schools, families, operators and investors long after it is issued, and is hard to withdraw. Wind-tunneling tests it <b>before</b> the commitment — the policy itself, the process that delivers it, and the capabilities it assumes — and leaves a record of the assumptions behind the decision.</div></div>
+      <div class="card"><div class="k">How it works on this tab</div><div class="h">You frame it, AI drafts, you own it</div>
+        <div class="t">Describe what you are testing, choose a scenario set, and run the tunnel. AI drafts a reading for each scenario through four lenses — viability, process, capabilities, how to strengthen — then a cross-scenario synthesis with a posture: <b>accelerate, maintain or recalibrate</b>. Every cell is yours to edit, saved runs are shared with everyone, and you can start from a blank grid in a workshop.</div></div>
+    </div>
+
+    <div class="sc-layout">
+      <!-- LEFT · SET-UP -->
+      <div class="sc-side">
+        <div class="card">
+          <div class="sc-card-h">1 · What are you testing?</div>
+          <div class="field"><label>Start from a KHDA 2026–27 priority (optional)</label>
+            <select id="wt-priority"></select></div>
+          <div class="review-cols" style="display:grid;grid-template-columns:130px 1fr;gap:8px">
+            <div class="field"><label>Type</label><select id="wt-type"></select></div>
+            <div class="field"><label>Title</label><input type="text" id="wt-title" placeholder="e.g. Unified QA framework for hybrid provision"></div>
+          </div>
+          <div class="field"><label>What it is and how it works</label>
+            <textarea id="wt-desc" rows="4" placeholder="Describe the policy, strategy or programme in a few sentences — who it is for, what it changes, how it is delivered."></textarea></div>
+          <div class="field" style="margin-bottom:4px"><label>Objectives — what success looks like</label>
+            <textarea id="wt-obj" rows="3" placeholder="What is it meant to achieve, by when? Any targets or success measures."></textarea>
+            <div class="hint">The sharper the objectives, the sharper the test — "viable" only means something against a stated aim.</div></div>
+        </div>
+
+        <div class="card">
+          <div class="sc-card-h">2 · Choose the scenarios <span class="cnt" id="wt-scen-count"></span></div>
+          <div class="field"><label>Scenario set</label><select id="wt-set"></select></div>
+          <div class="wt-scens" id="wt-scens"></div>
+          <div class="wt-custom" id="wt-custom" style="display:none"></div>
+          <div class="hint" id="wt-set-hint" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card">
+          <div class="sc-card-h">3 · The four lenses</div>
+          <div class="wt-lenses" id="wt-lenses"></div>
+          <label class="toggle" style="margin:12px 0 0"><input type="checkbox" id="wt-use-scan" checked> Give the AI the scan's Drivers, Uncertainties and Narratives as context</label>
+        </div>
+
+        <div class="card">
+          <div class="field"><label>Your name</label><input type="text" id="wt-author" placeholder="Your name"></div>
+          <div id="wt-api-missing" class="api-warn" style="display:none;margin-bottom:10px"><b>Not connected to the shared database.</b> The AI draft needs the backend — you can still work on a blank grid.</div>
+          <button class="btn primary" id="btn-wt-run" style="width:100%">Run the wind tunnel →</button>
+          <button class="btn" id="btn-wt-blank" style="width:100%;margin-top:6px">Start from a blank grid</button>
+          <div class="hint" style="text-align:center;margin-top:6px">One AI pass per scenario, then a synthesis — usually under a minute.</div>
+          <div class="wt-prog" id="wt-prog"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT · WORKSPACE -->
+      <div class="sc-main">
+        <div id="wt-empty" class="sc-empty"><b>No wind-tunnel run open.</b><br>Describe what you are testing, pick two to four scenarios and run the tunnel — or start from a blank grid and fill it in together in a workshop.<br>The result is a grid of scenarios by lenses, a robustness reading and a posture, all editable.</div>
+        <div id="wt-work" style="display:none"></div>
+        <div class="sec">Saved runs <span class="sec-note" id="wt-saved-note"></span></div>
+        <div class="saved-list" id="wt-saved"></div>
+      </div>
+    </div>
+
+    <div class="wt-method">
+      <div class="sec">The method underneath <span class="sec-note">four moves, in a workshop or on this tab</span></div>
+      <div class="wt-steps">
+        <div class="card"><div class="n">01</div><div class="h">Live in each scenario</div><div class="t">Take the scenarios one at a time and assume each is real. Do not debate how likely it is — that question is switched off for the length of the exercise. Include the scenario nobody wants.</div></div>
+        <div class="card"><div class="n">02</div><div class="h">Ask the four questions</div><div class="t">Is the policy viable here, and does it meet its objectives? What happens to the planning and policy process? Do we have the people, skills and culture for this world? How would we strengthen the policy to have impact here?</div></div>
+        <div class="card"><div class="n">03</div><div class="h">Read across</div><div class="t">Sort what you found. Elements that work in every scenario are robust — move on them first. Elements that work in some need a judgement on upside and risk. Elements that work in only one are contingent — prepare them, and attach early indicators.</div></div>
+        <div class="card"><div class="n">04</div><div class="h">Strengthen and watch</div><div class="t">Redesign the policy around its robust core, build in the options the other scenarios call for, and agree the handful of indicators that would tell you which scenario is unfolding. Then re-test — a wind tunnel is used more than once.</div></div>
+      </div>
+
+      <div class="sec">Reading the result <span class="sec-note">the posture language from KHDA's "A New Normal?" work, and a way to go further</span></div>
+      <div class="wt-2">
+        <div class="card"><div class="h">Accelerate · Maintain · Recalibrate</div>
+          <div class="t">The synthesis ends with one of three postures. They are a prompt for a decision, not the decision.</div>
+          <ul id="wt-posture-defs"></ul></div>
+        <div class="card"><div class="h">Going further · Identity Wind Tunneling</div>
+          <div class="t">Standard wind-tunneling assumes the organisation already agrees on who it is. <b>Identity Wind Tunneling</b> (Fergnani &amp; Sweeney, 2021) tests that too: the rows of the grid become competing answers to "who are we as an organisation?", and the aim is a strategic identity that holds in every scenario.</div>
+          <ol><li><b>Understand</b> — surface the different identities people hold, before any scenario work.</li>
+            <li><b>Build scenarios</b> — with whichever method fits, ideally a participatory one.</li>
+            <li><b>Test</b> — can each identity hold in each scenario? Mark it adequate, to be decided or inadequate.</li>
+            <li><b>Manage</b> — keep the identities that hold in most scenarios and look for what they share.</li>
+            <li><b>Find the strategic identity</b> — agree one central, enduring and distinctive role that is robust across the set.</li></ol>
+          <div class="t" style="margin-top:6px">To try it here, choose the type <b>Identity</b> in step 1 and describe one candidate identity per run. <a href="https://doi.org/10.1002/ffo2.96" target="_blank" rel="noopener">Read the article →</a></div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Method notes draw on the UNDP Global Centre for Public Service Excellence's "Wind-Tunneling in the Futures" grid (viability · process · capabilities · how to strengthen); the Centre for Strategic Futures (Singapore), <i>Foresight: A Glossary</i>; Gregory, Harris &amp; Ogilvy, "After the Scenarios, Then What?" (Global Business Network, <i>Presearch</i> 2(1)); van der Heijden (1996), <i>Scenarios: The Art of Strategic Conversation</i>; and Fergnani &amp; Sweeney (2021), "Identity Wind Tunneling", <i>Futures &amp; Foresight Science</i>. Wind-tunnel readings are AI-drafted and team-edited working judgements — a prompt for discussion, not a KHDA position.</div>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════ SETTINGS MODAL ══════════ -->
 <div class="modal-bg" id="modal-settings">
   <div class="modal">
@@ -1232,9 +1303,9 @@ a.btn{text-decoration:none;display:inline-block}
     <div class="field"><label>Backend URL override (optional)</label><input type="url" id="set-backend" placeholder="https://script.google.com/macros/s/…/exec"></div>
     <div class="field"><label>Model</label>
       <select id="set-model">
-        <option value="claude-sonnet-4-5">claude-sonnet-4-5 (recommended)</option>
-        <option value="claude-haiku-4-5">claude-haiku-4-5 (faster, cheaper)</option>
-        <option value="claude-opus-4-6">claude-opus-4-6 (deepest)</option>
+        <option value="claude-sonnet-5-5">claude-sonnet-5-5 (recommended)</option>
+        <option value="claude-haiku-5-5">claude-haiku-5-5 (faster, cheaper)</option>
+        <option value="claude-opus-5-5">claude-opus-5-5 (deepest)</option>
       </select></div>
     <div class="field"><label>Default scanner name</label><input type="text" id="set-analyst" placeholder="e.g. John"></div>
     <div class="sec">Data</div>
@@ -1275,7 +1346,10 @@ const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbwUk0rSUQVspo5K8H8x
 /* ═════════════════════ STATE ═════════════════════ */
 let signals = [];
 let notes = [];
-let settings = {backendUrl:'', model:'claude-sonnet-4-5', analyst:''};
+/* v0.9 — claude-sonnet-4-5 was retired on the Claude API on 30 Nov 2026; saved settings that still name a retired model are reset on load */
+const DEFAULT_MODEL = 'claude-sonnet-5-5';
+const MODELS = ['claude-sonnet-5-5','claude-haiku-5-5','claude-opus-5-5'];
+let settings = {backendUrl:'', model:DEFAULT_MODEL, analyst:''};
 let pending = null;          // signal being reviewed in Tab 2
 let editingSignal = null;    // existing signal being edited (anyone can edit, any time)
 let pendingSource = null;    // captured source for re-analysis
@@ -1306,17 +1380,13 @@ async function fetchSignals(announce){
       signals = j.signals.map(normalizeSignal); saveSignals();
       if(Array.isArray(j.notes)) notes = j.notes;
       if(j.sense){ const ps = parseSense(j.sense); if(ps) sense = ps; }
-      if(Array.isArray(j.briefs)){ briefs = j.briefs; }
-      if(j.intel){ const pi = parseIntel(j.intel); if(pi) intel = pi; }
       renderStats();
       const active = document.querySelector('.pane.on');
       if(active && active.id==='pane-radar') renderRadar();
       if(active && active.id==='pane-triangle2') renderTriangle();
       if(active && (active.id==='pane-radar' || active.id==='pane-triangle2')) renderBoard();
       if(active && active.id==='pane-scenarios') renderScenSources();
-      if(active && active.id==='pane-briefs') renderBriefs();
       if(active && active.id==='pane-scan') renderScanSetup();
-      if(active && active.id==='pane-intel') renderIntel();
       if(announce) toast('Refreshed — '+signals.length+' signal'+(signals.length===1?'':'s')+' in the shared database.');
     }
   }catch(err){ if(announce) toast('Could not reach the shared database: '+err.message); }
@@ -1331,6 +1401,7 @@ function normalizeSignal(s){
 }
 function loadState(){
   const t = lsGet(LS_SETTINGS); if(t){ try{ Object.assign(settings, JSON.parse(t)||{}); }catch(e){} }
+  if(!MODELS.includes(settings.model)){ settings.model = DEFAULT_MODEL; saveSettings(); }
   const raw = lsGet(LS_SIGNALS);
   if(raw){ try{ const j = JSON.parse(raw); signals = (Array.isArray(j)? j : (j.signals||[])).map(normalizeSignal); }catch(e){} }
   if(!signals.length && !backendUrl()) signals = DEMO_SIGNALS.map(normalizeSignal);   // demo preview only when no backend is set
@@ -1398,7 +1469,7 @@ function parseAnalysis(text){
 
 /* ═════════════════════ CLAUDE API ═════════════════════ */
 async function callClaude(contentBlocks){
-  const j = await api({action:'analyze', model: settings.model||'claude-sonnet-4-5', blocks: contentBlocks});
+  const j = await api({action:'analyze', model: settings.model||DEFAULT_MODEL, blocks: contentBlocks});
   return j.text || '';
 }
 
@@ -1448,9 +1519,8 @@ function openTab(tab){
   if(tab==='radar'){ renderRadar(); renderBoard(); fetchSignals(false); }
   if(tab==='triangle2'){ renderTriangle(); renderBoard(); fetchSignals(false); }
   if(tab==='scenarios'){ renderScenarios(); fetchSignals(false); }
-  if(tab==='briefs'){ renderBriefs(); fetchSignals(false); }
   if(tab==='scan'){ renderScanSetup(); renderScanProgress(); renderScanResults(); }
-  if(tab==='intel'){ renderIntel(); if(!scSaved.length) scLoadSaved().then(renderIntel); fetchSignals(false); }
+  if(tab==='wind'){ renderWind(); fetchSignals(false); }
   if(tab==='overview' || tab==='input') renderStats();
   if(tab==='learn') renderLearn();
 }
@@ -1907,7 +1977,7 @@ document.getElementById('btn-sensemake').addEventListener('click', async ()=>{
   const btn = document.getElementById('btn-sensemake');
   btn.disabled = true; btn.textContent = 'Synthesising the scan…';
   try{
-    const j = await api({action:'sensemake', model: settings.model||'claude-sonnet-4-5',
+    const j = await api({action:'sensemake', model: settings.model||DEFAULT_MODEL,
       prompt: buildSensePrompt(), signalCount: signals.length});
     const parsed = parseSense(j);
     if(!parsed) throw new Error('The AI response could not be parsed — try again.');
@@ -2642,7 +2712,7 @@ document.getElementById('btn-sc-generate').addEventListener('click', async ()=>{
   document.getElementById('sc-generating').scrollIntoView({behavior:'smooth', block:'start'});
   try{
     const blocks = scBuildBlocks(setup).concat(await scContextBlocks(), [scTailBlock(scMethod)]);
-    const j = await api({action:'scenario_generate', model: settings.model||'claude-sonnet-4-5', blocks});
+    const j = await api({action:'scenario_generate', model: settings.model||DEFAULT_MODEL, blocks});
     const content = scNormalise(scParse(j.text), scMethod);
     if(scMethod==='2x2' && !(content.axes && content.axes.a.name)) content.axes = axes;   // keep the user's axes if the AI omitted them
     scen = {id:'sc_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), title, horizon, method: scMethod, framing, author,
@@ -2970,114 +3040,10 @@ function scDownload(set){
 }
 function renderScenarios(){ renderScenSetup(); if(!scen) renderScenWork(); scLoadSaved(); }
 
-/* ═════════════════════ v0.7 · BRIEFS · AI SCAN · FF INTELLIGENCE ═════════════════════ */
-let briefs = [];          // [{id,date,title,source,fileId,fileName,synced,markdown}]
-let selectedBrief = null;
-let intel = null;         // parsed latest intelligence pass
-let selectedPriority = null;
-let intelFilter = null;   // shift key or null
+/* ═════════════════════ v0.7 · AI SCAN ═════════════════════ */
 let scanResults = [];     // [{category, candidates:[...], searches, error}]
 let scanBusy = false;
 const LS_SCAN = 'khda_scan_v07';
-
-/* ── tiny markdown renderer (headings, lists, bold/italic, links, quotes, hr) ── */
-function mdInline(t){
-  let s = esc(t);
-  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-  s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:)!?]|$)/g, '$1<i>$2</i>');
-  s = s.replace(/(^|[\s(])_([^_\n]+)_(?=[\s.,;:)!?]|$)/g, '$1<i>$2</i>');
-  return s;
-}
-function mdToHtml(md){
-  const lines = String(md||'').replace(/\r/g,'').split('\n');
-  let out = '', para = [], list = null;
-  const flushP = ()=>{ if(para.length){ out += '<p>'+mdInline(para.join(' '))+'</p>'; para=[]; } };
-  const flushL = ()=>{ if(list){ out += '<'+list.tag+'>'+list.items.map(i=>'<li>'+mdInline(i)+'</li>').join('')+'</'+list.tag+'>'; list=null; } };
-  lines.forEach(raw=>{
-    const l = raw.trimEnd();
-    let m;
-    if(!l.trim()){ flushP(); flushL(); return; }
-    if((m = l.match(/^(#{1,4})\s+(.*)$/))){ flushP(); flushL(); const n=Math.min(3,m[1].length); out += '<h'+n+'>'+mdInline(m[2])+'</h'+n+'>'; return; }
-    if(/^(---|\*\*\*|___)\s*$/.test(l)){ flushP(); flushL(); out += '<hr>'; return; }
-    if((m = l.match(/^\s*[-*•]\s+(.*)$/))){ flushP(); if(!list||list.tag!=='ul'){ flushL(); list={tag:'ul',items:[]}; } list.items.push(m[1]); return; }
-    if((m = l.match(/^\s*\d+[.)]\s+(.*)$/))){ flushP(); if(!list||list.tag!=='ol'){ flushL(); list={tag:'ol',items:[]}; } list.items.push(m[1]); return; }
-    if((m = l.match(/^>\s?(.*)$/))){ flushP(); flushL(); out += '<blockquote>'+mdInline(m[1])+'</blockquote>'; return; }
-    if(list && /^\s{2,}/.test(raw)){ list.items[list.items.length-1] += ' '+l.trim(); return; }
-    flushL(); para.push(l.trim());
-  });
-  flushP(); flushL();
-  return out;
-}
-function wordCount(t){ return String(t||'').trim().split(/\s+/).filter(Boolean).length; }
-function latestBrief(){ return briefs.length ? briefs[0] : null; }
-
-/* ── Risk & Foresight tab ── */
-function renderBriefs(){
-  const rows = document.getElementById('br-rows');
-  const sorted = briefs.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  rows.innerHTML = sorted.map(b=>'<tr class="'+(selectedBrief&&selectedBrief.id===b.id?'sel':'')+'" onclick="openBrief(\''+esc(b.id)+'\')">'
-    + '<td class="bt-d">'+esc(b.date||'—')+'</td><td class="bt-t">'+esc(b.title)+'</td>'
-    + '<td><span class="chip'+(b.source==='drive'?' d4':'')+'">'+(b.source==='drive'?'Drive':'Pasted')+'</span></td>'
-    + '<td class="bt-d">'+wordCount(b.markdown)+'</td></tr>').join('');
-  const empty = document.getElementById('br-empty');
-  empty.style.display = sorted.length ? 'none' : '';
-  empty.textContent = 'No briefs yet — press "Sync from Drive" to pull the briefs the scheduled task has uploaded, or paste one in.';
-  if(selectedBrief && !briefs.find(b=>b.id===selectedBrief.id)) selectedBrief = null;
-}
-function openBrief(id){
-  const b = briefs.find(x=>x.id===id); if(!b) return;
-  selectedBrief = b; renderBriefs();
-  document.getElementById('br-reader').innerHTML =
-    '<div class="br-actions"><span class="chip m">'+esc(b.date||'')+'</span>'
-    + '<span class="chip">'+(b.source==='drive'? 'Synced from Drive · '+esc(b.fileName||'') : 'Pasted into the platform')+'</span>'
-    + '<span style="flex:1"></span>'
-    + '<button class="btn sm" onclick="scanFromBrief(\''+esc(b.id)+'\')">🔍 Scan for signals from this brief</button>'
-    + '<button class="btn sm" onclick="downloadBrief(\''+esc(b.id)+'\')">⬇ .md</button>'
-    + '<button class="btn sm ghost" style="color:var(--red)" onclick="deleteBrief(\''+esc(b.id)+'\')">Delete</button></div>'
-    + '<div class="md">'+mdToHtml(b.markdown)+'</div>';
-  if(innerWidth<=1200) document.getElementById('br-reader').scrollIntoView({behavior:'smooth', block:'start'});
-}
-function downloadBrief(id){
-  const b = briefs.find(x=>x.id===id); if(!b) return;
-  const blob = new Blob([b.markdown],{type:'text/markdown;charset=utf-8'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = (b.fileName && /\.md$/i.test(b.fileName)) ? b.fileName : 'Risk_Foresight_Brief_'+(b.date||'')+'.md';
-  a.click(); URL.revokeObjectURL(a.href);
-}
-async function deleteBrief(id){
-  const b = briefs.find(x=>x.id===id); if(!b) return;
-  if(!confirm('Remove "'+b.title+'" from the platform? (The Drive file is not touched — it will be re-synced unless you also remove it there.)')) return;
-  if(backendUrl()) api({action:'brief_delete', id}).catch(err=>toast('Warning — not removed from the database: '+err.message));
-  briefs = briefs.filter(x=>x.id!==id); selectedBrief=null; renderBriefs();
-  document.getElementById('br-reader').innerHTML='<div class="det-empty">Brief removed.</div>';
-}
-document.getElementById('btn-br-sync').addEventListener('click', async ()=>{
-  if(!backendUrl()){ toast('Backend not configured — sync needs the shared database.'); return; }
-  const btn = document.getElementById('btn-br-sync'); btn.disabled=true; btn.textContent='Syncing…';
-  try{
-    const j = await api({action:'brief_sync'});
-    briefs = j.briefs||briefs; renderBriefs(); renderScanSetup();
-    toast(j.added ? 'Synced '+j.added+' new brief'+(j.added===1?'':'s')+' from Drive.' : 'Drive folder checked — nothing new ('+(j.seen||0)+' file'+(j.seen===1?'':'s')+' seen).');
-  }catch(err){ toast('Sync failed: '+err.message); }
-  btn.disabled=false; btn.textContent='⟳ Sync from Drive';
-});
-document.getElementById('btn-br-paste').addEventListener('click', ()=>{ const p=document.getElementById('br-paste'); p.style.display = p.style.display==='none'? '' : 'none'; });
-document.getElementById('btn-br-p-cancel').addEventListener('click', ()=>{ document.getElementById('br-paste').style.display='none'; });
-document.getElementById('btn-br-p-save').addEventListener('click', async ()=>{
-  const md = document.getElementById('br-p-md').value.trim(); if(!md){ toast('Paste the brief text first.'); return; }
-  const brief = {title: document.getElementById('br-p-title').value.trim(), date: document.getElementById('br-p-date').value.trim(), markdown: md};
-  if(!brief.title){ brief.title = ((md.match(/^#\s+(.+)$/m)||[])[1]||'Risk & Foresight brief').trim(); }
-  if(!brief.date){ const m = md.match(/(20\d\d)-(\d\d)-(\d\d)/); brief.date = m? m[0] : new Date().toISOString().slice(0,10); }
-  try{
-    if(backendUrl()){ const j = await api({action:'brief_submit', brief}); briefs = j.briefs||briefs; }
-    else { briefs.unshift({id:'b_l'+Date.now().toString(36), source:'manual', synced:new Date().toISOString(), ...brief}); }
-    ['br-p-md','br-p-title','br-p-date'].forEach(i=>document.getElementById(i).value='');
-    document.getElementById('br-paste').style.display='none';
-    renderBriefs(); renderScanSetup(); toast('Brief added.');
-  }catch(err){ toast('Could not save the brief: '+err.message); }
-});
 
 /* ── AI Scan ── */
 const STIR_DEF = {
@@ -3099,24 +3065,11 @@ function renderScanSetup(){
     return '<label><input type="checkbox" data-c="'+c+'"'+(scanCats.has(c)?' checked':'')+'> '+c+'<span class="cg-n" title="signals already in the scan">'+(n||'')+'</span></label>'; }).join('');
   wrap.querySelectorAll('input').forEach(cb=>cb.addEventListener('change', ()=>{ if(cb.checked) scanCats.add(cb.dataset.c); else scanCats.delete(cb.dataset.c); scanCount(); }));
   scanCount();
-  const sel = document.getElementById('scan-brief');
-  const cur = sel.value;
-  sel.innerHTML = briefs.length ? briefs.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.date||'')+' · '+esc(b.title.slice(0,60))+'</option>').join('') : '<option value="">(no briefs on the platform yet)</option>';
-  if(cur && briefs.find(b=>b.id===cur)) sel.value = cur;
-  document.getElementById('scan-brief-wrap').style.display = document.getElementById('scan-use-brief').checked ? '' : 'none';
   document.getElementById('scan-api-missing').style.display = backendUrl()? 'none' : '';
 }
 function scanCount(){ document.getElementById('scan-cat-count').textContent = scanCats.size ? scanCats.size+' of '+STIR.length : ''; }
 document.getElementById('scan-cat-all').addEventListener('click', ()=>{ scanCats = new Set(STIR); renderScanSetup(); });
 document.getElementById('scan-cat-none').addEventListener('click', ()=>{ scanCats.clear(); renderScanSetup(); });
-document.getElementById('scan-use-brief').addEventListener('change', renderScanSetup);
-function scanFromBrief(id){
-  document.getElementById('scan-use-brief').checked = true; renderScanSetup();
-  document.getElementById('scan-brief').value = id;
-  document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='scan'));
-  document.querySelectorAll('.pane').forEach(pn=>pn.classList.toggle('on', pn.id==='pane-scan'));
-  toast('Scan set up to cross-reference this brief — choose categories and run.');
-}
 function scanPrompt(cat, opts){
   const existing = signals.map(s=>'- '+s.title+(s.url? ' ('+s.url+')':'')).slice(0,150).join('\n');
   let p = `You are a horizon scanner for the KHDA Future Foresight team (Knowledge and Human Development Authority, Dubai). Your job is to find NEW candidate signals for Dubai's learner-centric education ecosystem — nurseries, private schools, higher education institutions, vocational & training institutes — using web search.
@@ -3132,13 +3085,6 @@ STRONG vs WEAK SIGNALS — the team deliberately scans for BOTH, so return a ran
 ${opts.mix==='weak' ? 'MIX FOR THIS SCAN: lean weak — at least two-thirds of the candidates should be weak signals, with at least one strong signal for contrast.' : opts.mix==='strong' ? 'MIX FOR THIS SCAN: lean strong — at least two-thirds of the candidates should be strong signals, with at least one weak signal for contrast.' : 'MIX FOR THIS SCAN: balanced — roughly half strong and half weak (never all one kind when returning two or more).'}
 For every candidate state explicitly whether it is strong or weak and WHY, using the three tests above (evidence · perceptibility · clarity of impact). Search accordingly: for strong signals look at reputable news, regulators, ministries, international organisations and major studies; for weak signals deliberately search niche, specialist and adjacent-sector sources, pilots, preprints, local reporting and unusual places.
 `;
-  if(opts.brief){
-    p += `\nCONTEXT — the team's latest Risk & Foresight brief (${opts.brief.date}, "${opts.brief.title}") is below. Use it to understand what is already known: look for signals the brief does NOT cover, or that extend, complicate or contradict it — especially in the ${cat} category. Do not simply repeat the brief's items.
-"""
-${String(opts.brief.markdown).slice(0, 9000)}
-"""
-`;
-  }
   if(existing) p += `\nSIGNALS ALREADY IN THE LIBRARY (do not duplicate these):\n${existing}\n`;
   p += `
 Use web search (up to ${SCAN_MAX_SEARCHES_UI} searches). Then respond with ONLY valid JSON, no markdown fences, no commentary, matching exactly:
@@ -3166,9 +3112,7 @@ document.getElementById('btn-scan-run').addEventListener('click', async ()=>{
   if(scanBusy) return;
   if(!scanCats.size){ toast('Pick at least one category.'); return; }
   if(!backendUrl()){ toast('Backend not configured — the AI scan needs the shared database.'); return; }
-  const useBrief = document.getElementById('scan-use-brief').checked;
-  const brief = useBrief ? briefs.find(b=>b.id===document.getElementById('scan-brief').value) || latestBrief() : null;
-  const opts = {focus: document.getElementById('scan-focus').value.trim(), window: document.getElementById('scan-window').value, n: parseInt(document.getElementById('scan-n').value,10)||3, mix: document.getElementById('scan-mix').value, brief};
+  const opts = {focus: document.getElementById('scan-focus').value.trim(), window: document.getElementById('scan-window').value, n: parseInt(document.getElementById('scan-n').value,10)||3, mix: document.getElementById('scan-mix').value};
   const cats = STIR.filter(c=>scanCats.has(c));
   scanBusy = true; const btn = document.getElementById('btn-scan-run'); btn.disabled=true; btn.textContent='Scanning…';
   scanResults = cats.map(c=>({category:c, candidates:[], status:'queued'}));
@@ -3176,7 +3120,7 @@ document.getElementById('btn-scan-run').addEventListener('click', async ()=>{
   for(const r of scanResults){
     r.status='run'; renderScanProgress();
     try{
-      const j = await api({action:'scan', model: settings.model||'claude-sonnet-4-5', prompt: scanPrompt(r.category, opts)});
+      const j = await api({action:'scan', model: settings.model||DEFAULT_MODEL, prompt: scanPrompt(r.category, opts)});
       r.candidates = scanParse(j.text); r.searches = j.searches||0; r.status='done';
     }catch(err){ r.status='err'; r.error = String(err.message||err); }
     renderScanProgress(); renderScanResults();
@@ -3232,7 +3176,7 @@ function sendToInput(ri,ci){
 }
 function loadScanCache(){ try{ const j = JSON.parse(lsGet(LS_SCAN)||'null'); if(j && Array.isArray(j.results)){ scanResults = j.results; } }catch(e){} }
 
-/* ── Future Foresight Intelligence ── */
+/* ── KHDA priorities · shifts · core scenario set (used by Wind-tunneling) ── */
 const SHIFTS = {
   resilience:{n:1, name:'Resilience', short:'From episodic response to standing capability', desc:'The single biggest structural change in the portfolio: sector resilience becomes a standalone priority (the regulatory-framework priority folds into it). Command & control, crisis communications, institutional safety, FlexiReg and Brand Dubai become standing capabilities.'},
   wellbeing:{n:2, name:'Wellbeing', short:'Widens from students to the whole system', desc:'Extends to educators, parents and KHDA\'s own staff; from adjacent programme to precondition for quality. Dubai Education Wellbeing Strategy, All Rise rescoped for educators, KHDA staff wellbeing programme.'},
@@ -3309,191 +3253,448 @@ const NEW_NORMAL = {
   wind:{accelerate:'Where volatility raises the return — digital, AI and hybrid learning capability; learner and educator wellbeing infrastructure; data and intelligence systems; regulatory flexibility instruments; capacity building and a home-grown educator model.', maintain:'Where the logic is untouched — quality of teaching and learning across all learner-journey phases; Emirati identity, language and values; inclusion; the learner-experience goals that define E33\'s core promise.', recalibrate:'Where assumptions changed — volumetric growth targets built on uninterrupted regional stability; education-tourism and new-campus timelines; initiatives premised on a rapid return to trend, re-baselined to the oscillating demand curve with review gates each September.'}
 };
 function priorityByN(n){ return PRIORITIES.find(p=>p.n===n); }
-function parseIntel(raw){
-  if(!raw) return null;
-  try{
-    let txt = String(raw.text||raw).replace(/^```json\s*/i,'').replace(/^```\s*/,'').replace(/```\s*$/,'').trim();
-    const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); txt = txt.slice(a, b+1);
-    const j = JSON.parse(txt);
-    if(!Array.isArray(j.priorities)) return null;
-    return {generated: raw.generated||'', counts: raw.counts||'', overview: j.overview||'', shifts: j.shifts||[], priorities: j.priorities, khdaScenarios: j.khdaScenarios||[], newNormal: j.newNormal||null};
-  }catch(e){ return null; }
-}
-function intelDigest(){
-  const sigs = signals.map(s=>({id:s.id, title:s.title, date:s.date, stir:s.stir, sectors:s.sectors, primary:s.desig1, summary:s.summary, implications:(s.implications||'').slice(0,600)}));
-  const its = senseItems().map(it=>({id:it.id, kind:it.kind, title:it.title, description:it.description, strength:it.strength}));
-  const sets = scSaved.map(r=>{ let c={}; try{ c = typeof r.json==='string'? JSON.parse(r.json) : (r.json||{}); }catch(e){}
-    return {id:r.id, title:r.title, method:(METHODS[r.method]||{}).name||r.method, horizon:r.horizon, scenarios:(c.scenarios||[]).map(s=>({title:s.title, tagline:s.tagline, implications:String(s.implications||'').slice(0,500)})), strategic:String(c.strategic||'').slice(0,800)}; });
-  const brs = briefs.slice(0,2).map(b=>({id:b.id, date:b.date, title:b.title, text:String(b.markdown).slice(0,7000)}));
-  return {sigs, its, sets, brs};
-}
-function intelPrompt(d){
-  const pri = PRIORITIES.map(p=>({n:p.n, title:p.title, aspiration:(ASPIRATIONS.find(a=>a.ns.includes(p.n))||{}).name, group:(ASPIRATIONS.find(a=>a.ns.includes(p.n))||{}).group, shifts:p.shifts, gameChangers:p.gc, success2026:p.s26, owner:p.owner}));
-  return `You are supporting the KHDA Future Foresight team (Knowledge and Human Development Authority, Dubai). Produce a FUTURE FORESIGHT INTELLIGENCE pass: cross-reference everything on the team's signals platform with KHDA's 2026–27 priorities, and read the whole picture against KHDA's four planning scenarios.
 
-KHDA 2026–27 PRIORITIES (E33 sector priorities 1–12, "The Engine" enablers 13–19), with game-changers and what success looks like by end-2026 (JSON):
-${JSON.stringify(pri)}
+/* ═════════════════════ v0.9 · WIND-TUNNELING ═════════════════════ */
+/* Tests one policy / strategy / priority against a scenario set through four lenses (viability · process · capabilities ·
+   how to strengthen — the UNDP GCPSE grid), then reads across the scenarios: robust core, contingent elements, fragile
+   elements, a posture (accelerate / maintain / recalibrate) and a strengthened version. AI drafts through the existing
+   'analyze' backend action (one small call per scenario, then one synthesis call); every cell is editable. Runs are
+   saved to the platform for everyone (backend actions windtunnel_save / _list / _delete, sheet "WindTunnel"), with a
+   copy in this browser as a fallback, and can be downloaded as a standalone HTML page. */
+const LS_WIND = 'khda_wind_v09';
+const WT_TYPES = ['Policy','Strategy','Priority','Programme','Regulation','Identity'];
+const WT_LENSES = [
+  {key:'viability', name:'Viability', q:'Is it viable in this scenario? Why, or why not? Does it achieve its objectives?'},
+  {key:'process', name:'Process', q:'What happens to the planning, policy-development and delivery process in this scenario?'},
+  {key:'capabilities', name:'Capabilities', q:'Do we have the people, skills and culture to survive and thrive here? Is our organisational culture an asset or a weakness?'},
+  {key:'strengthen', name:'How to strengthen', q:'How would you strengthen it so that it has impact in this scenario?', list:true}
+];
+const WT_VERDICT = {holds:{label:'Holds', cls:'ok'}, adapt:{label:'Holds with adaptation', cls:'ad'}, breaks:{label:'Breaks', cls:'no'}};
+const WT_POSTURE = {
+  accelerate:{label:'Accelerate', cls:'d2', d:'The core is robust and the scenarios raise its value — move faster or go further.'},
+  maintain:{label:'Maintain', cls:'d4', d:'The logic holds across the scenarios — continue as designed, and keep watching.'},
+  recalibrate:{label:'Recalibrate', cls:'d3', d:'Key assumptions fail in one or more scenarios — redesign or re-baseline before committing further.'}
+};
+let wt = null;                 // the open run
+let wtMode = 'edit';
+let wtBusy = false;
+let wtSetId = 'khda';
+let wtSel = null;              // Set of selected scenario keys for the chosen set (null = default)
+let wtCustom = [{name:'',desc:''},{name:'',desc:''},{name:'',desc:''},{name:'',desc:''}];
+let wtSetsLoaded = false;
 
-THE FOUR SHIFTS that define the new emphasis of the portfolio (JSON):
-${JSON.stringify(Object.entries(SHIFTS).map(([k,v])=>({key:k, name:v.name, meaning:v.short+'. '+v.desc})))}
-
-KHDA'S CORE SCENARIO SET — possibilities, not predictions ("A New Normal?" deck, July 2026; JSON):
-${JSON.stringify(KHDA_SCENARIOS.map(s=>({key:s.key, name:s.name, description:s.desc, confirmedBy:s.ewi})))}
-
-THE FOCAL SCENARIO — THE NEW NORMAL. This tab is read primarily against this scenario: persistent uncertainty as the operating environment rather than an interruption to it; the question is how Dubai's education ecosystem thrives in it, not merely survives. Its five structural features, 2026–2036 timeline, five early-warning indicators (with thresholds), the five enabling pillars and the E33 wind-tunnel categories are (JSON):
-${JSON.stringify({features:NEW_NORMAL.features, timeline:NEW_NORMAL.timeline, indicators:NEW_NORMAL.indicators, decisionGate:NEW_NORMAL.gate, pillars:NEW_NORMAL.pillars, valueProposition:NEW_NORMAL.valueProp, windTunnel:NEW_NORMAL.wind})}
-
-PLATFORM CONTENT
-Signals (Futures Triangle v1.0 analyses; ${d.sigs.length}):
-${JSON.stringify(d.sigs)}
-Triangle v2.0 sensemaking items — Drivers, Uncertainties, Narratives (${d.its.length}):
-${JSON.stringify(d.its)}
-Scenario sets developed by the team (${d.sets.length}):
-${JSON.stringify(d.sets)}
-Risk & Foresight briefs (latest ${d.brs.length}, trimmed):
-${JSON.stringify(d.brs)}
-
-TASK
-For EVERY one of the 19 priorities, assess how the platform's content bears on it. Be honest: many enablers (13–19) will have thin or no evidence — give those low relevance and a short reading rather than padding. relevance (0–100) = how much the current scan has to say about this priority (80+ = several strong, directly relevant items; below 25 = little or nothing). Cite only ids that exist in the content above. Then give one reading per shift and one per KHDA scenario (what in the scan supports, strengthens or undermines that scenario, and which priorities it would stress most).
-Then the NEW NORMAL reading — the heart of this pass: (a) a persistence reading: does the scan, taken together, look like oscillation settling into a condition, or like movement toward Slingshot or The Road? (b) each of the five early-warning indicators: what the scan's evidence says relative to its threshold, and whether it supports, contradicts or is silent on persistence (cite ids; be explicit when the platform has no evidence for an indicator — many thresholds depend on registration and market data the scan does not hold); (c) each of the five pillars: what the signals, items, scenarios and briefs imply for it; (d) the E33 wind-tunnel: for EVERY priority 1–19, under the New Normal should KHDA accelerate, maintain or recalibrate it, in one sentence of justification grounded in the scan.
-
-Write for KHDA leadership: specific, evidence-led, British spelling, no hype. Plain paragraphs; for bullet-style fields put one item per line.
-Respond with ONLY valid JSON, no markdown fences, matching exactly:
-{"overview":"220-300 words: the headline intelligence — what the scan, taken together, says about the 2026-27 portfolio, where the pressure is concentrating, and the two or three things leadership should notice",
- "shifts":[{"key":"resilience|wellbeing|talent|evidence","reading":"110-150 words","priorityNs":[n,...]}],
- "priorities":[{"n":1,"relevance":0,"reading":"80-140 words on what the scan says for this priority and its game-changers","risks":"2-4 lines, one per line","opportunities":"2-4 lines, one per line","watch":"2-4 signposts, one per line","signalIds":["..."],"senseIds":["D1","U2"],"scenarioIds":["..."],"briefIds":["..."]}],
- "khdaScenarios":[{"key":"slingshot|three-steps|new-normal|the-road","reading":"90-130 words","evidence":["signal or item ids"],"priorityNs":[n,...]}],
- "newNormal":{"reading":"180-240 words persistence reading","indicators":[{"key":"duration|plateau|band|adaptation|desensitisation","direction":"supports|contradicts|silent","evidence":"60-100 words on what the scan says relative to the threshold","ids":["..."]}],"pillars":[{"key":"continuity|absorbers|ecce|consolidation|wellbeing","reading":"70-110 words","ids":["..."]}],"wind":[{"n":1,"posture":"accelerate|maintain|recalibrate","why":"one sentence"}]}}
-Include all 19 priorities in numerical order.`;
-}
-document.getElementById('btn-intel-gen').addEventListener('click', async ()=>{
-  if(!signals.length && !briefs.length){ toast('Nothing to cross-reference yet — add signals or briefs first.'); return; }
-  if(!backendUrl()){ toast('Backend not configured — the intelligence pass needs the shared database.'); return; }
-  const btn = document.getElementById('btn-intel-gen'); btn.disabled=true; btn.textContent='Cross-referencing the platform with the priorities… (2–3 min)';
-  try{
-    if(!scSaved.length) await scLoadSaved();
-    const d = intelDigest();
-    const counts = d.sigs.length+' signals · '+d.its.length+' v2.0 items · '+d.sets.length+' scenario sets · '+d.brs.length+' briefs';
-    const j = await api({action:'intel_generate', model: settings.model||'claude-sonnet-4-5', prompt: intelPrompt(d), counts});
-    const parsed = parseIntel(j);
-    if(!parsed) throw new Error('The AI response could not be parsed — try again.');
-    intel = parsed; selectedPriority=null; renderIntel();
-    toast('Intelligence pass updated — shared with everyone.');
-  }catch(err){ toast('Intelligence pass failed: '+err.message); }
-  btn.disabled=false; btn.textContent='⟳ Generate intelligence pass';
-});
-function intelFor(n){ return intel ? (intel.priorities||[]).find(p=>Number(p.n)===n) : null; }
-function renderIntel(){
-  document.getElementById('intel-meta').textContent = intel
-    ? 'Last generated '+String(intel.generated).slice(0,10)+(intel.counts? ' from '+intel.counts:'') : 'Not yet generated for this scan';
-  // filters
-  document.getElementById('intel-filters').innerHTML = '<button class="fchip'+(intelFilter===null?' on':'')+'" data-f="">All priorities</button>'
-    + Object.entries(SHIFTS).map(([k,v])=>'<button class="fchip'+(intelFilter===k?' on':'')+'" data-f="'+k+'">Shift '+v.n+' · '+v.name+'</button>').join('');
-  document.querySelectorAll('#intel-filters .fchip').forEach(b=>b.addEventListener('click', ()=>{ intelFilter = b.dataset.f||null; renderIntel(); }));
-  const ov = document.getElementById('intel-overview');
-  if(intel && intel.overview){ ov.style.display=''; ov.innerHTML = '<div class="sec" style="margin-top:0">Headline intelligence</div>'+scPara(intel.overview); } else ov.style.display='none';
-  // shifts
-  document.getElementById('intel-shifts').innerHTML = Object.entries(SHIFTS).map(([k,v])=>{
-    const r = intel ? (intel.shifts||[]).find(s=>s.key===k) : null;
-    return '<div class="shift" style="border-top-color:'+({resilience:C.d3,wellbeing:C.d2,talent:C.d1,evidence:C.d4})[k]+'"><div class="sf-k">Shift '+v.n+'</div><div class="sf-h">'+v.name+'</div>'
-      + '<div class="sf-t">'+(r? esc(r.reading) : '<i>'+esc(v.short)+'.</i> '+esc(v.desc))+'</div>'
-      + (r && r.priorityNs && r.priorityNs.length ? '<div class="det-meta" style="margin-top:8px">'+r.priorityNs.map(n=>'<span class="chip" style="cursor:pointer" onclick="selectPriority('+Number(n)+')">P'+Number(n)+'</span>').join('')+'</div>':'')
-      + '</div>';
-  }).join('');
-  // table
-  const rows = document.getElementById('intel-rows');
-  let html = '';
-  ASPIRATIONS.forEach(a=>{
-    const ps = a.ns.map(priorityByN).filter(p=> !intelFilter || p.shifts.includes(intelFilter));
-    if(!ps.length) return;
-    html += '<tr class="asp"><td colspan="6">'+esc(a.group)+' · '+esc(a.name)+'</td></tr>';
-    ps.forEach(p=>{
-      const r = intelFor(p.n);
-      const rel = r ? Math.max(0,Math.min(100,Number(r.relevance)||0)) : null;
-      const ev = r ? '<span class="ev"><b>'+(r.signalIds||[]).length+'</b> sig · <b>'+(r.senseIds||[]).length+'</b> v2 · <b>'+(r.scenarioIds||[]).length+'</b> sc · <b>'+(r.briefIds||[]).length+'</b> br</span>' : '<span class="ev" style="color:var(--tx3)">—</span>';
-      html += '<tr class="pr'+(selectedPriority===p.n?' sel':'')+'" onclick="selectPriority('+p.n+')"><td class="pn">'+p.n+'</td>'
-        + '<td class="pt">'+esc(p.title)+'<small>'+esc(p.gc.join(' · '))+'</small></td>'
-        + '<td><div class="tagline-chips">'+p.shifts.map(s=>'<span class="chip sh-'+s+'">'+SHIFTS[s].name+'</span>').join('')+'</div></td>'
-        + '<td>'+(rel===null? '<span class="ev" style="color:var(--tx3)">not run</span>' : '<div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:'+rel+'%"></i></div><span class="ev">'+rel+'</span></div>')+'</td>'
-        + '<td>'+ev+'</td><td>'+postureChip(p.n)+'</td><td class="ev" style="color:var(--tx3)">'+esc(p.owner)+'</td></tr>';
-    });
+/* ── scenario sets available to the tunnel ── */
+function wtSets(){
+  const out = [{id:'khda', title:'KHDA core scenario set · "A New Normal?" (July 2026)', note:'The four scenarios of the July 2026 work. The New Normal is the focal scenario.',
+    scenarios: KHDA_SCENARIOS.map(s=>({key:s.key, name:s.name, sub:s.sub, desc:s.desc+' Early signs: '+s.ewi}))}];
+  (scSaved||[]).forEach(r=>{
+    let c = null; try{ c = typeof r.json==='string' ? JSON.parse(r.json) : r.json; }catch(e){}
+    if(!c || !Array.isArray(c.scenarios) || !c.scenarios.length) return;
+    out.push({id:'set:'+r.id, title:r.title+' · '+((METHODS[r.method]||{}).name||r.method)+' · '+(r.horizon||''), note:'A scenario set saved in the Scenarios tab'+(r.author? ' by '+r.author:'')+'.',
+      scenarios: c.scenarios.map((s,i)=>({key:'s'+i, name:String(s.title||('Scenario '+(i+1))), sub:String(s.tagline||''),
+        desc:(String(s.narrative||'').slice(0,1800)+(s.implications? '\nImplications: '+String(s.implications).slice(0,600):'')).trim()}))});
   });
-  rows.innerHTML = html;
-  renderNewNormal();
-  // KHDA scenarios
-  document.getElementById('intel-ksc').innerHTML = KHDA_SCENARIOS.map(s=>{
-    const r = intel ? (intel.khdaScenarios||[]).find(x=>x.key===s.key) : null;
-    return '<div class="ksc"'+(s.key==='new-normal'? ' style="border-color:var(--m);background:var(--ml)"':'')+'><div class="k-n">'+s.n+(s.key==='new-normal'? ' · FOCAL':'')+'</div><div class="k-h">'+s.name+'</div><div class="k-s">'+esc(s.sub)+'</div>'
-      + '<div class="k-t">'+(r? esc(r.reading) : esc(s.desc))+'</div>'
-      + (r ? '<div class="det-meta" style="margin-top:8px">'+(r.priorityNs||[]).map(n=>'<span class="chip" style="cursor:pointer" onclick="selectPriority('+Number(n)+')">P'+Number(n)+'</span>').join('')+(r.evidence||[]).map(id=>evChip(id)).join('')+'</div>' : '')
-      + '</div>';
-  }).join('');
-  if(selectedPriority) renderPriorityDetail();
+  out.push({id:'custom', title:'Your own scenarios — type them in', note:'Name two to four scenarios and describe each in a few sentences.', scenarios:[]});
+  return out;
 }
-function evChip(id){
-  const sg = signals.find(x=>x.id===id); if(sg) return '<span class="chip" style="cursor:pointer" title="'+esc(sg.title)+'" onclick="openLib(\''+esc(id)+'\')">'+esc(sg.title.slice(0,42))+(sg.title.length>42?'…':'')+'</span>';
-  const it = senseItems().find(x=>x.id===id); if(it) return '<span class="chip" style="color:'+D2_COLOR[it.kind]+'" title="'+esc(it.title)+'">'+esc(it.id)+' · '+esc(it.title.slice(0,36))+'</span>';
-  const st = scSaved.find(x=>x.id===id); if(st) return '<span class="chip m" style="cursor:pointer" title="scenario set" onclick="scOpenFromIntel(\''+esc(id)+'\')">'+esc(st.title.slice(0,40))+'</span>';
-  const br = briefs.find(x=>x.id===id); if(br) return '<span class="chip d4" style="cursor:pointer" onclick="openBriefFromIntel(\''+esc(id)+'\')">Brief · '+esc(br.date||'')+'</span>';
-  return '<span class="chip">'+esc(id)+'</span>';
+function wtCurrentSet(){ const sets = wtSets(); return sets.find(s=>s.id===wtSetId) || sets[0]; }
+function wtChosenScenarios(){
+  const set = wtCurrentSet();
+  if(set.id==='custom') return wtCustom.map((c,i)=>({key:'c'+i, name:c.name.trim(), sub:'', desc:c.desc.trim()})).filter(c=>c.name);
+  return set.scenarios.filter(s=>!wtSel || wtSel.has(s.key));
 }
-function scOpenFromIntel(id){ document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='scenarios')); document.querySelectorAll('.pane').forEach(pn=>pn.classList.toggle('on', pn.id==='pane-scenarios')); renderScenarios(); scOpen(id); }
-function openBriefFromIntel(id){ document.querySelectorAll('.tb-tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='briefs')); document.querySelectorAll('.pane').forEach(pn=>pn.classList.toggle('on', pn.id==='pane-briefs')); renderBriefs(); openBrief(id); }
-const POSTURE = {accelerate:{label:'Accelerate', cls:'d2'}, maintain:{label:'Maintain', cls:'d4'}, recalibrate:{label:'Recalibrate', cls:'d3'}};
-function windFor(n){ return intel && intel.newNormal ? (intel.newNormal.wind||[]).find(w=>Number(w.n)===n) : null; }
-function postureChip(n){ const w = windFor(n); if(!w || !POSTURE[w.posture]) return '<span class="ev" style="color:var(--tx3)">—</span>'; return '<span class="chip '+POSTURE[w.posture].cls+'" title="'+esc(w.why||'')+'">'+POSTURE[w.posture].label+'</span>'; }
-function intelIsStale(){ return !!(intel && intel.khdaScenarios && intel.khdaScenarios.length && !intel.khdaScenarios.some(x=>KHDA_SCENARIOS.find(k=>k.key===x.key))); }
-function renderNewNormal(){
-  const nn = intel ? intel.newNormal : null;
-  const wrap = document.getElementById('intel-nn');
-  const DIR = {supports:{t:'supports persistence', c:'var(--grn)', bg:'var(--grnl)'}, contradicts:{t:'contradicts', c:'var(--red)', bg:'var(--redl)'}, silent:{t:'no evidence on the platform', c:'var(--tx3)', bg:'var(--sur2)'}};
-  let h = '';
-  if(intelIsStale()) h += '<div class="api-warn"><b>The scenario family changed</b> (July 2026 "A New Normal?" deck) — the stored intelligence pass still reads against the June set. Regenerate the pass to update the scenario readings and the New Normal section.</div>';
-  h += '<div class="card" style="margin-bottom:12px"><div class="grid2">'
-    + '<div><div class="sec" style="margin-top:0">Persistence reading</div>'+(nn && nn.reading ? scPara(nn.reading) : '<div class="det-empty">Run the intelligence pass to read the scan against the New Normal: is oscillation settling into a condition, or moving toward Slingshot or The Road?</div>')+'</div>'
-    + '<div><div class="sec" style="margin-top:0">Five structural features</div>'+NEW_NORMAL.features.map((f,i)=>'<div class="simp"><div class="simp-h" style="cursor:default">'+(i+1)+' · '+esc(f.name)+'</div><div class="simp-t">'+esc(f.desc)+'</div></div>').join('')+'</div>'
-    + '</div></div>';
-  // indicators
-  h += '<div class="card" style="margin-bottom:12px"><div class="sec" style="margin-top:0">Early-warning indicators · confirming persistence <span class="sec-note">thresholds proposed against the July 2026 baseline; the scan rarely holds the registration or market data behind them — so "no evidence" is an honest reading</span></div>'
-    + '<table class="pr-table"><thead><tr><th>Indicator</th><th>Threshold that signals the New Normal</th><th>What the scan says</th></tr></thead><tbody>'
-    + NEW_NORMAL.indicators.map(ind=>{ const r = nn ? (nn.indicators||[]).find(x=>x.key===ind.key) : null; const d = r && DIR[r.direction] ? DIR[r.direction] : null;
-        return '<tr><td class="pt" style="width:150px">'+esc(ind.name)+'<small>'+esc(ind.source)+'</small></td><td style="font-size:11.5px;color:var(--tx2);line-height:1.5">'+esc(ind.threshold)+'</td>'
-          + '<td style="font-size:11.5px;line-height:1.5">'+(r? '<span class="chip" style="background:'+d.bg+';color:'+d.c+';margin-bottom:5px">'+d.t+'</span><div style="color:var(--tx2)">'+esc(r.evidence||'')+'</div>'+((r.ids||[]).length? '<div class="det-meta" style="margin-top:5px">'+r.ids.map(evChip).join('')+'</div>':'') : '<span class="ev" style="color:var(--tx3)">not yet read</span>')+'</td></tr>'; }).join('')
-    + '</tbody></table><div class="hint" style="margin-top:8px"><b>Decision gate:</b> '+esc(NEW_NORMAL.gate)+'</div></div>';
-  // pillars
-  h += '<div class="card" style="margin-bottom:12px"><div class="sec" style="margin-top:0">Thriving by design · the five pillars <span class="sec-note">what the scan implies for each enabling condition</span></div><div class="grid3" style="grid-template-columns:repeat(5,1fr)">'
-    + NEW_NORMAL.pillars.map((pl,i)=>{ const r = nn ? (nn.pillars||[]).find(x=>x.key===pl.key) : null;
-        return '<div style="border-top:3px solid '+[C.d1,C.d2,C.d3,C.d4,'#7B1D41'][i]+';padding-top:8px"><div class="sn-id" style="font-family:var(--mono);font-size:10px;color:var(--tx3)">PILLAR '+(i+1)+'</div><div class="sn-h" style="font-size:12.5px;font-weight:600;line-height:1.35;margin:3px 0 5px">'+esc(pl.name)+'</div>'
-          + '<div class="sn-t" style="font-size:11px;color:var(--tx3);line-height:1.5">'+esc(pl.desc)+'</div>'
-          + (r? '<div class="det-sec" style="color:var(--m)">What the scan says</div><div class="det-t" style="font-size:11.5px">'+esc(r.reading||'')+'</div>'+((r.ids||[]).length? '<div class="det-meta" style="margin-top:5px">'+r.ids.map(evChip).join('')+'</div>':'') : '')+'</div>'; }).join('')
-    + '</div></div>';
-  // timeline + wind-tunnel summary
-  const counts = nn ? ['accelerate','maintain','recalibrate'].map(k=>k+': '+(nn.wind||[]).filter(w=>w.posture===k).length).join(' · ') : '';
-  h += '<div class="card" style="margin-bottom:12px"><div class="grid2"><div><div class="sec" style="margin-top:0">How a decade of oscillation could unfold</div>'
-    + NEW_NORMAL.timeline.map(t=>'<div class="simp"><div class="simp-h" style="cursor:default"><span style="font-family:var(--mono);color:var(--m);font-size:10.5px">'+esc(t.period)+'</span> · '+esc(t.name)+'</div><div class="simp-t">'+esc(t.desc)+'</div></div>').join('')+'</div>'
-    + '<div><div class="sec" style="margin-top:0">E33 wind-tunnel · recalibrated, not rewritten'+(counts? ' <span class="sec-note">'+esc(counts)+'</span>':'')+'</div>'
-    + Object.entries(NEW_NORMAL.wind).map(([k,v])=>'<div class="simp"><div class="simp-h" style="cursor:default"><span class="chip '+POSTURE[k].cls+'">'+POSTURE[k].label+'</span></div><div class="simp-t">'+esc(v)+'</div></div>').join('')
-    + '<div class="hint" style="margin-top:6px">The per-priority posture (table above, "New Normal" column) comes from the intelligence pass; hover a chip for its justification.</div></div></div></div>';
-  wrap.innerHTML = h;
+
+/* ── set-up panel ── */
+function renderWindSetup(){
+  const pr = document.getElementById('wt-priority');
+  if(!pr.options.length){
+    pr.innerHTML = '<option value="">— none: describe it yourself —</option>'+PRIORITIES.map(p=>'<option value="'+p.n+'">'+p.n+' · '+esc(p.title.length>70? p.title.slice(0,68)+'…' : p.title)+'</option>').join('');
+    document.getElementById('wt-type').innerHTML = WT_TYPES.map(t=>'<option>'+t+'</option>').join('');
+    document.getElementById('wt-lenses').innerHTML = WT_LENSES.map(l=>'<div class="wl"><b>'+esc(l.name)+'</b>'+esc(l.q)+'</div>').join('');
+    document.getElementById('wt-posture-defs').innerHTML = Object.keys(WT_POSTURE).map(k=>'<li><b>'+WT_POSTURE[k].label+'</b> — '+esc(WT_POSTURE[k].d)+' <span style="color:var(--tx3)">In the July 2026 work: '+esc(String(NEW_NORMAL.wind[k]||'').replace(/^W/,'w'))+'</span></li>').join('');
+  }
+  const au = document.getElementById('wt-author'); if(!au.value && settings.analyst) au.value = settings.analyst;
+  const sets = wtSets();
+  if(!sets.find(s=>s.id===wtSetId)){ wtSetId = 'khda'; wtSel = null; }
+  const sel = document.getElementById('wt-set');
+  sel.innerHTML = sets.map(s=>'<option value="'+esc(s.id)+'"'+(s.id===wtSetId?' selected':'')+'>'+esc(s.title.length>78? s.title.slice(0,76)+'…' : s.title)+'</option>').join('');
+  const set = wtCurrentSet();
+  const box = document.getElementById('wt-scens'), cus = document.getElementById('wt-custom');
+  if(set.id==='custom'){
+    box.style.display='none'; cus.style.display='';
+    cus.innerHTML = wtCustom.map((c,i)=>'<div class="wc"><input type="text" data-ci="'+i+'" data-cf="name" placeholder="Scenario '+String.fromCharCode(65+i)+' — name" value="'+esc(c.name)+'">'
+      +'<textarea data-ci="'+i+'" data-cf="desc" placeholder="What is this world like? Two or three sentences.">'+esc(c.desc)+'</textarea></div>').join('');
+    cus.querySelectorAll('[data-ci]').forEach(el=>el.addEventListener('input', ()=>{ wtCustom[Number(el.dataset.ci)][el.dataset.cf] = el.value; wtCount(); }));
+  } else {
+    cus.style.display='none'; box.style.display='';
+    box.innerHTML = set.scenarios.map(s=>{ const on = !wtSel || wtSel.has(s.key);
+      return '<label class="'+(on?'on':'')+'"><input type="checkbox" data-k="'+esc(s.key)+'"'+(on?' checked':'')+'><span><span class="ws-n">'+esc(s.name)+'</span>'
+        +(s.sub? '<span class="ws-s" style="display:block">'+esc(s.sub)+'</span>':'')+'</span></label>'; }).join('');
+    box.querySelectorAll('input').forEach(cb=>cb.addEventListener('change', ()=>{
+      if(!wtSel) wtSel = new Set(set.scenarios.map(s=>s.key));
+      if(cb.checked) wtSel.add(cb.dataset.k); else wtSel.delete(cb.dataset.k);
+      cb.closest('label').classList.toggle('on', cb.checked); wtCount();
+    }));
+  }
+  document.getElementById('wt-set-hint').textContent = set.note + (sets.length===2 && backendUrl() ? ' Scenario sets saved in the Scenarios tab also appear in this list.' : '');
+  document.getElementById('wt-api-missing').style.display = backendUrl()? 'none' : '';
+  wtCount();
 }
-function selectPriority(n){ selectedPriority = n; renderIntel(); document.querySelector('#pane-intel .detail').scrollIntoView({behavior:'smooth', block:'nearest'}); }
-function renderPriorityDetail(){
-  const p = priorityByN(selectedPriority); if(!p) return;
-  const r = intelFor(p.n);
-  const a = ASPIRATIONS.find(x=>x.ns.includes(p.n));
-  let h = '<div class="det-h">'+p.n+' · '+esc(p.title)+'</div><div class="det-meta"><span class="chip m">'+esc(a.group)+'</span>'+p.shifts.map(s=>'<span class="chip sh-'+s+'">'+SHIFTS[s].name+'</span>').join('')+'<span class="chip">'+esc(p.owner)+'</span></div>'
-    + '<div class="det-sec">Game-changers</div><div class="det-t">'+esc(p.gc.join(' · '))+'</div>'
-    + '<div class="det-sec">Success by end-2026</div><div class="det-t">'+esc(p.s26)+'</div>';
-  const w = windFor(p.n);
-  if(w && POSTURE[w.posture]) h += '<div class="det-sec">Under the New Normal</div><div class="det-t">'+postureChip(p.n)+' '+esc(w.why||'')+'</div>';
-  if(r){
-    h += '<div class="det-sec" style="color:var(--m)">What the scan says · relevance '+(Number(r.relevance)||0)+'</div>'+scPara(r.reading)
-      + (r.risks? '<div class="det-sec">Risks</div>'+scPara(r.risks,true):'')
-      + (r.opportunities? '<div class="det-sec">Opportunities</div>'+scPara(r.opportunities,true):'')
-      + (r.watch? '<div class="det-sec">Watch for</div>'+scPara(r.watch,true):'')
-      + '<div class="det-sec">Evidence</div><div class="det-meta">'+[].concat(r.signalIds||[], r.senseIds||[], r.scenarioIds||[], r.briefIds||[]).map(evChip).join('')+'</div>';
-  } else h += '<div class="det-empty" style="margin-top:10px">Run the intelligence pass to see how the scan bears on this priority.</div>';
-  document.getElementById('intel-detail').innerHTML = h;
+function wtCount(){ const n = wtChosenScenarios().length; document.getElementById('wt-scen-count').textContent = n ? n+' selected' : 'none selected'; }
+document.getElementById('wt-set').addEventListener('change', e=>{ wtSetId = e.target.value; wtSel = null; renderWindSetup(); });
+document.getElementById('wt-priority').addEventListener('change', e=>{
+  const p = priorityByN(Number(e.target.value)); if(!p) return;
+  document.getElementById('wt-type').value = 'Priority';
+  document.getElementById('wt-title').value = p.title;
+  document.getElementById('wt-desc').value = 'KHDA 2026–27 priority '+p.n+' (owner: '+p.owner+'). Game-changers: '+p.gc.join('; ')+'.'
+    + (p.shifts.length? ' Linked shift'+(p.shifts.length>1?'s':'')+': '+p.shifts.map(s=>SHIFTS[s].name+' — '+SHIFTS[s].short).join('; ')+'.' : '');
+  document.getElementById('wt-obj').value = 'Success by end-2026: '+p.s26;
+});
+
+function wtReadSetup(){
+  const v = id => document.getElementById(id).value.trim();
+  return {type: document.getElementById('wt-type').value || 'Policy', title:v('wt-title'), desc:v('wt-desc'), objectives:v('wt-obj'),
+    priorityN: Number(document.getElementById('wt-priority').value)||0, author:v('wt-author'), useScan: document.getElementById('wt-use-scan').checked};
+}
+function wtNewRun(needDesc){
+  const s = wtReadSetup(), scs = wtChosenScenarios(), set = wtCurrentSet();
+  if(!s.title){ toast('Give the thing you are testing a title first.'); document.getElementById('wt-title').focus(); return null; }
+  if(needDesc && !s.desc){ toast('Describe what it is and how it works — the AI needs something to test.'); document.getElementById('wt-desc').focus(); return null; }
+  if(scs.length<2){ toast('Choose at least two scenarios — robustness only shows up across several.'); return null; }
+  if(scs.length>4){ toast('Choose at most four scenarios.'); return null; }
+  if(set.id==='custom' && scs.some(c=>!c.desc)){ toast('Add a short description for each of your scenarios.'); return null; }
+  if(wt && wt.dirty && !confirm('Start a new run? Unsaved edits to the open one will be lost.')) return null;
+  if(s.author){ settings.analyst = s.author; saveSettings(); }
+  const cells = {}; scs.forEach(c=>{ cells[c.key] = {verdict:'', verdictWhy:'', viability:'', process:'', capabilities:'', strengthen:'', indicators:'', status:'blank', error:''}; });
+  return {id:'wt_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), title:s.title, type:s.type, desc:s.desc, objectives:s.objectives, priorityN:s.priorityN,
+    author:s.author, created:new Date().toISOString(), updated:'', setId:set.id, setTitle:set.id==='custom'? 'Custom scenarios' : set.title, useScan:s.useScan,
+    scenarios:scs, cells, synth:{posture:'', headline:'', robust:'', contingent:'', fragile:'', strengthened:'', questions:'', status:'blank', error:''}, dirty:true};
+}
+
+/* ── prompts ── */
+function wtSubject(run){
+  const p = run.priorityN ? priorityByN(run.priorityN) : null;
+  return 'THE '+run.type.toUpperCase()+' UNDER TEST\nTitle: '+run.title+'\nDescription: '+(run.desc||'(not given)')+'\nObjectives / what success looks like: '+(run.objectives||'(not given)')
+    + (p ? '\nLinked KHDA 2026–27 priority: '+p.n+' · '+p.title+' (owner '+p.owner+')' : '');
+}
+function wtScanContext(run){
+  if(!run.useScan) return '';
+  const its = senseItems().slice(0,14); if(!its.length) return '';
+  return '\nCONTEXT FROM THE TEAM\'S HORIZON SCAN (Futures Triangle v2.0 readings — use only where relevant):\n'
+    + its.map(it=>'- '+it.kind+': '+it.title+(it.description? ' — '+String(it.description).slice(0,170):'')).join('\n')+'\n';
+}
+const WT_ROLE = 'You are a foresight analyst supporting the Future Foresight Function of the Knowledge and Human Development Authority (KHDA), the Dubai government entity that regulates and develops private education in Dubai — early childhood centres, private schools, higher education, and vocational and training institutes.';
+function wtPromptScenario(run, sc){
+  const others = run.scenarios.filter(x=>x.key!==sc.key).map(x=>x.name).join(' · ');
+  const noun = run.type.toLowerCase();
+  return WT_ROLE+' You are WIND-TUNNELING: testing one '+noun+' against one scenario, as if that scenario were real and we were living in it. Do not judge how likely the scenario is, and do not soften it.\n\n'
+    + wtSubject(run)+'\n\nTHE SCENARIO — assume it is real\nName: '+sc.name+(sc.sub? ' ('+sc.sub+')':'')+'\n'+sc.desc+'\n'
+    + (others? '(The other scenarios in the set, for contrast only: '+others+'.)\n':'')
+    + wtScanContext(run)
+    + '\nExamine the '+noun+' through four lenses:\n'
+    + '1. VIABILITY — Is the '+noun+' viable in this scenario? Why, or why not? Does it achieve its objectives?\n'
+    + '2. PROCESS — What happens to the planning, policy-development and delivery process in this scenario (timelines, approvals, partners, funding, data)?\n'
+    + '3. CAPABILITIES — Do we have the people, skills and organisational culture to survive and thrive in this scenario? Is the culture an asset or a weakness here?\n'
+    + '4. STRENGTHEN — How would you strengthen the '+noun+' so that it has impact in this scenario?\n\n'
+    + 'Respond with ONLY valid JSON, no markdown fences and no commentary, matching exactly:\n'
+    + '{"verdict":"holds|adapt|breaks","verdictWhy":"one sentence, max 25 words","viability":"45-75 words","process":"35-60 words","capabilities":"35-60 words","strengthen":"2-4 concrete changes, one per line, each max 22 words","indicators":"2-3 early indicators that this scenario is unfolding and matters for this '+noun+', one per line, each max 18 words"}\n'
+    + 'verdict: "holds" = achieves its objectives largely as designed; "adapt" = viable only with significant changes; "breaks" = fails, stalls or becomes counter-productive. Be specific to Dubai\'s education ecosystem and to this scenario, not generic. Plain British English. Keep within the word limits.';
+}
+function wtPromptSynth(run){
+  const noun = run.type.toLowerCase();
+  const rows = run.scenarios.map(sc=>{ const c = run.cells[sc.key]||{};
+    return 'SCENARIO: '+sc.name+(sc.sub? ' ('+sc.sub+')':'')+'\nVerdict: '+((WT_VERDICT[c.verdict]||{}).label||'not assessed')+(c.verdictWhy? ' — '+c.verdictWhy:'')
+      +'\nViability: '+c.viability+'\nProcess: '+c.process+'\nCapabilities: '+c.capabilities+'\nHow to strengthen: '+String(c.strengthen).replace(/\n+/g,'; ')+'\nEarly indicators: '+String(c.indicators).replace(/\n+/g,'; '); }).join('\n\n');
+  return WT_ROLE+' A '+noun+' has been wind-tunnelled against '+run.scenarios.length+' scenarios. Read ACROSS the scenarios and synthesise.\n\n'
+    + wtSubject(run)+'\n\nTHE WIND-TUNNEL GRID\n'+rows+'\n\n'
+    + 'Sort the elements of the '+noun+' by robustness: ROBUST elements work reasonably well in every scenario and should be acted on first; CONTINGENT elements work in some scenarios but not all, and each needs an early indicator to watch; FRAGILE elements depend on a single scenario or fail in most.\n'
+    + 'Then recommend ONE posture: "accelerate" = the core is robust and the scenarios raise its value, so move faster or go further; "maintain" = the logic holds across the scenarios, continue as designed; "recalibrate" = key assumptions fail in one or more scenarios, so redesign or re-baseline before committing further.\n\n'
+    + 'Respond with ONLY valid JSON, no markdown fences and no commentary, matching exactly:\n'
+    + '{"posture":"accelerate|maintain|recalibrate","headline":"one or two sentences, max 40 words, justifying the posture","robust":"2-4 elements, one per line, each max 22 words","contingent":"2-4 elements, one per line, each naming the scenarios where it works and the indicator to watch, max 30 words each","fragile":"1-3 elements, one per line, each max 22 words","strengthened":"70-110 words describing the more robust version of the '+noun+'","questions":"2-3 questions for decision-makers, one per line"}\n'
+    + 'Be specific and candid. Plain British English. Keep within the word limits.';
+}
+/* tolerant parser — full JSON first, then field-by-field salvage if the reply was cut short */
+function wtParse(raw, keys){
+  let txt = String(raw||'').trim().replace(/^```json\s*/i,'').replace(/^```\s*/,'').replace(/```\s*$/,'').trim();
+  const asText = v => Array.isArray(v) ? v.map(x=>typeof x==='string'? x : JSON.stringify(x)).join('\n') : (v==null? '' : String(v));
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+  if(a>=0 && b>a){ try{ const j = JSON.parse(txt.slice(a,b+1)); const o = {}; keys.forEach(k=>o[k]=asText(j[k]).trim()); return o; }catch(e){} }
+  const o = {}; let hit = 0;
+  keys.forEach(k=>{ const m = txt.match(new RegExp('"'+k+'"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"?'));
+    o[k] = m ? m[1].replace(/\\n/g,'\n').replace(/\\"/g,'"').replace(/\\\\/g,'\\').trim() : ''; if(o[k]) hit++; });
+  if(!hit) throw new Error('The AI reply could not be read — try again.');
+  return o;
+}
+const WT_CELL_KEYS = ['verdict','verdictWhy','viability','process','capabilities','strengthen','indicators'];
+const WT_SYN_KEYS = ['posture','headline','robust','contingent','fragile','strengthened','questions'];
+async function wtRunScenario(key){
+  const run = wt; if(!run) return;
+  const sc = run.scenarios.find(s=>s.key===key), c = run.cells[key]; if(!sc || !c) return;
+  c.status = 'run'; c.error = ''; renderWindProgress(); renderWindWork();
+  try{
+    const o = wtParse(await callClaude([{type:'text', text: wtPromptScenario(run, sc)}]), WT_CELL_KEYS);
+    if(wt!==run) return;
+    o.verdict = WT_VERDICT[String(o.verdict).toLowerCase().trim()] ? String(o.verdict).toLowerCase().trim() : '';
+    Object.assign(c, o, {status:'done'});
+  }catch(err){ if(wt!==run) return; c.status = 'err'; c.error = String(err.message||err); }
+  renderWindProgress(); renderWindWork();
+}
+async function wtRunSynth(){
+  const run = wt; if(!run) return;
+  if(!run.scenarios.some(sc=>run.cells[sc.key].viability || run.cells[sc.key].strengthen)){ toast('Fill in or draft the grid first — the synthesis reads across it.'); return; }
+  run.synth.status = 'run'; run.synth.error = ''; renderWindProgress(); renderWindWork();
+  try{
+    const o = wtParse(await callClaude([{type:'text', text: wtPromptSynth(run)}]), WT_SYN_KEYS);
+    if(wt!==run) return;
+    o.posture = WT_POSTURE[String(o.posture).toLowerCase().trim()] ? String(o.posture).toLowerCase().trim() : '';
+    Object.assign(run.synth, o, {status:'done'});
+  }catch(err){ if(wt!==run) return; run.synth.status = 'err'; run.synth.error = String(err.message||err); }
+  run.dirty = true; renderWindProgress(); renderWindWork();
+}
+document.getElementById('btn-wt-run').addEventListener('click', async ()=>{
+  if(wtBusy) return;
+  if(!backendUrl()){ toast('Backend not configured — the AI draft needs the shared database. You can still start from a blank grid.'); return; }
+  const run = wtNewRun(true); if(!run) return;
+  wt = run; wtMode = 'edit'; wtBusy = true;
+  const btn = document.getElementById('btn-wt-run'); btn.disabled = true; btn.textContent = 'Running the tunnel…';
+  renderWindWork(); document.getElementById('wt-work').scrollIntoView({behavior:'smooth', block:'start'});
+  await Promise.all(run.scenarios.map(sc=>wtRunScenario(sc.key)));
+  if(wt===run && run.scenarios.some(sc=>run.cells[sc.key].status==='done')) await wtRunSynth();
+  wtBusy = false; btn.disabled = false; btn.textContent = 'Run the wind tunnel →';
+  if(wt===run){
+    const failed = run.scenarios.filter(sc=>run.cells[sc.key].status==='err').length;
+    toast(failed ? 'Wind tunnel finished with '+failed+' scenario'+(failed===1?'':'s')+' failed — use Retry on the column.' : 'Wind tunnel drafted — edit anything, then save or download.');
+  }
+});
+document.getElementById('btn-wt-blank').addEventListener('click', ()=>{
+  if(wtBusy) return;
+  const run = wtNewRun(false); if(!run) return;
+  wt = run; wtMode = 'edit'; renderWindProgress(); renderWindWork();
+  document.getElementById('wt-work').scrollIntoView({behavior:'smooth', block:'start'});
+  toast('Blank grid ready — fill it in, then use "Read across" for a synthesis or write your own.');
+});
+function renderWindProgress(){
+  const el = document.getElementById('wt-prog');
+  if(!wt || !wt.scenarios.some(sc=>wt.cells[sc.key].status!=='blank') && wt.synth.status==='blank'){ el.innerHTML=''; return; }
+  const row = (name, st)=>'<div class="sp-row '+(st==='run'?'run':st==='done'?'done':st==='err'?'err':'')+'"><span>'+esc(name)+'</span><span class="st">'+(st==='run'?'testing…':st==='done'?'done':st==='err'?'failed':'—')+'</span></div>';
+  el.innerHTML = wt.scenarios.map(sc=>row(sc.name, wt.cells[sc.key].status)).join('') + row('Reading across', wt.synth.status);
+}
+
+/* ── workspace ── */
+function wtList(txt){ return scPara(txt, true); }
+function wtVerdictChip(v){ const d = WT_VERDICT[v]; return '<span class="wt-v '+(d? d.cls:'')+'">'+(d? d.label : 'Not assessed')+'</span>'; }
+function renderWindWork(){
+  const work = document.getElementById('wt-work'), empty = document.getElementById('wt-empty');
+  if(!wt){ work.style.display='none'; empty.style.display=''; work.innerHTML=''; return; }
+  empty.style.display='none'; work.style.display='';
+  const ed = wtMode==='edit', n = wt.scenarios.length, sy = wt.synth;
+  let h = '<div class="sc-head"><div><div class="sh-k">Wind-tunnel · '+esc(wt.type)+'</div><div class="sh-h">'+esc(wt.title)+'</div>'
+    + '<div class="sh-m"><span class="chip m">'+esc(wt.setTitle.length>60? wt.setTitle.slice(0,58)+'…' : wt.setTitle)+'</span><span class="chip">'+n+' scenarios</span>'
+    + (wt.author? '<span class="chip">'+esc(wt.author)+'</span>':'')+'<span class="chip">'+esc(String(wt.updated||wt.created).slice(0,10))+'</span>'+(wt.dirty? '<span class="chip d3">unsaved</span>':'')+'</div></div>'
+    + '<div class="sc-actions"><div class="sc-mode"><button data-wm="edit" class="'+(ed?'on':'')+'">Edit</button><button data-wm="read" class="'+(ed?'':'on')+'">Read</button></div>'
+    + '<button class="btn sm primary" data-wa="save">💾 Save</button><button class="btn sm" data-wa="download">⬇ Download HTML</button><button class="btn sm ghost" data-wa="close">Close</button></div></div>';
+  if(wt.desc || wt.objectives) h += '<div class="sc-block" style="padding:12px 16px"><div class="sc-read" style="font-size:12px;color:var(--tx2)">'+(wt.desc? '<p><b style="color:var(--tx)">What is being tested.</b> '+esc(wt.desc)+'</p>':'')+(wt.objectives? '<p style="margin-bottom:0"><b style="color:var(--tx)">Objectives.</b> '+esc(wt.objectives)+'</p>':'')+'</div></div>';
+
+  // robustness strip
+  h += '<div class="wt-strip"><span class="lbl">Robustness</span>'+wt.scenarios.map(sc=>{ const c = wt.cells[sc.key]; const d = WT_VERDICT[c.verdict];
+    return '<span class="wt-v '+(d? d.cls:'')+'" title="'+esc(c.verdictWhy||'')+'">'+esc(sc.name)+' · '+(d? d.label : (c.status==='run'?'testing…':'not assessed'))+'</span>'; }).join('')+'</div>';
+
+  // the grid
+  h += '<div class="wt-scroll"><div class="wt-grid" style="grid-template-columns:150px repeat('+n+',minmax(190px,1fr));min-width:'+(150+n*190)+'px">';
+  h += '<div class="wt-hd"></div>'+wt.scenarios.map((sc,i)=>{ const c = wt.cells[sc.key];
+    return '<div class="wt-hd'+(i===n-1?' last-c':'')+'" style="border-top:3px solid '+scSlotColor(i)+'"><div class="n">'+String.fromCharCode(65+i)+'</div><div class="h">'+esc(sc.name)+'</div>'+(sc.sub? '<div class="s">'+esc(sc.sub)+'</div>':'')
+      + (c.status==='run' ? '<span class="wt-v">testing…</span>'
+        : c.status==='err' ? '<div class="err-box" style="font-size:10.5px;padding:6px 8px;margin:0 0 6px">'+esc(c.error)+'</div><button class="btn sm" data-wretry="'+esc(sc.key)+'">↻ Retry</button>'
+        : ed ? '<select data-wk="'+esc(sc.key)+'" data-wf="verdict"><option value="">Verdict…</option>'+Object.keys(WT_VERDICT).map(k=>'<option value="'+k+'"'+(c.verdict===k?' selected':'')+'>'+WT_VERDICT[k].label+'</option>').join('')+'</select>'
+          + '<textarea data-wk="'+esc(sc.key)+'" data-wf="verdictWhy" placeholder="Why — in a sentence" style="width:100%;margin-top:6px;border:1px solid var(--bdr2);border-radius:7px;padding:6px 8px;font-size:11px;line-height:1.5;min-height:44px;resize:vertical;outline:none">'+esc(c.verdictWhy)+'</textarea>'
+        : wtVerdictChip(c.verdict)+(c.verdictWhy? '<div class="w">'+esc(c.verdictWhy)+'</div>':''))
+      + '</div>'; }).join('');
+  const rows = WT_LENSES.concat([{key:'indicators', name:'Early indicators', q:'What would tell us this scenario is unfolding — and matters for this decision?', list:true}]);
+  rows.forEach((l,ri)=>{
+    const lastR = ri===rows.length-1 ? ' last-r' : '';
+    h += '<div class="wt-lens'+lastR+'"><div class="h">'+esc(l.name)+'</div><div class="q">'+esc(l.q)+'</div></div>';
+    h += wt.scenarios.map((sc,i)=>{ const c = wt.cells[sc.key]; const cls = 'wt-cell'+(i===n-1?' last-c':'')+lastR;
+      if(c.status==='run') return '<div class="'+cls+' wait">Testing against this scenario…</div>';
+      if(ed) return '<div class="'+cls+'"><textarea data-wk="'+esc(sc.key)+'" data-wf="'+l.key+'" placeholder="'+(l.list?'One point per line':'')+'">'+esc(c[l.key])+'</textarea></div>';
+      return '<div class="'+cls+'">'+(c[l.key] ? (l.list? wtList(c[l.key]) : esc(c[l.key]).replace(/\n/g,'<br>')) : '<span style="color:var(--tx3)">—</span>')+'</div>'; }).join('');
+  });
+  h += '</div></div>';
+
+  // synthesis
+  const P = WT_POSTURE[sy.posture];
+  h += '<div class="sc-block wt-syn"><div class="sb-k" style="color:var(--m);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>Across the scenarios · robustness and posture</span>'
+    + '<button class="btn sm" data-wa="synth"'+(sy.status==='run'?' disabled':'')+'>'+(sy.status==='run'?'Reading across…':(sy.status==='blank'?'⟳ Read across with AI':'↻ Redo the synthesis'))+'</button></div>';
+  if(sy.status==='err') h += '<div class="err-box" style="margin-bottom:10px">'+esc(sy.error)+'</div>';
+  h += '<div class="wt-post"><div>'+(ed ? '<select data-wsf="posture"><option value="">Posture…</option>'+Object.keys(WT_POSTURE).map(k=>'<option value="'+k+'"'+(sy.posture===k?' selected':'')+'>'+WT_POSTURE[k].label+'</option>').join('')+'</select><div style="height:6px"></div>' : '')
+    + '<div class="big '+(P? P.cls : 'none')+'">'+(P? P.label : 'No posture yet')+'</div></div>'
+    + '<div class="why">'+(ed ? '<textarea data-wsf="headline" placeholder="One or two sentences justifying the posture" style="min-height:60px">'+esc(sy.headline)+'</textarea>' : esc(sy.headline||''))
+    + '<div class="def">'+(P? esc(P.d) : 'Accelerate · Maintain · Recalibrate — set after reading across the grid.')+'</div></div></div>';
+  const box = (cls, key, title, sub)=>'<div class="wt-box '+cls+'"><div class="h">'+title+'</div><div class="s">'+sub+'</div>'
+    + (ed ? '<textarea data-wsf="'+key+'" placeholder="One point per line">'+esc(sy[key])+'</textarea>' : (sy[key] ? '<div class="sc-read">'+wtList(sy[key])+'</div>' : '<span style="color:var(--tx3);font-size:11.5px">—</span>'))+'</div>';
+  h += '<div class="wt-3">'+box('rb','robust','Robust core','Works in every scenario — act on these first')
+    + box('ct','contingent','Contingent','Works in some scenarios — prepare, and watch the indicator')
+    + box('fr','fragile','Fragile','Depends on one scenario, or fails in most — rethink or drop')+'</div>';
+  h += '<div class="rk">A more robust version</div>'+(ed ? '<textarea data-wsf="strengthened" placeholder="How the policy would read after strengthening" style="min-height:96px">'+esc(sy.strengthened)+'</textarea>' : scPara(sy.strengthened)||'<span style="color:var(--tx3);font-size:11.5px">—</span>');
+  h += '<div class="rk">Questions for decision-makers</div>'+(ed ? '<textarea data-wsf="questions" placeholder="One question per line" style="min-height:66px">'+esc(sy.questions)+'</textarea>' : (sy.questions? '<div class="sc-read">'+wtList(sy.questions)+'</div>' : '<span style="color:var(--tx3);font-size:11.5px">—</span>'));
+  h += '</div>';
+  work.innerHTML = h;
+  work.querySelectorAll('textarea').forEach(scAutosize);
+}
+/* one delegated set of listeners for the workspace */
+(function(){
+  const work = document.getElementById('wt-work');
+  work.addEventListener('input', e=>{
+    const t = e.target; if(!wt || t.tagName!=='TEXTAREA') return;
+    if(t.dataset.wk && wt.cells[t.dataset.wk]) wt.cells[t.dataset.wk][t.dataset.wf] = t.value;
+    else if(t.dataset.wsf) wt.synth[t.dataset.wsf] = t.value;
+    else return;
+    wt.dirty = true; scAutosize(t);
+  });
+  work.addEventListener('change', e=>{
+    const t = e.target; if(!wt || t.tagName!=='SELECT') return;
+    if(t.dataset.wk && wt.cells[t.dataset.wk]) wt.cells[t.dataset.wk].verdict = t.value;
+    else if(t.dataset.wsf) wt.synth.posture = t.value;
+    else return;
+    wt.dirty = true; renderWindWork();
+  });
+  work.addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b || !wt) return;
+    if(b.dataset.wm){ wtMode = b.dataset.wm; renderWindWork(); return; }
+    if(b.dataset.wretry){ if(!backendUrl()){ toast('Backend not configured.'); return; } wtRunScenario(b.dataset.wretry); return; }
+    const a = b.dataset.wa;
+    if(a==='save') wtSave();
+    else if(a==='download') wtDownload(wt);
+    else if(a==='synth'){ if(!backendUrl()){ toast('Backend not configured — write the synthesis by hand, or connect the shared database.'); return; } wtRunSynth(); }
+    else if(a==='close'){ if(wt.dirty && !confirm('Close without saving? Unsaved edits will be lost.')) return; wt = null; renderWindProgress(); renderWindWork(); }
+  });
+})();
+
+/* ── saved runs (platform, with a browser copy as fallback) ── */
+let wtShared = null;           // runs stored on the platform; null = not loaded or backend unavailable
+function wtLocalList(){ try{ const l = JSON.parse(lsGet(LS_WIND)||'[]'); return Array.isArray(l)? l : []; }catch(e){ return []; } }
+function wtSave(){
+  if(!wt) return;
+  wt.updated = new Date().toISOString(); wt.dirty = false;
+  const rec = JSON.parse(JSON.stringify(wt));
+  Object.keys(rec.cells).forEach(k=>{ if(rec.cells[k].status==='run') rec.cells[k].status='blank'; });
+  if(rec.synth.status==='run') rec.synth.status = 'blank';
+  const list = wtLocalList().filter(x=>x.id!==rec.id); list.unshift(rec);
+  lsSet(LS_WIND, JSON.stringify(list.slice(0,30)));
+  renderWindWork(); renderWindSaved();
+  if(!backendUrl()){ toast('Saved in this browser — use Download HTML to share it with colleagues.'); return; }
+  api({action:'windtunnel_save', run:{id:rec.id, created:rec.created, author:rec.author, title:rec.title, type:rec.type, posture:rec.synth.posture||'',
+      scenarios:rec.scenarios.map(s=>s.name).join('; '), json:JSON.stringify(rec)}})
+    .then(()=>{ wtShared = [rec].concat((wtShared||[]).filter(x=>x.id!==rec.id)); renderWindSaved(); toast('Saved to the platform — everyone can reopen this run.'); })
+    .catch(err=>toast('Saved in this browser only — the platform could not store it ('+String(err.message||err)+').'));
+}
+function wtAllSaved(){
+  const local = wtLocalList().map(r=>Object.assign({}, r, {_where:'local'}));
+  if(!wtShared) return local;
+  const ids = new Set(wtShared.map(r=>r.id));
+  return wtShared.map(r=>Object.assign({}, r, {_where:'shared'})).concat(local.filter(r=>!ids.has(r.id)));
+}
+async function wtLoadShared(){
+  if(!backendUrl()) return;
+  try{
+    const j = await api({action:'windtunnel_list'});
+    wtShared = (j.runs||[]).map(r=>{ try{ const o = JSON.parse(r.json); if(r.updated) o.updated = r.updated; return o && o.id ? o : null; }catch(e){ return null; } }).filter(Boolean);
+  }catch(e){ wtShared = null; }
+  renderWindSaved();
+}
+function renderWindSaved(){
+  const list = wtAllSaved();
+  document.getElementById('wt-saved-note').textContent = wtShared ? '— '+list.length+' saved, newest first · shared with everyone on the platform'
+    : (list.length ? '— '+list.length+' in this browser, newest first' : '— kept in this browser; download a run to share it');
+  document.getElementById('wt-saved').innerHTML = list.length ? list.map(r=>{ const P = WT_POSTURE[(r.synth||{}).posture];
+    return '<div class="saved"><div class="sv-h" onclick="wtOpen(\''+esc(r.id)+'\')">'+esc(r.title)+'</div>'
+      + '<div><span class="chip m">'+esc(r.type)+'</span> <span class="chip">'+(r.scenarios||[]).length+' scenarios</span>'+(P? ' <span class="chip '+P.cls+'">'+P.label+'</span>':'')+'</div>'
+      + '<div class="sv-m">'+esc(String(r.updated||r.created||'').slice(0,10))+(r.author? ' · '+esc(r.author):'')+(wtShared && r._where==='local'? ' · this browser only':'')+'</div>'
+      + '<div class="sv-a"><button class="btn sm" onclick="wtOpen(\''+esc(r.id)+'\')">Open</button>'
+      + '<button class="btn sm" onclick="wtDownloadSaved(\''+esc(r.id)+'\')">⬇ HTML</button>'
+      + '<button class="btn sm ghost" style="color:var(--red)" onclick="wtDelete(\''+esc(r.id)+'\')">Delete</button></div></div>'; }).join('')
+    : '<div class="det-empty" style="grid-column:1/-1">No saved runs yet. Saved wind-tunnel runs appear here so you can reopen, edit and download them.</div>';
+}
+function wtOpen(id){
+  const r = wtAllSaved().find(x=>x.id===id); if(!r) return;
+  if(wt && wt.dirty && !confirm('Open another run? Unsaved edits to the current one will be lost.')) return;
+  wt = JSON.parse(JSON.stringify(r)); delete wt._where; wt.dirty = false; wtMode = 'read'; renderWindProgress(); renderWindWork();
+  document.getElementById('wt-work').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function wtDelete(id){
+  const r = wtAllSaved().find(x=>x.id===id); if(!r) return;
+  const shared = r._where==='shared';
+  if(!confirm('Delete "'+r.title+'"'+(shared? ' for everyone on the platform' : ' from this browser')+'? This cannot be undone.')) return;
+  lsSet(LS_WIND, JSON.stringify(wtLocalList().filter(x=>x.id!==id)));
+  if(shared){ wtShared = wtShared.filter(x=>x.id!==id); api({action:'windtunnel_delete', id}).catch(err=>toast('Could not delete it from the platform: '+String(err.message||err))); }
+  if(wt && wt.id===id){ wt = null; renderWindProgress(); renderWindWork(); }
+  renderWindSaved(); toast('Wind-tunnel run deleted.');
+}
+function wtDownloadSaved(id){ const r = wtAllSaved().find(x=>x.id===id); if(r) wtDownload(r); }
+
+/* ── standalone HTML export ── */
+function wtReportHTML(run){
+  const sy = run.synth||{}, P = WT_POSTURE[sy.posture], n = run.scenarios.length;
+  const L = t => wtList(t) || '<p class="muted">—</p>';
+  const T = t => t ? '<p>'+esc(t).replace(/\n/g,'<br>')+'</p>' : '<p class="muted">—</p>';
+  const rows = WT_LENSES.concat([{key:'indicators', name:'Early indicators', q:'What would tell us this scenario is unfolding?', list:true}]);
+  const css = `
+:root{--m:#7B1D41;--ml:#F9EEF3;--tx:#18181B;--tx2:#52525B;--tx3:#A1A1AA;--bdr:rgba(0,0,0,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--tx);background:#fff;line-height:1.6;font-size:13.5px}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 30px 60px}
+.hero{background:var(--m);color:#fff;border-radius:14px;padding:28px 32px;margin-bottom:22px}
+.hero .k{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.hero .meta{font-size:12.5px;color:rgba(255,255,255,.78)}.hero .meta span{margin-right:14px}
+h2{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin:26px 0 8px}
+h3{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
+p{margin:0 0 8px}ul{margin:0 0 8px 18px;padding:0}li{margin-bottom:4px}.muted{color:var(--tx3)}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+th,td{border:1px solid var(--bdr);padding:10px 11px;vertical-align:top;text-align:left}
+th{background:#F4F4F5;font-weight:600}th small{display:block;font-weight:400;font-style:italic;color:var(--tx2);margin-top:2px}
+td.lens{background:#F4F4F5;width:140px}td.lens b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--m);margin-bottom:3px}td.lens span{font-size:10.5px;color:var(--tx2)}
+.v{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:12px;background:#E4E4E7;color:var(--tx2);margin-top:6px}
+.v.ok{background:#DCFCE7;color:#166534}.v.ad{background:#FEF3C7;color:#B45309}.v.no{background:#FEE2E2;color:#B91C1C}
+.post{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--bdr);border-radius:12px;padding:16px 18px}
+.post .big{font-size:20px;font-weight:600;padding:6px 16px;border-radius:10px;background:var(--ml);color:var(--m)}
+.post .why{flex:1;min-width:260px;font-size:14px}.post .why small{display:block;color:var(--tx2);font-size:11.5px;margin-top:4px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.box{border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;border-top:3px solid var(--tx3);font-size:12.5px}
+.box.rb{border-top-color:#166534}.box.rb h3{color:#166534}.box.ct{border-top-color:#B45309}.box.ct h3{color:#B45309}.box.fr{border-top-color:#B91C1C}.box.fr h3{color:#B91C1C}
+.box small{display:block;color:var(--tx2);font-size:11px;margin-bottom:8px}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--bdr);font-size:11px;color:var(--tx3)}
+@media print{.wrap{padding:0;max-width:none}.hero,.v,th,td.lens,.post .big{-webkit-print-color-adjust:exact;print-color-adjust:exact}table{page-break-inside:auto}tr{page-break-inside:avoid}@page{size:A4 landscape;margin:12mm}}
+@media (max-width:760px){.three{grid-template-columns:1fr}.wrap{padding:18px 14px 40px}table{table-layout:auto}}`;
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">'
+    + '<title>'+esc(run.title)+' · Wind-tunnel · KHDA Future Foresight</title>'
+    + '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">'
+    + '<style>'+css+'</style></head><body><div class="wrap">'
+    + '<div class="hero"><div class="k">KHDA Future Foresight · Wind-tunnel · '+esc(run.type)+'</div><h1>'+esc(run.title)+'</h1>'
+    + '<div class="meta"><span>'+esc(run.setTitle)+'</span>'+(run.author? '<span>'+esc(run.author)+'</span>':'')+'<span>'+esc(String(run.updated||run.created||'').slice(0,10))+'</span></div></div>'
+    + (run.desc? '<h2>What is being tested</h2>'+T(run.desc):'')+(run.objectives? '<h2>Objectives</h2>'+T(run.objectives):'')
+    + '<h2>Posture</h2><div class="post"><div class="big">'+(P? P.label : 'No posture set')+'</div><div class="why">'+esc(sy.headline||'')+(P? '<small>'+esc(P.d)+'</small>':'')+'</div></div>'
+    + '<div class="three"><div class="box rb"><h3>Robust core</h3><small>Works in every scenario — act on these first</small>'+L(sy.robust)+'</div>'
+    + '<div class="box ct"><h3>Contingent</h3><small>Works in some scenarios — prepare, and watch the indicator</small>'+L(sy.contingent)+'</div>'
+    + '<div class="box fr"><h3>Fragile</h3><small>Depends on one scenario, or fails in most</small>'+L(sy.fragile)+'</div></div>'
+    + '<h2>The wind-tunnel grid</h2><table><thead><tr><th style="width:140px"></th>'+run.scenarios.map((sc,i)=>{ const c = run.cells[sc.key]||{}; const d = WT_VERDICT[c.verdict];
+        return '<th>'+String.fromCharCode(65+i)+' · '+esc(sc.name)+(sc.sub? '<small>'+esc(sc.sub)+'</small>':'')+'<span class="v '+(d? d.cls:'')+'">'+(d? d.label:'Not assessed')+'</span>'+(c.verdictWhy? '<small style="font-style:normal">'+esc(c.verdictWhy)+'</small>':'')+'</th>'; }).join('')+'</tr></thead><tbody>'
+    + rows.map(l=>'<tr><td class="lens"><b>'+esc(l.name)+'</b><span>'+esc(l.q)+'</span></td>'+run.scenarios.map(sc=>{ const c = run.cells[sc.key]||{}; return '<td>'+(l.list? L(c[l.key]) : T(c[l.key]))+'</td>'; }).join('')+'</tr>').join('')
+    + '</tbody></table>'
+    + '<h2>A more robust version</h2>'+T(sy.strengthened)
+    + '<h2>Questions for decision-makers</h2>'+L(sy.questions)
+    + '<h2>The scenarios</h2>'+run.scenarios.map((sc,i)=>'<p><b>'+String.fromCharCode(65+i)+' · '+esc(sc.name)+(sc.sub? ' — '+esc(sc.sub):'')+'.</b> '+esc(String(sc.desc||'').slice(0,900))+(String(sc.desc||'').length>900?'…':'')+'</p>').join('')
+    + '<div class="foot">KHDA Future Foresight · Signals Scanning Platform · Wind-tunnel drafted with AI and edited by the team. Each scenario is treated as if it were real; the readings are exploratory working judgements, not forecasts or KHDA positions.</div>'
+    + '</div></body></html>';
+}
+function wtDownload(run){
+  const blob = new Blob([wtReportHTML(run)],{type:'text/html;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'khda-wind-tunnel-'+String(run.title||'run').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'.html';
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  toast('Wind-tunnel run downloaded as a standalone HTML file.');
+}
+function renderWind(){
+  renderWindSetup(); renderWindProgress(); renderWindWork(); renderWindSaved(); wtLoadShared();
+  if(!wtSetsLoaded && backendUrl()){ wtSetsLoaded = true; scLoadSaved().then(()=>{ if(document.getElementById('pane-wind').classList.contains('on')) renderWindSetup(); }).catch(()=>{}); }
 }
 
 /* ═════════════════════ INIT ═════════════════════ */
@@ -3548,7 +3749,7 @@ const FALLACIES = [
    eg:'In 2007 engineering group Arup was paid handsomely for traffic forecasts on Brisbane\'s Airport Link. The forecast — 194,000 vehicles a day — was some 75% off the mark: actual tolled traffic was around 50,000. BrisConnections went into receivership in 2013 and a $2.2 billion lawsuit brought Arup "to the brink of bankruptcy".',
    anti:['FutureS and alternatives — outline the more viable futures, especially those that challenge the dominant framework','Critical futures thinking — question the assumptions behind "given" futures and implicit prophecies','A clear disclaimer whenever you are pressured to provide predictive findings'],
    khda:'When a forecast about Dubai\'s learners or schools is quoted in a meeting, is it treated as one alternative among several — or has it quietly become a fact?',
-   plat:'Nothing on this platform is a prediction: signals are evidence, scenarios are alternatives, and the Intelligence pass reads priorities against several futures at once.'},
+   plat:'Nothing on this platform is a prediction: signals are evidence, scenarios are alternatives, and Wind-tunneling tests a policy against several futures at once.'},
   {id:'agency', n:6, name:'The fallacy of overinflated agency', who:'Milojević, 2020b / Bale, 2007',
    def:'The error of not being able to separate conspiratorial politics — real-world covert and clandestine activities — from conspiratorial ideation such as conspiracy theories.',
    why:'It relegates and reaffirms responsibility at the same time: "they" control the future, and by exposing "them" I can control it too. The fallacy intensifies during impactful societal crises — fires, floods, wars, rapid social change.',
@@ -3564,7 +3765,7 @@ const FALLACIES = [
    eg:'"The past is history, the future is mystery, today is a gift…" — the meme recommends living only in the present. Yet brain research shows the same neural systems that recall the past are critical for imagining the future: people who lose one lose the other, and with it the capacity to plan and solve problems in the present.',
    anti:['The narrative of prevention being better than cure','Connect "me now" and "me in the future" — future-self visualisations, legacy, later life stages','Intergenerational connectivity and responsibility','Embodied, experiential futures — futures labs and games'],
    khda:'Which future costs for learning in Dubai — climate and heat, operator fragility, educator attrition, infrastructure strain — are being discounted in today\'s decisions because they still feel "out there"?',
-   plat:'The Guidebook\'s Set G watchlist exists so that exogenous risks are tracked before they turn into the present. The Risk & Foresight briefs do the same for the regional situation.'},
+   plat:'The Guidebook\'s Set G watchlist exists so that exogenous risks are tracked before they turn into the present.'},
   {id:'time', n:8, name:'The time imbalance fallacy', who:'Zimbardo & Boyd, 1999 / Milojević, 2021',
    def:'The error of an unconscious cognitive response style — an internal time perspective — favouring either the past, the present or the future, rather than using the tenses as appropriate.',
    why:'Three variants, three pay-offs. Back to the past: certainty and simplicity. Present-centredness: pleasure, living in the moment. Overinflated futures: escapism. Each perspective has benefits; the fallacy is the imbalance.',
@@ -3588,7 +3789,7 @@ const FALLACIES = [
    eg:'Dator\'s students: the image of one\'s self in the future is highly positive while the community will be wretched — "My community is going to hell, but I am the president of it." Or: "the ship is sinking, but they are the captains of it."',
    anti:['Exposure — bring the collective future into direct contact with personal plans','Interconnectedness — trace how the collective outcome reaches me','Holism — one system, not "them" and "me"'],
    khda:'Scenario work often ends with "the sector struggles, but we adapt". What would have to be true for that to hold for learners, schools and institutions in Dubai — and what would it look like if it did not?',
-   plat:'The Intelligence tab\'s wind-tunnel posture (accelerate / maintain / recalibrate) is a way of making the organisation\'s own exposure explicit, priority by priority.'}
+   plat:'The Wind-tunneling tab is a way of making the organisation\'s own exposure explicit — policy by policy, scenario by scenario.'}
 ];
 
 const QUIZ = [
@@ -3608,21 +3809,401 @@ const QUIZ = [
    fb:'Overinflated agency — real covert activity exists, but no group controls the future; nothing ever comes off exactly as intended.'}
 ];
 
+
+/* ═════════════════════ v0.9 · LEARN · MODULES 02 & 03 ═════════════════════ */
+/* Module 2 — Horizon scanning in an evidence-based culture. Source: Wendy L. Schultz (2006), "The cultural contradictions of
+   managing change: using horizon scanning in an evidence-based policy context", Foresight 8(4), 3–12, DOI 10.1108/14636680610681996.
+   Module 3 — The art and strategy of scenario writing. Source: Betty S. Flowers (2003), "The art and strategy of scenario writing",
+   Strategy & Leadership 31(2), 29–33, DOI 10.1108/10878570310698098.
+   Both modules summarise the articles in our own words; the Dubai prompts and the "on this platform" notes are ours. */
+const MOD_CONTENT = {
+  scanning: {
+    num:'02', itemWord:'Idea', gridH:'The nine ideas', reflectH:'Try it on education in Dubai', revealVerb:'click to reveal',
+    src:`Source: Schultz, W. L. (2006). The cultural contradictions of managing change: using horizon scanning in an evidence-based policy context. <i>Foresight</i>, 8(4), 3–12. <a href="https://doi.org/10.1108/14636680610681996" target="_blank" rel="noopener">doi:10.1108/14636680610681996</a>`,
+    intro:{
+      h:`Why is scanning hard for an evidence-based organisation?`,
+      def:`Before an organisation can respond to change it has to notice it, and noticing early is what horizon scanning is for. The trouble is that scanning is built to different specifications from the research an evidence-based policy culture trusts.`,
+      paras:[
+        `Futurist <b>Wendy Schultz</b> wrote this article after three years of scanning work inside the UK government, including the pilot scans for the Horizon Scanning Centre set up in the Office of Science and Innovation in 2004. By then scanning had spread across Whitehall — defence, environment, health, trade and industry — yet it kept meeting the same resistance from people trained, quite reasonably, to trust documented, statistically significant, consensus-backed evidence.`,
+        `Her argument is that the resistance is <b>cultural and conceptual</b>, not a matter of bad faith on either side: the things that make a signal useful to a scanner are very nearly the things that make it weak as evidence. The answer is not to lower the bar for evidence but to give scanning its own kind of rigour — clear rules for how sources are chosen and how scan data is validated.`,
+        `This module walks through <b>nine ideas</b> from the article. For each you will see the idea, the two sides of it, an example, what to do about it in practice — and one question to try on learning and education in Dubai.`
+      ],
+      before:`Think of the last time someone brought an early, thinly-evidenced observation to a meeting — a single case, something a parent said, a post from a niche source. What happened to it? Keep that moment in mind as you go.`
+    },
+    items:[
+      {id:'static', n:1, name:'Change is not a still photograph', tag:'The change context',
+       def:`Policy research tends to treat change as static: a trend or driver is described as it stands at the moment of writing, one issue at a time. Real change keeps moving, and it does not respect the boundaries between issues.`,
+       b1:{h:'Why we do it anyway', t:`A briefing paper has to stop the clock somewhere. Under public and media scrutiny, the safest material is in-depth expert analysis of past data and trends that can be verified statistically — information nobody can impeach.`},
+       b2:{h:'What it costs', t:`However careful the study, a development in some neighbouring field can blindside it. And the harder question usually goes unasked: how will this change itself evolve?`},
+       eg:{h:'In the article', t:`Schultz describes innovations being deployed faster and layered on one another faster than people and social systems can adapt. Where their impacts intersect you get turbulence — a source of conflict, but also of creativity, because ambiguity loosens old assumptions and makes room for new ideas. It also makes decisive policy harder.`},
+       reveal:{h:'What does scanning add?', items:[
+         `It runs continuously, so it follows change as it actually behaves — which a one-off paper cannot`,
+         `It looks across the whole system, following how separate trends and emerging issues connect over time`,
+         `Tracing impacts to their second and third order surfaces counter-intuitive results, of planned change as well as accidental change`,
+         `It will expose contradictions and ambiguity — which is uncomfortable for planners, and is the point`]},
+       plat:`The Signal library is a continuous scan rather than a report, and the ten STIRDEEPER categories keep it from collapsing into a single issue area.`,
+       ask:`Which papers, dashboards or reports about learning in Dubai describe an issue as it stands today? What would it take to show how that issue is moving — and what it is colliding with?`},
+      {id:'integrated', n:2, name:'Scanning is the first of five foresight activities', tag:'Integrated foresight',
+       def:`Scanning works best as the front end of an integrated foresight process with five activities: identify and monitor change; assess and critique its impacts; imagine alternative outcomes; envision preferred futures; plan and implement change.`,
+       b1:{h:'How scan data travels', t:`Trends, drivers and weak signals are collected; extrapolated and assessed for impact; assembled into scenarios that each hold opportunities and threats; the most desirable possibilities are built into a vision; and strategy is designed to build on helpful trends and counter harmful ones.`},
+       b2:{h:'The loop closes', t:`By acting, the organisation becomes one of the forces at work. Whether its own strategies are having the intended effect is then one more thing the scan has to watch — which is why scanning has no finish line.`},
+       eg:{h:'Methods at each stage (indicative)', t:`Identify: horizon scanning, surveys, leading-indicator analysis. Assess: futures wheels, cross-impact analysis, causal layered analysis, systems models. Imagine: scenario building. Envision: visioning and future workshops. Plan: backcasting, strategic choice, SWOT.`},
+       reveal:{h:'Where is this chain on the platform?', items:[
+         `Identify and monitor — Signal Input and the AI Scan`,
+         `Assess and critique — the Futures Triangle tabs, their sector readings and discussion boards`,
+         `Imagine alternative outcomes — Scenarios`,
+         `Plan and implement — Wind-tunneling, where a policy or strategy is tested against the scenarios`,
+         `Envisioning a preferred future is the one activity the platform does not yet host — that still happens in the room`]},
+       plat:`The Overview tab lays the same chain out as KHDA's three framework questions: What's next? What if? What now?`,
+       ask:`Where does scanning currently stop in your own work — at a list of interesting items, or does it travel all the way to a decision? Which of the five activities gets skipped most often?`},
+      {id:'radar', n:3, name:'The map is not the territory', tag:'Trends and emerging issues',
+       def:`Well-established trends are part of the known landscape; any competent plan already allows for them, so they sit on the map. Scanning does a radar's job instead — showing what has turned up since the map was printed, and what is on the move.`,
+       b1:{h:'On the map', t:`Trends — change backed by enough observations to be statistically significant. Schultz's 2006 example is globalisation: long recognised, thoroughly documented, and something every plan should already assume.`},
+       b2:{h:'On the radar', t:`Emerging issues — still evolving, thinly documented. Her example: Chinese teenagers' access to broadband internet, including the conditions attached to that access and what they were doing with it.`},
+       eg:{h:'A quick test', t:`If everyone in the room already knows it and can cite the data, it is map. If only one person has seen it and cannot yet prove it matters, it may be radar. Both are needed; they do different jobs.`},
+       reveal:{h:'What should you ask of a possible scan hit?', items:[
+         `Is it new only to me — or would a leading thinker in that field also call it new?`,
+         `Is this the first mention of a topic, or does it reinforce earlier signals?`,
+         `Does it confirm earlier hits or contradict them — a backlash, an opposing view?`,
+         `How fast is it moving, and when might it reach wide public awareness?`,
+         `How credible is the source as an opinion leader for its own community?`]},
+       plat:`Every signal on the platform is labelled strong or weak for exactly this reason — strong signals update the map, weak ones belong on the radar.`,
+       ask:`Name one thing firmly on the map for education in Dubai — and one thing you think should be on the radar that is not yet in anyone's plan.`},
+      {id:'lifecycle', n:4, name:'The life cycle of change', tag:'The S-curve',
+       def:`Plot an emerging issue's rise into a full trend — by number of cases, or by how widely people know of it — and you get an S-shaped curve. The moment that matters for policy is the flat start of that curve, when there is almost nothing to cite.`,
+       b1:{h:'Early on the curve', t:`There is time to prepare a response, but there may be only one case to point to. In epidemiological terms the scanner is looking for patient zero — and can analyse the change only as a case study.`},
+       b2:{h:'Late on the curve', t:`There is plenty of data and the change can be treated as a variable with a direction. But by then it is widely known, and much of the room to respond has gone.`},
+       eg:{h:'Where signals show up', t:`Earliest in specialist and fringe publications, blogs and conference talks; later in the popular press; last of all in official statistics and institutional reports. Not every emerging issue completes the curve — some dissipate and disappear.`},
+       reveal:{h:'What does a robust scan do with this?', items:[
+         `Monitors change along the whole curve, not just the well-documented end`,
+         `Treats data from different points on the curve differently — a case study early, a trend line later`,
+         `Aims to spot change early enough to monitor it, plan for it and still have time to act if needed`,
+         `Accepts that some early signals will come to nothing, and retires them without embarrassment`]},
+       plat:`The AI Scan's signal-mix setting (lean weak · balanced · lean strong) is a way of choosing where on the curve to look.`,
+       ask:`Think of a change in learning in Dubai that everyone now takes for granted. Where could it have been seen five years earlier — and who was saying so at the time?`},
+      {id:'modes', n:5, name:'Four ways of looking', tag:'Choo’s modes of scanning',
+       def:`Chun Wei Choo distinguishes four modes of scanning: touring (undirected viewing), tracking (conditioned viewing), satisficing (informal search) and retrieving (formal search). Horizon scanning needs the widest and the deepest of them.`,
+       b1:{h:'Looking wide', t:`Touring has no particular goal: it draws on a broad variety of sources to catch change early and sensitise the scanner. Tracking narrows to pre-selected sources on topics already known to matter to the organisation.`},
+       b2:{h:'Looking deep', t:`Satisficing digs quickly into one issue to decide whether action or fuller research is needed. Retrieving is that fuller research: a stated method and an exhaustive search of the sources.`},
+       eg:{h:'Who can do it?', t:`No single person can tour widely enough, and deep retrieval calls for real subject or local knowledge. So although one person or a small core team can own a scan, carrying it out takes a wide network.`},
+       reveal:{h:'How should a scanning network be built?', items:[
+         `A core team of two or three who own the scan`,
+         `Colleagues from across the organisation, to cover the sheer bandwidth of sources`,
+         `Stakeholders, allies and outside experts — involving them builds ownership of the scenario and visioning work that follows, and keeps it relevant`,
+         `Links to other scanning projects, nationally and internationally, as a reality check and a guard against cultural filters`]},
+       plat:`The platform is open to everyone at KHDA for this reason. The AI Scan is tracking by category; your own observations from schools, events and conversations are touring.`,
+       ask:`Which mode does your team default to? What would one hour a week of deliberate touring — reading well outside education — look like, and who would do it?`},
+      {id:'sources', n:6, name:'Choosing sources: expert, popular, fringe', tag:'Source selection',
+       def:`Choosing a scanning source really means identifying an opinion leader for some community. Schultz's templates asked scanners to label every source as expert, popular or fringe — a description, not a judgement of worth.`,
+       b1:{h:'Where to look', t:`For scientific and technical change, go where researchers and engineers break their own news. For shifts at society's edges, listen to whoever speaks for what artists, the young and new movements are starting to care about.`},
+       b2:{h:'The bias problem', t:`The whole aim is to find change outside the organisation's normal frame of reference, so scanners have to guard against bias in how sources are chosen, how items are classified and how they are judged. And "I know a good source when I see one" is not something you can hand to a colleague.`},
+       eg:{h:'Why "fringe" matters', t:`Ideas and behaviours that challenge the status quo tend to be pushed to the margins first. Something spotted in the popular press is usually already further along the curve than something seen in an expert or fringe source.`},
+       reveal:{h:'How can a source’s standing be documented?', items:[
+         `Citations or "buzz" — how often its own community refers to it; for a blog, its links and readership`,
+         `Market niche — who it is written for, ideally in its own words`,
+         `Distribution — evidence that its intended audience really uses it`,
+         `Medium — a peer-reviewed journal, an association newsletter and a tabloid signal different things`]},
+       plat:`When you submit a signal, name the source precisely. The AI Scan's strong/weak reasoning rests partly on how common or uncommon the source is.`,
+       ask:`List the five sources you check most often for your work. How many are expert, how many popular, how many fringe? Which community's opinion leaders are missing altogether?`},
+      {id:'organise', n:7, name:'Organising what you find', tag:'Taxonomies',
+       def:`Scanning databases are usually organised by where a change comes from — STEEP, PESTLE and their relatives. The alternatives sort change by where it lands, or let the users' own tags build the structure.`,
+       b1:{h:'By point of origin', t:`Social, technological, economic, environmental, political — with legal or cultural added in some versions, and each heading subdivided further. These schemes are designed by the researchers, usually in advance.`},
+       b2:{h:'By point of impact', t:`Ethnographic futures work classifies change by its effect on how people create, relate, consume, connect and define — a scheme Schultz credits to Michele Bowman and Kaipo Lum.`},
+       eg:{h:'Folksonomies', t:`A third route is bottom-up: let everyone who uses the database — scanners and readers alike — tag entries with their own keywords, and see what structure emerges. It may highlight the trends that matter to users' own decisions better than an expert scheme does.`},
+       reveal:{h:'How does the platform organise signals?', items:[
+         `STIRDEEPER — an origin taxonomy with ten categories, wider than STEEP`,
+         `Sectors — an impact taxonomy: nurseries, private schools, higher education, vocational and training`,
+         `Keywords — free tags on every signal, a small folksonomy`,
+         `The Futures Triangle — a classification by force: weight, push or pull`]},
+       plat:`In the Signal library an empty STIRDEEPER category is itself information: either nothing is happening there, or nobody is looking.`,
+       ask:`If parents, teachers or students tagged the signal library in their own words, which categories would they invent that STIRDEEPER does not have?`},
+      {id:'validate', n:8, name:'Validating a weak signal', tag:'Confirmation · convergence · parallax',
+       def:`In an evidence-based setting, scan data — sparse weak-signal data above all — needs a validation strategy. Schultz offers three general ones: confirmation, convergence and parallax.`,
+       b1:{h:'Confirmation', t:`Keep scanning and the cases pile up. When several unrelated sources report further instances, you know the change is real and can begin to see its direction.`},
+       b2:{h:'Convergence', t:`The biggest signals upset accepted science and set off rival explanations. With more data the field narrows and specialists settle on a new account — Schultz points to three decades of debate over climate change.`},
+       eg:{h:'Parallax', t:`Look at the same signal from several standpoints — different professions, organisations, countries. If it only shows up through one group's lens, you may be seeing that group's bias and not a change at all.`},
+       reveal:{h:'How do you use these in practice?', items:[
+         `None of the three is available on day one — so log the signal anyway, then watch for them`,
+         `Record what confirmation would look like at the moment you file the signal`,
+         `Ask someone from a different team, sector or background to read the same signal`,
+         `Specific disciplines have their own validation methods too — these three are a general starting point`]},
+       plat:`Anyone can edit a signal as more evidence arrives, and the discussion boards on the Triangle tabs are where parallax happens.`,
+       ask:`Pick one weak signal from the library. What would confirmation look like six months from now — and whose perspective would give you parallax on it?`},
+      {id:'contradictions', n:9, name:'The cultural contradictions', tag:'Evidence and scanning',
+       def:`Research is judged robust when it is credible, documented, authoritative, statistically significant, coherent, consensus-based, theoretically grounded and rooted in one discipline. A useful scan hit usually sits at the opposite end of every one of those scales.`,
+       b1:{h:'A useful scan hit tends to…', t:`Look implausible at first; be hard to document, with one or two cases; come from marginal groups and fringe sources; be statistically insignificant by definition; rest on data that varies widely.`},
+       b2:{h:'…and to provoke', t:`No consensus — experts may attack it outright; a challenge to existing theory, sometimes requiring a new one; and a need for several disciplines at once, since the most interesting change appears where disciplines meet and clash.`},
+       eg:{h:'Why experts push back', t:`A new issue threatens more than a theory: reputations, authority and budgets rest on the old picture. Push-back should be expected, and it does not show that the signal is wrong.`},
+       reveal:{h:'How do you bridge the gap?', items:[
+         `Do not present a weak signal as evidence — present it as a hypothesis to monitor`,
+         `Be explicit about the rules for choosing sources and for validating scan data; stated rules earn credibility`,
+         `Use the map and the radar together: the evidence base for what is established, the scan for what is emerging`,
+         `Bring decision-makers into the scanning itself, so its output is something they helped produce`]},
+       plat:`Every signal carries a strong/weak label and a reasoned Futures Triangle reading — the platform's way of making a judgement visible and open to challenge.`,
+       ask:`How does the evidence culture you work in respond to a signal with an N of 1? What would make it safe — and useful — to bring one to the next meeting?`}
+    ],
+    quizH:'Which answer fits best?',
+    quiz:[
+      {q:`A colleague dismisses a signal because "it's one school in one country — that isn't data".`, opts:[`They are right — a single case should never be logged`,`It is an emerging issue near the origin of the S-curve — log it and watch for confirmation`,`It should be reclassified as a strong signal`,`It should wait until official statistics pick it up`], a:1,
+       fb:`Emerging issues are statistically insignificant by definition. The response is to record the signal as a hypothesis and monitor it, not to wait for the data — by which time the room to act has shrunk.`},
+      {q:`You spend an hour reading design blogs, gaming forums and a logistics newsletter with no particular question in mind.`, opts:[`Touring`,`Tracking`,`Satisficing`,`Retrieving`], a:0,
+       fb:`Touring — undirected viewing across a wide variety of sources. Tracking uses pre-selected sources on known topics; satisficing and retrieving dig into a single issue.`},
+      {q:`The same weak signal is read by a school principal, a parent, an edtech founder and a policy analyst, who each see something different in it.`, opts:[`Confirmation`,`Convergence`,`Parallax`,`Folksonomy`], a:2,
+       fb:`Parallax — gaining depth of field by viewing the signal from several perspectives, so that one cultural or organisational filter does not define it.`},
+      {q:`A ten-year enrolment trend with solid data behind it appears in a scanning report as a "new signal".`, opts:[`It is map, not radar — planning should already assume it`,`It is a fringe source`,`It is a weak signal`,`It needs parallax before it can be used`], a:0,
+       fb:`Mature trends are conditions of the operating environment. Scanning's job is the radar: what is new since the map was drawn, or what is in motion.`},
+      {q:`A scanning database is organised by how change affects the way people create, relate, consume, connect and define.`, opts:[`STEEP`,`PESTLE`,`A point-of-impact taxonomy`,`A folksonomy`], a:2,
+       fb:`STEEP and PESTLE classify by where a change originates. This scheme, from ethnographic futures work, classifies by where it lands. A folksonomy would emerge from users' own tags.`},
+      {q:`Leading experts in the field angrily reject a newly reported emerging issue.`, opts:[`That proves the signal is false`,`That proves the signal is true`,`It is expected — emerging issues challenge established paradigms; keep monitoring`,`The signal should be deleted to protect the scan's credibility`], a:2,
+       fb:`Expert resistance is one of the predictable features of a useful scan hit. It is neither proof nor disproof — it is a reason to keep watching for confirmation and convergence.`},
+      {q:`What is the article's main recommendation for making scanning acceptable in an evidence-based policy setting?`, opts:[`Only scan peer-reviewed journals`,`State clear rules for choosing sources and validating scan data`,`Stop distinguishing weak signals from strong ones`,`Leave scanning to external consultants`], a:1,
+       fb:`Schultz's finding is that a sharper focus on the rules for source identification and scan-data validation enhances credibility — rigour of scanning's own kind, not borrowed from statistics.`}
+    ],
+    wrap:{
+      h:`Giving scanning its own kind of rigour`,
+      paras:[
+        `The table sets the two cultures side by side. Neither column is wrong. Evidence-based policy needs the left-hand column to defend decisions; scanning needs the right-hand column to see change while there is still time to respond. The trouble starts only when one is judged by the other's rules.`
+      ],
+      tableH:['What makes research robust','What a useful scan hit looks like'],
+      table:[
+        ['Credible','Looks implausible at first'],
+        ['Documented','Hard to document — one or two cases'],
+        ['Authoritative','Comes from marginal groups and fringe sources'],
+        ['Statistically significant','Statistically insignificant by definition'],
+        ['Coherent — the data agree','Data vary widely, converging only if it matures'],
+        ['Consensus-based — the experts agree','Contested, sometimes attacked'],
+        ['Theoretically grounded','Challenges existing theory'],
+        ['Rooted in one discipline','Needs several disciplines at once']
+      ],
+      after:[
+        `Schultz's conclusion is practical. Scanning earns its place by pointing to openings for policy, and to risks before they bite — yet an evidence-minded organisation will go on doubting it until scanners can show their working. <b>Spelling out how sources are picked and how scan data is checked</b> is what wins that trust. She is candid that in 2006 this was still a proposal awaiting proof from the scans then under way.`
+      ],
+      reflect:{h:'Back to that meeting', t:`Think again about the thinly-evidenced observation someone brought to the table. Knowing what you know now, how would you have introduced it — as what kind of source, at what point on the curve, and with what plan to validate it?`}
+    },
+    pod:`THE CORE ARGUMENT: horizon scanning is the first step in managing emerging change, but the things that make a scan hit useful (early, marginal, single-case, contested, cross-disciplinary) are the opposite of what an evidence-based policy culture counts as robust research. The answer is rigour of scanning's own kind: explicit rules for choosing sources and validating scan data. Source: Wendy L. Schultz (2006), Foresight 8(4), written from three years of scanning work in UK government.`
+  },
+
+  scenwriting: {
+    num:'03', itemWord:'Idea', gridH:'The eight ideas', reflectH:'Try it on your own scenarios', revealVerb:'click to reveal',
+    src:`Source: Flowers, B. S. (2003). The art and strategy of scenario writing. <i>Strategy &amp; Leadership</i>, 31(2), 29–33. <a href="https://doi.org/10.1108/10878570310698098" target="_blank" rel="noopener">doi:10.1108/10878570310698098</a>`,
+    intro:{
+      h:`What makes a scenario usable?`,
+      def:`A scenario earns its keep not when it is read but when decision-makers step into it and start thinking for themselves. That makes scenario building a writing problem as much as an analytical one.`,
+      paras:[
+        `<b>Betty Sue Flowers</b> — a poet and professor of English — joined Royal Dutch Shell's scenario team in London in 1992 as its editor, and worked on four rounds of Shell's global scenarios up to 2001, as well as scenarios for the World Business Council for Sustainable Development. On her first day she asked the head of Group Planning how to make the scenarios the best Shell had produced. His whole answer: "Keep it short".`,
+        `This short article is what she learned trying to honour that advice. Its central claim is that scenarios do their real work <b>in the heads of the people who use them</b>, not on the page — so the writer's task is to build something those people can enter, move around in and complete.`,
+        `This module walks through <b>eight ideas</b> from the article. Each comes with the idea, an example from Flowers's practice, what to do with it — and a question to try on a scenario set of your own, including any you build in the Scenarios tab.`
+      ],
+      before:`Pick a scenario you know — one of KHDA's core set, one from the Scenarios tab, or one from a report you have read. What do you actually remember of it? Keep that in mind; what stuck, and what did not, is the subject of this module.`
+    },
+    items:[
+      {id:'short', n:1, name:'Keep it short — and write two products', tag:'Two disciplines',
+       def:`Good scenario work ends in two outputs, each needing a different habit of mind: deep research that yields detailed, fully told stories, and a boiling-down of those stories to the few ideas and images that matter most.`,
+       b1:{h:'The long books', t:`A Shell round meant about three years of research and a mountain of reports and charts, plus sidebars on topical events. The stories gained depth and conviction from all this — and a great deal of weight.`},
+       b2:{h:'The little book', t:`Alongside the big volumes she produced a slim companion holding just the central themes and pictures. Round by round it turned into something more than an abstract: the edition Shell could hand to outsiders, and an output prized for itself.`},
+       eg:{h:'In the article', t:`The head of planning asked for under ten pages. Flowers agreed at once — and he laughed, because anyone on a Shell scenario team knew that three years of research would never fit.`},
+       reveal:{h:'What does this mean for your own sets?', items:[
+         `Write the full narrative first; the short version cannot be written without it`,
+         `Then force a one-page version of each scenario — and expect it to be the one that travels`,
+         `Decide who reads which: analysts need the long form, decision-makers will use the short one`,
+         `Treat the short version as a product with its own craft, not as an executive summary`]},
+       plat:`In the Scenarios tab every scenario has a title, a tagline and a narrative. The title and tagline are your little book — edit them hardest.`,
+       ask:`Take one scenario you have written or used. Can you put it on a single page without losing what makes it different from the others?`},
+      {id:'seeds', n:2, name:'Distillation finds the seed', tag:'Images that carry the logic',
+       def:`Boiling a scenario down does more than shorten it: it shows what is really driving the story — the part that survives when the detail, and even the plot, has gone. What survives is often an image, and an image can be the seed of a whole scenario.`,
+       b1:{h:'The example', t:`One of the 1992 scenarios described resistance to globalisation. Distilled, it left a single image — barricades — which became the scenario's title and the picture of resistance at its heart.`},
+       b2:{h:'The reversal', t:`In time she reversed the order: start with the image and let the scenario develop out of it, instead of hunting for an image once the writing was done. The results borrowed from poetry and theatre as much as from the novel.`},
+       eg:{h:'Why it works', t:`An image compresses a causal logic into something a group can hold in mind and build on. Barricades says who is acting, against what, and how it feels — before any detail arrives.`},
+       reveal:{h:'How do you find the seed?', items:[
+         `For each scenario, try to name one image and one word`,
+         `If you cannot, the scenario's logic may not be clear enough yet`,
+         `Check the images against each other — a set where two scenarios share a seed has only one scenario`,
+         `Test whether the story can be regrown from the image alone`]},
+       plat:`KHDA's core set is named this way — Slingshot, Three Steps Forward Two Steps Back, The New Normal, The Road. Each title is the scenario's logic in miniature.`,
+       ask:`What single image would carry each scenario in a set you are working on? Which scenario refuses to reduce to one — and what does that tell you?`},
+      {id:'stage', n:3, name:'A stage set, not a novel', tag:'Participation over entertainment',
+       def:`Scenarios written as entertaining literature suit people who will simply read them. When scenarios are shared through presentations and used in strategy exercises, a better model is a stage set made of words — standing ready for the decision-makers to walk on and bring it to life.`,
+       b1:{h:'The novel model', t:`Here the decision-maker is a listener — Flowers compares him to the sultan hearing Scheherazade's tales. He may be gripped, even unsettled, yet he never has to make any of those futures his own or try anything out in them.`},
+       b2:{h:'The stage-set model', t:`The future is sketched like the set description in a script: each detail serves the overall effect, and nothing happens until the actors arrive. With one set per scenario, people get to act in every one of the alternative worlds.`},
+       eg:{h:'The tempting alternative', t:`One school holds that the perfect scenario would be a science-fiction novel on the right topics. Flowers grants the attraction — imaginative reach, a narrative people want to follow — but notes that a reader can enjoy a novel and remain untouched by it.`},
+       reveal:{h:'What changes when you write a stage set?', items:[
+         `Describe the world, its pressures and its props — and leave the plot's resolution open`,
+         `Write so the natural next question is "what would we do here?"`,
+         `Give each scenario its own distinct setting, so people know which world they are standing in`,
+         `Judge the scenario by the conversation it starts, not by how well it reads`]},
+       plat:`The Wind-tunneling tab is the stage in use: it asks you to assume each scenario is real and act inside it.`,
+       ask:`Read a scenario you know. Is the reader an audience or an actor? Where exactly could a decision-maker step in?`},
+      {id:'space', n:4, name:'Leave room to step in', tag:'Less is more',
+       def:`A scenario crammed with its authors' own data leaves the decision-maker nothing to add. What counts is not the story on the page but the thinking it sets off in the person reading it.`,
+       b1:{h:'The disagreement', t:`Preparing environmental scenarios for the World Business Council for Sustainable Development, Flowers and a colleague argued over a do-nothing scenario. He wanted a vivid, dire world. She wanted it less dark — executives might dismiss anything bleaker as exaggerated — and less complete.`},
+       b2:{h:'What happened', t:`When it was presented, one executive objected that the picture was too mild and went on to spell out how much worse it would get. Her colleague felt vindicated. Flowers drew the opposite lesson: by arguing, the executive had walked into the scenario and taken it over.`},
+       eg:{h:'The condition', t:`This only works if the writers know something about their audience's minds. If nobody in the leadership team is worried about the issue, the moment when the scenario becomes inhabited may never arrive.`},
+       reveal:{h:'How do you leave room?', items:[
+         `Under-specify on purpose in the places where your audience has the most to add`,
+         `Pitch the scenario so it is plausible enough not to be dismissed`,
+         `When someone argues with a scenario, treat it as participation, not failure`,
+         `Find out beforehand what your audience is and is not worried about`]},
+       plat:`Scenario sets on the platform are AI-drafted and then edited by people for this reason — the draft is the set, and the editing is the stepping in.`,
+       ask:`Where in your scenarios have you answered a question that the people in the room should be answering for themselves?`},
+      {id:'teamwork', n:5, name:'Bring decision-makers in early and often', tag:'Scenario teamwork',
+       def:`The people who must act on scenarios would get most from building them personally, but they never have the time. So the craft lies in involving them a little at a time, at the points where their input counts most.`,
+       b1:{h:'Ways in', t:`Flowers lists three: opening interviews; early learning journeys in which leaders react to the themes and turning points taking shape; and a run of short previews of the draft stories.`},
+       b2:{h:'Memorable is not enough', t:`A story people can recall is not yet a story they are trying out and bending. To get that, writers have to offer a few strong themes and pictures that leaders can pick up and play with themselves.`},
+       eg:{h:'Jazz', t:`One environmental scenario used improvised jazz as its central image for businesses forming ad hoc coalitions — sometimes with NGOs or government bodies — to solve particular problems. Over the next two years, projects around the United States set out to bring that future about, though only a core group knew the scenario in any detail. The metaphor's resonance was enough to carry them.`},
+       reveal:{h:'What does this look like in a busy organisation?', items:[
+         `Short, repeated exposures beat one long workshop`,
+         `Share work in progress — unfinished stories invite contribution`,
+         `Ask leaders where the story could branch, not whether they agree with it`,
+         `Give each scenario a theme people can use without having read the document`]},
+       plat:`Saved scenario sets are open for anyone to reopen and edit, and can be downloaded as a standalone page to take into a leadership conversation.`,
+       ask:`When did the people who must act on your scenarios first see them — at the start, in the middle, or at the final presentation? What could they have shaped if they had seen them earlier?`},
+      {id:'sticky', n:6, name:'Sticky labels are found, not invented', tag:'Names and slogans',
+       def:`Some names lodge in people's heads the way a line of poetry does, and pull a cluster of ideas along with them. Such names are spotted, not manufactured — the writer's skill is noticing one when it turns up.`,
+       b1:{h:'Where they come from', t:`Often from the middle of a long research report by one of the team's experts. Flowers describes spotting a promising phrase and giving it a field test by developing it in her edited version of a sub-story.`},
+       b2:{h:'The test', t:`It passes once colleagues — including whoever first wrote it — adopt it unprompted. The last hurdle is telling the scenario from memory: where a phrase has fused with a central theme, the rest of the story tends to unfold from it.`},
+       eg:{h:'TINA', t:`The stickiest phrase from her four rounds at Shell was an acronym for "There Is No Alternative". The acronym caught on so thoroughly that the three forces behind it — globalisation, liberalisation and advancing technology — started to look like permanent fixtures as well. Inside five years it had spread well beyond Shell, into literary criticism, political speech-making and business journalism.`},
+       reveal:{h:'How do you work with labels?', items:[
+         `Listen for the phrase people repeat in workshops — it is usually better than the one you wrote`,
+         `Field-test a label in a draft before committing a title to it`,
+         `Try the no-notes test: can the team tell the scenario from the label alone?`,
+         `A caution worth drawing from TINA: a label that sticks can make its contents feel inevitable — check that it has not closed down the alternatives scenarios exist to keep open`]},
+       plat:`When you edit a scenario's title in the Scenarios tab, try it aloud on a colleague before saving it for everyone.`,
+       ask:`Which phrases from past strategy or foresight work are still in everyday use where you work? Who coined them — and what have they made seem inevitable?`},
+      {id:'whole', n:7, name:'Make every part reflect the whole', tag:'Architecture',
+       def:`Flowers wants scenarios to be as compressed and image-driven as a poem, with every section showing the complete idea in miniature. She admits she is still chasing it.`,
+       b1:{h:'The example', t:`One biotechnology scenario was built on Aesop's hare and tortoise — its story being that plodding technologies overtake the flashy ones. The two animals kept reappearing in section titles and in comparisons to a race, which held the main idea in view through the technical passages.`},
+       b2:{h:'Subheadings as outline', t:`She also wrote the memorable phrases into the subheadings, so that skimming the headings alone traces the plot.`},
+       eg:{h:'Why it matters', t:`Decision-makers rarely read a scenario end to end. If every section carries the central idea, someone who reads only one section still meets the whole scenario.`},
+       reveal:{h:'An editing checklist', items:[
+         `Read only the headings — do they tell the story?`,
+         `Pick any paragraph — could you tell which scenario it belongs to?`,
+         `Does each sector or topic section show the scenario's logic at work, or just list events?`,
+         `Cut anything that would sit equally well in every scenario`]},
+       plat:`The standalone download from the Scenarios tab puts each scenario's title, tagline and narrative together — a good format for running this checklist.`,
+       ask:`Take one section of a scenario — say, what happens to early-childhood provision. Does it carry the scenario's central image, or could it be pasted into any of the others?`},
+      {id:'pov', n:8, name:'Change the point of view', tag:'Geographies of connection',
+       def:`Every story has a narrator's position, and in scenarios it is nearly always the manager's — though hardly anyone says so. Naming other positions, and telling the story from them, deepens what people learn on each stage set.`,
+       b1:{h:'The example', t:`Shell's 2001 round added four vantage points on each scenario: worldwide links between people; ties between nations; the relationship between a country's outward-facing edges and its heartland; and humanity's bond with the planet. The scenarios supplied the set; these supplied the seat you watched from.`},
+       b2:{h:'The minimalist set', t:`Pared right down, a scenario set needs only a core storyline for each world, a list of topics worth exploring, and the vantage points. For leaders who are always short of time, that sparse kit is enough to start staging the scenarios themselves.`},
+       eg:{h:'The outside view', t:`Scenarios almost never speak from an outsider's position. Flowers thinks that is a missed chance: taking an outsider's part may teach a decision-maker more than anything else the exercise offers.`},
+       reveal:{h:'Which viewpoints could you use for education in Dubai?', items:[
+         `A learner at a particular age — and their family deciding where to live and study`,
+         `A teacher weighing whether to stay`,
+         `A school operator or investor`,
+         `An employer hiring graduates`,
+         `A regulator in another city competing for the same students`]},
+       plat:`In Wind-tunneling, try running the same policy twice — once as KHDA, once from the position of a school operator — and compare where it breaks.`,
+       ask:`Whose point of view are your scenarios silently written from? Retell one in three sentences from the position of someone outside the organisation.`}
+    ],
+    quizH:'Which answer fits best?',
+    quiz:[
+      {q:`After a scenario presentation, a senior leader says: "This doesn't go far enough — it would be far worse than that," and explains why.`, opts:[`The scenario has failed and should be rewritten darker`,`The scenario has worked — the leader has stepped into it and made it their own`,`The leader should be asked to hold comments until the end`,`The scenario was too long`], a:1,
+       fb:`This is Flowers's own example. The learning is not in what the scenario says but in what happens in the user's mind — arguing with a scenario is a way of inhabiting it.`},
+      {q:`A scenario team produces a gripping 60-page narrative that leaders enjoy reading and then put down.`, opts:[`A stage set`,`The novel model — the reader is an audience, not an actor`,`A sticky label`,`A distillation`], a:1,
+       fb:`In the novel model the decision-maker listens comfortably while the story rolls by. The stage-set model leaves the set waiting for them to act.`},
+      {q:`Stripped of its detail, a scenario about resistance to globalisation leaves one image: barricades.`, opts:[`A learning journey`,`A point of view`,`A seed — the image from which the story can be grown`,`A do-nothing scenario`], a:2,
+       fb:`Distillation reveals the key moving forces. Flowers began growing scenarios from such seeds instead of finding them afterwards.`},
+      {q:`How does a scenario writer come by a sticky label, according to Flowers?`, opts:[`By brainstorming slogans before the research starts`,`By recognising one when it emerges, then field-testing it`,`By commissioning a branding agency`,`By using the scenario's quadrant position as its name`], a:1,
+       fb:`Labels are found — often buried in an expert's report — and tested: a winner is one the team starts using on its own.`},
+      {q:`What are the two products of a successful scenario process?`, opts:[`A forecast and a risk register`,`A best case and a worst case`,`Detailed, fully researched stories and a short distillation of their key ideas and images`,`A strategy and an implementation plan`], a:2,
+       fb:`Two products from two mental disciplines — thorough research and distillation. The short one is not just a summary of the long one.`},
+      {q:`A team retells each of its scenarios from the position of a parent, then a teacher, then an investor.`, opts:[`Changing the point of view`,`Keeping it short`,`Testing a sticky label`,`Writing the long book`], a:0,
+       fb:`Scenarios usually carry an unstated managerial point of view. Explicit alternative vantage points — Shell used four in 2001 — let people experience the same story differently.`}
+    ],
+    wrap:{
+      h:`A checklist for scenario writers`,
+      paras:[
+        `Flowers ends where she began, beside the Thames with the head of planning — this time imagining what she would hand him: not a book, but the bare makings of a stage set and a few ways of looking at it — enough for someone with no time to start staging futures of his own. The table turns the article's ideas into tests you can apply to any scenario set.`
+      ],
+      tableH:['Idea','Test it'],
+      table:[
+        ['Keep it short — two products','Is there a one-page version of each scenario that stands on its own?'],
+        ['Find the seed','Can each scenario be named in one image and one word?'],
+        ['Stage set, not novel','Is the reader an actor or an audience?'],
+        ['Leave room to step in','What have you left for the people in the room to add?'],
+        ['Bring decision-makers in early','Did they shape the stories before the final presentation?'],
+        ['Sticky labels are found','Does the team use the labels without prompting — and without notes?'],
+        ['Every part reflects the whole','Do the headings alone tell the story?'],
+        ['Change the point of view','Has each scenario been told from outside the organisation?']
+      ],
+      after:[
+        `One distinction runs under all eight: <b>remembering a story is not the same as experimenting with it</b>. A scenario set can be vivid, well researched and widely read, and still change nothing if nobody has stood inside it and asked what they would do. Everything in the article is in service of that moment.`
+      ],
+      reflect:{h:'Back to the scenario you chose', t:`What did you remember of it at the start of this module — an image, a title, a feeling, a fact? Which of the eight ideas explains why that stuck, and what would you change so that more of it does?`}
+    },
+    pod:`THE CORE ARGUMENT: a scenario works when decision-makers step into it and think for themselves, so scenario building is a writing problem as much as an analytical one. The better model is a stage set made of words, not a novel. Source: Betty S. Flowers (2003), Strategy & Leadership 31(2). Flowers, a poet and English professor, edited Shell's global scenarios from 1992 to 2001; the head of planning's first advice to her was to keep it short.`
+  }
+};
+
+/* ── generic renderers for content-driven modules (02 onwards) ── */
+const MOD_SHORT = {static:'Not a still photograph', integrated:'First of five activities', radar:'Map and radar', lifecycle:'Life cycle of change', modes:'Four ways of looking',
+  sources:'Choosing sources', organise:'Organising what you find', validate:'Validating a weak signal', contradictions:'Cultural contradictions',
+  short:'Keep it short', seeds:'Distillation finds the seed', stage:'Stage set, not a novel', space:'Leave room to step in', teamwork:'Bring leaders in early',
+  sticky:'Sticky labels', whole:'Parts reflect the whole', pov:'Change the point of view'};
+function modItemLabels(mc){ return mc.items.map(x=>({id:x.id, label:MOD_SHORT[x.id]||x.name})); }
+function stepIntroG(m, mc){
+  const I = mc.intro;
+  return '<div class="ln-k">Module '+mc.num+' · Introduction</div><div class="ln-h">'+esc(I.h)+'</div>'
+    +'<div class="ln-def">'+esc(I.def)+'</div>'
+    +I.paras.map(p=>'<p class="ln-p">'+p+'</p>').join('')
+    +'<div class="ln-reflect"><div class="h">Before you start</div><div class="t">'+esc(I.before)+'</div></div>'
+    +'<div class="sec" style="margin-top:18px">'+esc(mc.gridH)+'</div><div class="ln-ten">'
+    +mc.items.map(f=>'<button data-go="'+f.id+'"><span class="n">'+('0'+f.n).slice(-2)+'</span>'+esc(f.name)+'<span class="s">'+esc(f.tag)+'</span></button>').join('')+'</div>'
+    +'<div class="ln-src">'+mc.src+'</div>';
+}
+function stepItemG(f, st, mc){
+  return '<div class="ln-k"><span>'+esc(mc.itemWord)+' '+('0'+f.n).slice(-2)+' of '+mc.items.length+'</span><span class="chip">'+esc(f.tag)+'</span></div>'
+    +'<div class="ln-h">'+esc(f.name)+'</div>'
+    +'<div class="ln-def">'+esc(f.def)+'</div>'
+    +'<div class="ln-2"><div class="ln-box why"><div class="h">'+esc(f.b1.h)+'</div><div class="t">'+esc(f.b1.t)+'</div></div>'
+    +'<div class="ln-box cost"><div class="h">'+esc(f.b2.h)+'</div><div class="t">'+esc(f.b2.t)+'</div></div></div>'
+    +'<div class="ln-box eg" style="margin-bottom:12px"><div class="h">'+esc(f.eg.h)+'</div><div class="t">'+esc(f.eg.t)+'</div></div>'
+    +'<div class="ln-reveal"><div class="h"><span>'+esc(f.reveal.h)+' — '+esc(mc.revealVerb)+'</span><span>▾</span></div>'
+    +'<div class="b"><ul class="ln-list" style="margin-top:0">'+f.reveal.items.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>'
+    +'<div style="font-size:11.5px;color:var(--tx3)">On this platform: '+esc(f.plat)+'</div></div></div>'
+    +'<div class="ln-reflect"><div class="h">'+esc(mc.reflectH)+'</div><div class="t">'+esc(f.ask)+'</div>'
+    +'<textarea id="ln-note" placeholder="Jot a thought (saved in this browser only)…">'+esc(st.notes[f.id]||'')+'</textarea></div>';
+}
+function stepWrapG(m, mc){
+  const W = mc.wrap;
+  return '<div class="ln-k">Module '+mc.num+' · Wrap-up</div><div class="ln-h">'+esc(W.h)+'</div>'
+    +W.paras.map(p=>'<p class="ln-p">'+p+'</p>').join('')
+    +'<div class="card" style="padding:4px 14px;margin:10px 0 14px"><table class="ln-table"><thead><tr>'+W.tableH.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'
+    +W.table.map(r=>'<tr><td style="font-weight:500">'+esc(r[0])+'</td><td style="color:var(--tx2)">'+esc(r[1])+'</td></tr>').join('')
+    +'</tbody></table></div>'
+    +W.after.map(p=>'<p class="ln-p">'+p+'</p>').join('')
+    +'<div class="ln-reflect"><div class="h">'+esc(W.reflect.h)+'</div><div class="t">'+esc(W.reflect.t)+'</div></div>'
+    +'<div class="pod" id="pod-panel"></div>'
+    +'<div class="ln-src">'+mc.src+'</div>';
+}
+function podModuleTextG(m, mc){
+  const strip = s => String(s).replace(/<[^>]+>/g,'');
+  return 'MODULE: '+m.title+'\n\n'+mc.pod+'\n\nINTRODUCTION: '+mc.intro.def+' '+mc.intro.paras.map(strip).join(' ')+'\n\n'
+    + mc.items.map(f=>mc.itemWord.toUpperCase()+' '+f.n+': '+f.name+' ('+f.tag+')\nKey point: '+f.def+'\n'+f.b1.h+': '+f.b1.t+'\n'+f.b2.h+': '+f.b2.t+'\n'+f.eg.h+': '+f.eg.t+'\nIn practice: '+f.reveal.items.join('; ')+'\nReflection question: '+f.ask).join('\n\n')
+    + '\n\nCLOSING: '+mc.wrap.paras.concat(mc.wrap.after).map(strip).join(' ')+' Closing reflection: '+mc.wrap.reflect.t;
+}
+
 /* Steps are built from the data above: intro · ten fallacies · quick check · wrap-up */
 const MODULES = [
   {id:'fallacies', title:'Futures Fallacies', k:'Module 01 · Thinking about the future', mins:'20–25 min', level:'Foundations',
    blurb:'Ten ways our thinking about the future predictably goes wrong — from straight-line projections to "it won\'t happen to us" — and what futurists do about each. Based on Ivana Milojević\'s 2021 article in the Journal of Futures Studies.',
    steps: [{id:'intro', label:'What is a futures fallacy?'}]
      .concat(FALLACIES.map(f=>({id:f.id, label:f.name.replace(/^The /,'').replace(/ fallacy$/,'').replace(/^fallacy of /,'').replace(/^(.)/, c=>c.toUpperCase())})))
-     .concat([{id:'quiz', label:'Quick check'},{id:'wrap', label:'Antidotes & wrap-up'}])}
+     .concat([{id:'quiz', label:'Quick check'},{id:'wrap', label:'Antidotes & wrap-up'}])},
+  {id:'scanning', title:'Horizon Scanning in an Evidence-Based Culture', k:'Module 02 · Scanning for change', mins:'20–25 min', level:'Foundations',
+   blurb:'Why the most useful signals look like the weakest evidence — and how to give scanning a rigour of its own: modes of scanning, choosing and validating sources, and validating weak signals. Based on Wendy Schultz\'s 2006 article in Foresight on horizon scanning in UK government.',
+   steps: [{id:'intro', label:'Why is scanning hard?'}].concat(modItemLabels(MOD_CONTENT.scanning)).concat([{id:'quiz', label:'Quick check'},{id:'wrap', label:'Rigour & wrap-up'}])},
+  {id:'scenwriting', title:'The Art and Strategy of Scenario Writing', k:'Module 03 · Writing scenarios people use', mins:'15–20 min', level:'Foundations',
+   blurb:'A scenario works when decision-makers step into it. Eight ideas on writing scenarios as a stage set, not a novel — short forms, seed images, sticky labels and points of view. Based on Betty Sue Flowers\'s 2003 article in Strategy & Leadership, drawn from editing Shell\'s global scenarios.',
+   steps: [{id:'intro', label:'What makes a scenario usable?'}].concat(modItemLabels(MOD_CONTENT.scenwriting)).concat([{id:'quiz', label:'Quick check'},{id:'wrap', label:'Checklist & wrap-up'}])}
 ];
 
 
 /* ═════════════════════ v0.8 · LEARN · GLOSSARY ═════════════════════ */
 /* Terms used on this platform — one entry per concept a visitor meets on the tabs. */
-const GL_TAGS = ['Signals','Triangle','Scenarios','Intelligence'];
+const GL_TAGS = ['Signals','Triangle','Scenarios','Wind-tunneling'];
 const GLOSSARY = [
-  // ── Signals (Overview · Signal Input · AI Scan · Risk & Foresight · Discussion)
+  // ── Signals (Overview · Signal Input · AI Scan)
   {t:'Signal', g:'Signals', ref:'Signal Input', d:'Any piece of evidence that suggests the future may be different from the present — an article, a report, a policy move, an observation. Every signal on the platform is submitted by a person, analysed with AI, and edited by the person who found it.'},
   {t:'Strong signal', g:'Signals', ref:'Overview · AI Scan', d:'A signal that is well-evidenced, easily perceptible and has a clear impact — typically a trend already visible in the data.'},
   {t:'Weak signal', g:'Signals', ref:'Overview · AI Scan', d:'A signal with minimal evidence, originating from an uncommon source, with an as-yet unclear impact — an emerging issue at the margins. Whether a signal is strong or weak depends on context and perspective; both are valuable.'},
@@ -3646,11 +4227,13 @@ const GLOSSARY = [
   {t:'Change Progression', g:'Scenarios', ref:'Scenarios', d:'Inayatullah and Milojević\'s method: four scenarios ordered by depth of change — no change, marginal change, adaptive change and radical change — read against the Futures Triangle.'},
   {t:'Houston Archetypes', g:'Scenarios', ref:'Scenarios', d:'Four archetypal futures (Hines & Bishop\'s Framework Foresight, from Dator\'s four futures): Continuation, Collapse, Equilibrium (discipline) and Transformation, each shaped by the scan\'s drivers.'},
   {t:'Causal Layered Analysis (CLA)', g:'Scenarios', ref:'Scenarios', d:'Inayatullah\'s layered method: a Dominant (preferred) future, the Disowned future it pushes away, and an Integrated future that reconciles the two — each told across four layers: litany, systemic causes, worldview and myth/metaphor.'},
-  {t:'KHDA core scenario set', g:'Scenarios', ref:'FF Intelligence', d:'The four scenarios of the July 2026 "A New Normal?" work: Slingshot (durable recovery), Three Steps Forward, Two Steps Back (bounded oscillation), The New Normal (the conflict that never concludes — the focal scenario), and The Road (structural contraction).'},
-  {t:'The New Normal', g:'Scenarios', ref:'FF Intelligence', d:'The focal scenario: the regional situation neither resolves nor escalates but settles into a protracted pattern — oscillation without resolution, a priced-in risk premium, episodic disruption, confidence in increments, regional divergence. The Intelligence pass reads every priority against it.'},
-  // ── Intelligence
-  {t:'Early-warning indicators', g:'Intelligence', ref:'FF Intelligence', d:'The five signposts of The New Normal — Duration, Risk-premium plateau, Narrowing band, Adaptation from below, Desensitisation — each with a threshold. The pass records whether the scan supports, contradicts or is silent on each.'},
-  {t:'Wind-tunnel posture', g:'Intelligence', ref:'FF Intelligence', d:'For every priority, the stance the pass recommends under the focal scenario: accelerate, maintain or recalibrate — with a short justification. Hover a posture in the priorities table to read it.'},
+  {t:'KHDA core scenario set', g:'Scenarios', ref:'Wind-tunneling', d:'The four scenarios of the July 2026 "A New Normal?" work: Slingshot (durable recovery), Three Steps Forward, Two Steps Back (bounded oscillation), The New Normal (the conflict that never concludes — the focal scenario), and The Road (structural contraction).'},
+  {t:'The New Normal', g:'Scenarios', ref:'Wind-tunneling', d:'The focal scenario: the regional situation neither resolves nor escalates but settles into a protracted pattern — oscillation without resolution, a priced-in risk premium, episodic disruption, confidence in increments, regional divergence. It is one of the four scenarios a policy can be tested against in the Wind-tunneling tab.'},
+  // ── Wind-tunneling
+  {t:'Wind-tunneling', g:'Wind-tunneling', ref:'Wind-tunneling', d:'Testing a policy, strategy or priority against each scenario in a set, as if that scenario were real, to see what holds, what breaks and how to strengthen it. On this platform each scenario is read through four lenses — viability, process, capabilities and how to strengthen.'},
+  {t:'Robust and contingent elements', g:'Wind-tunneling', ref:'Wind-tunneling', d:'What a wind tunnel sorts a policy into. Robust elements work reasonably well in every scenario and are acted on first; contingent elements work in only some scenarios and need indicators to watch; fragile elements depend on a single scenario, or fail in most.'},
+  {t:'Early-warning indicators', g:'Wind-tunneling', ref:'Wind-tunneling', d:'Signs in the environment that show which scenario is unfolding. In a wind tunnel they are attached to the contingent elements of a policy, so the organisation knows when to act on them. KHDA\'s New Normal scenario has five: Duration, Risk-premium plateau, Narrowing band, Adaptation from below and Desensitisation.'},
+  {t:'Wind-tunnel posture', g:'Wind-tunneling', ref:'Wind-tunneling', d:'The stance a wind-tunnel run ends with — accelerate, maintain or recalibrate — with a short justification. It is a prompt for a decision, not the decision.'},
 ];
 
 
@@ -3717,10 +4300,11 @@ function renderPlayer(){
       +'<span class="n">'+(st.done.includes(s.id)?'✓':(i===0?'·':i))+'</span><span>'+esc(s.label)+'</span></button>').join('')
     +'</div></div>';
   let body = '';
-  if(step.id==='intro') body = stepIntro(m);
+  const mc = MOD_CONTENT[m.id];   // content-driven modules (02 onwards); Module 01 keeps its own renderers
+  if(step.id==='intro') body = mc ? stepIntroG(m, mc) : stepIntro(m);
   else if(step.id==='quiz') body = stepQuiz(m);
-  else if(step.id==='wrap') body = stepWrap(m);
-  else body = stepFallacy(FALLACIES.find(f=>f.id===step.id), st);
+  else if(step.id==='wrap') body = mc ? stepWrapG(m, mc) : stepWrap(m);
+  else body = mc ? stepItemG(mc.items.find(f=>f.id===step.id), st, mc) : stepFallacy(FALLACIES.find(f=>f.id===step.id), st);
   const foot = '<div class="ln-foot"><button class="btn" id="ln-prev"'+(lnStep===0?' disabled':'')+'>← Previous</button>'
     +'<span class="cnt">'+(lnStep+1)+' / '+m.steps.length+'</span>'
     +(lnStep<m.steps.length-1 ? '<button class="btn primary" id="ln-next">'+(step.id==='intro'?'Start the module →':'Next →')+'</button>'
@@ -3767,31 +4351,37 @@ function stepFallacy(f, st){
 }
 
 /* ── quick check ──────────────────────────────────────────────────────── */
+function quizFor(m){ const mc = MOD_CONTENT[m.id]; return mc ? mc.quiz : QUIZ; }
+function quizOpts(m, q, i){
+  if(MOD_CONTENT[m.id]) return shuffleStable(q.opts.map((t,ix)=>({id:String(ix), name:t})), i+3).map((o,ix)=>({id:o.id, n:String.fromCharCode(65+ix), name:o.name}));
+  const others = shuffleStable(FALLACIES.filter(f=>f.id!==q.a).map(f=>f.id), i+11).slice(0,3);
+  return shuffleStable([q.a].concat(others), i).map(id=>{ const f = FALLACIES.find(x=>x.id===id); return {id, n:('0'+f.n).slice(-2), name:f.name}; });
+}
 function stepQuiz(m){
-  const q = QUIZ[quizState.i];
+  const Q = quizFor(m), mc = MOD_CONTENT[m.id], q = Q[quizState.i];
   if(!q){
-    const st = lnState(m.id); st.quiz = {score:quizState.score, total:QUIZ.length}; learnSave();
-    return '<div class="ln-k">Quick check · results</div><div class="ln-h">You spotted '+quizState.score+' of '+QUIZ.length+'</div>'
-      +'<div class="qz-score" style="margin:10px 0">'+Math.round(100*quizState.score/QUIZ.length)+'%</div>'
-      +'<p class="ln-p">'+(quizState.score>=6?'Excellent — you can name the pattern while it is happening, which is most of the battle.':quizState.score>=4?'Good — the ones you missed are worth a second look; use the step list on the left.':'A useful start — the fallacies are easier to spot in other people than in ourselves, which is precisely why naming them helps. Revisit the steps on the left and try again.')+'</p>'
+    const st = lnState(m.id); st.quiz = {score:quizState.score, total:Q.length}; learnSave();
+    return '<div class="ln-k">Quick check · results</div><div class="ln-h">You '+(mc?'got':'spotted')+' '+quizState.score+' of '+Q.length+'</div>'
+      +'<div class="qz-score" style="margin:10px 0">'+Math.round(100*quizState.score/Q.length)+'%</div>'
+      +'<p class="ln-p">'+(quizState.score>=Q.length-1 ? (mc?'Excellent — you have the ideas well enough to use them in the room, which is where they count.':'Excellent — you can name the pattern while it is happening, which is most of the battle.')
+        : quizState.score>=Math.ceil(Q.length*0.55) ? 'Good — the ones you missed are worth a second look; use the step list on the left.'
+        : (mc?'A useful start — revisit the steps on the left and try again.':'A useful start — the fallacies are easier to spot in other people than in ourselves, which is precisely why naming them helps. Revisit the steps on the left and try again.'))+'</p>'
       +'<button class="btn" id="qz-again">Try again</button>';
   }
-  const others = shuffleStable(FALLACIES.filter(f=>f.id!==q.a).map(f=>f.id), quizState.i+11).slice(0,3);
-  const opts = shuffleStable([q.a].concat(others), quizState.i);
-  return '<div class="ln-k">Quick check · '+(quizState.i+1)+' of '+QUIZ.length+'</div><div class="ln-h">Which fallacy is this?</div>'
-    +'<div class="qz-q">“'+esc(q.q)+'”</div>'
-    +opts.map(id=>{ const f = FALLACIES.find(x=>x.id===id); return '<button class="qz-opt" data-a="'+id+'"><span style="font-family:var(--mono);font-size:10px;color:var(--tx3);padding-top:3px">'+('0'+f.n).slice(-2)+'</span><span>'+esc(f.name)+'</span></button>'; }).join('')
+  return '<div class="ln-k">Quick check · '+(quizState.i+1)+' of '+Q.length+'</div><div class="ln-h">'+esc(mc ? mc.quizH : 'Which fallacy is this?')+'</div>'
+    +'<div class="qz-q">'+(mc ? esc(q.q) : '“'+esc(q.q)+'”')+'</div>'
+    +quizOpts(m, q, quizState.i).map(o=>'<button class="qz-opt" data-a="'+esc(o.id)+'"><span style="font-family:var(--mono);font-size:10px;color:var(--tx3);padding-top:3px">'+esc(o.n)+'</span><span>'+esc(o.name)+'</span></button>').join('')
     +'<div class="qz-fb" id="qz-fb"></div>'
-    +'<div style="display:flex;justify-content:flex-end"><button class="btn primary" id="qz-next" style="display:none">'+(quizState.i===QUIZ.length-1?'See results →':'Next question →')+'</button></div>';
+    +'<div style="display:flex;justify-content:flex-end"><button class="btn primary" id="qz-next" style="display:none">'+(quizState.i===Q.length-1?'See results →':'Next question →')+'</button></div>';
 }
 function shuffleStable(arr, seed){ const a = arr.slice(); let s = seed*9301+49297; for(let i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; const j = Math.floor(s/233280*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function wireQuiz(m){
   const again = document.getElementById('qz-again'); if(again){ again.addEventListener('click', ()=>{ quizState={i:0,score:0,answered:false}; renderPlayer(); }); return; }
-  const q = QUIZ[quizState.i];
+  const q = quizFor(m)[quizState.i], right = String(q.a);
   document.querySelectorAll('.qz-opt').forEach(b=>b.addEventListener('click', ()=>{
     if(quizState.answered) return; quizState.answered = true;
-    const ok = b.dataset.a===q.a; if(ok) quizState.score++;
-    document.querySelectorAll('.qz-opt').forEach(x=>{ x.disabled = true; if(x.dataset.a===q.a) x.classList.add('ok'); else if(x===b) x.classList.add('no'); else x.classList.add('dim'); });
+    const ok = b.dataset.a===right; if(ok) quizState.score++;
+    document.querySelectorAll('.qz-opt').forEach(x=>{ x.disabled = true; if(x.dataset.a===right) x.classList.add('ok'); else if(x===b) x.classList.add('no'); else x.classList.add('dim'); });
     const fb = document.getElementById('qz-fb'); fb.innerHTML = (ok?'<b style="color:var(--grn)">Correct.</b> ':'<b style="color:var(--red)">Not quite.</b> ')+esc(q.fb); fb.classList.add('show');
     document.getElementById('qz-next').style.display = '';
   }));
@@ -3802,7 +4392,7 @@ function wireQuiz(m){
 function stepWrap(m){
   return '<div class="ln-k">Module 01 · Wrap-up</div><div class="ln-h">Antidotes, and a note on compassion</div>'
     +'<p class="ln-p">The table below is the article\'s own summary. Notice how many antidotes are already part of everyday foresight practice — alternative futures, emerging issues analysis, the futures wheel, participatory work, visioning and backcasting, three horizons — and how often "futures literacy" is the answer.</p>'
-    +'<div class="card" style="padding:4px 14px;margin:10px 0 14px"><table class="br-table"><thead><tr><th>Futures fallacy</th><th>Antidotes</th></tr></thead><tbody>'
+    +'<div class="card" style="padding:4px 14px;margin:10px 0 14px"><table class="ln-table"><thead><tr><th>Futures fallacy</th><th>Antidotes</th></tr></thead><tbody>'
     +FALLACIES.map(f=>'<tr><td style="white-space:nowrap;font-weight:500">'+esc(f.name.replace(/^The /,'').replace(/^(.)/, c=>c.toUpperCase()))+'</td><td style="color:var(--tx2)">'+esc(f.anti.map(a=>a.split(' — ')[0]).join(' · '))+'</td></tr>').join('')
     +'</tbody></table></div>'
     +'<p class="ln-p">Milojević closes with two reminders. First, that it is always easier to recognise other people\'s fallacies than our own — biases make us "blind to the obvious, and blind to our blindness" — so we need other people and their worldviews to see ours. Second, that <b>behind every future denier is a person frightened about the speed and type of change they are experiencing</b>. Futurists encounter these protective mechanisms in every workshop; a compassionate response is itself an antidote. Her closing question: can futurists become our fear healers rather than fear enhancers — and are we willing to address our own futures fallacies, not only those of the people we work with?</p>'
@@ -3812,6 +4402,7 @@ function stepWrap(m){
 }
 function podModuleText(m){
   /* the module content handed to Claude for the script */
+  const mc = MOD_CONTENT[m.id]; if(mc) return podModuleTextG(m, mc);
   return 'MODULE: '+m.title+'\n\nWHAT A FUTURES FALLACY IS: a thinking pattern about the future that contradicts a truly desired longer-term future, runs contrary to our best evidence and logic, or ensures a chosen strategy fails. Source: Ivana Milojevic (2021), Futures Fallacies, Journal of Futures Studies 25(4). The first three fallacies are from Adam Dorr (2017); Milojevic adds seven.\n\n'
     + FALLACIES.map(f=>'FALLACY '+f.n+': '+f.name+' ('+f.who+')\nDefinition: '+f.def+'\nWhy we do it: '+f.why+'\nCost: '+f.cost+'\nExample: '+f.eg+'\nAntidotes: '+f.anti.join('; ')+'\nReflection question: '+f.khda).join('\n\n')
     + '\n\nCLOSING: It is easier to see other people\'s fallacies than our own; behind every future denier is a person frightened about the speed and type of change; a compassionate response is itself an antidote. Can futurists become fear healers rather than fear enhancers?';
@@ -3859,7 +4450,7 @@ async function podcastGenerate(m, withAudio){
   const set = (status, busy, done)=>{ podState[m.id] = {status, busy, done: done===undefined ? (podState[m.id]||{}).done : done}; renderPodPanel(m, podState[m.id]); };
   try{
     set('Writing the script with Claude (about 30 seconds)…', true);
-    const s = await api({action:'podcast_script', moduleId:m.id, title:m.title, content:podModuleText(m), model:settings.model});
+    const s = await api({action:'podcast_script', moduleId:m.id, title:m.title, content:podModuleText(m), model:settings.model||DEFAULT_MODEL});
     const script = s.script; if(!script || !Array.isArray(script.lines) || !script.lines.length) throw new Error('The script came back empty — please try again.');
     const done = {title:script.title||m.title, script};
     if(!withAudio){ set('Script ready — download it below, or read it aloud in this browser.', false, done); return; }
